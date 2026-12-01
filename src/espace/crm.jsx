@@ -48,7 +48,8 @@ export const TYPES_ENTREPRISE = { prospect: 'Prospect', client: 'Client', ancien
 /** Pastille de statut, en mots simples. ton : neutre | bleu | vert | orange | rouge */
 const TONS = { neutre: 'border border-rule bg-paper-2 text-ink', bleu: 'bg-pen text-on-pen', vert: 'bg-ok text-paper', orange: 'bg-marker text-on-marker', rouge: 'bg-error text-paper' }
 export function Pastille({ ton = 'neutre', children }) {
-  return <span className={`inline-flex min-h-6 items-center rounded-full px-2.5 text-xs font-semibold whitespace-nowrap ${TONS[ton] || TONS.neutre}`}>{children}</span>
+  // max-w-full + truncate : une pastille ne peut jamais élargir la page, même avec un texte trop long
+  return <span className={`inline-block max-w-full truncate rounded-full px-2.5 align-middle text-xs leading-6 font-semibold whitespace-nowrap ${TONS[ton] || TONS.neutre}`}>{children}</span>
 }
 export const TON_ETAPE = { nouveau: 'neutre', contacté: 'bleu', 'audit planifié': 'bleu', 'audit fait': 'bleu', 'devis envoyé': 'orange', gagné: 'vert', perdu: 'rouge' }
 export const TON_DEVIS = { brouillon: 'neutre', envoyé: 'orange', accepté: 'vert', refusé: 'rouge' }

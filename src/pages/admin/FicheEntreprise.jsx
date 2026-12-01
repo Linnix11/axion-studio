@@ -132,7 +132,7 @@ function Coordonnees({ e }) {
             {lignes.map(([k, v]) => <div key={k} className="contents"><dt className="text-muted">{k}</dt><dd className="min-w-0">{v}</dd></div>)}
           </dl>
         ) : <p className="text-sm text-muted">Aucune coordonnée. Choisissez « Modifier » pour en ajouter.</p>}
-        {e.notes && <p className="mt-3 border-t border-rule pt-3 text-sm whitespace-pre-wrap">{e.notes}</p>}
+        {e.notes && <p className="mt-3 border-t border-rule pt-3 text-sm [overflow-wrap:anywhere] whitespace-pre-wrap">{e.notes}</p>}
       </Bloc>
     )
   }
@@ -205,22 +205,26 @@ const LIBELLE_ACTIVITE = { appel: 'Appel', email: 'E-mail', rdv: 'Rendez-vous', 
 
 /** Une activité de l'historique. Les longs textes (analyse, script d'appel) sont repliés et gardent leurs retours à la ligne. */
 function Activite({ a }) {
-  const texte = String(a.resume || '')
-  const long = texte.length > 280 || texte.split('\n').length > 5
-  const premiereLigne = texte.split('\n').find(l => l.trim())?.replace(/^#+\s*/, '') || ''
+  // Un résultat court (« intéressé », « rappeler »…) s'affiche en pastille ; un long texte importé (analyse, script d'appel)
+  // arrive dans « resultat » avec un titre dans « resume » : il se lit replié, sous ce titre.
+  const resultatCourt = a.resultat && a.resultat.length <= 30 ? a.resultat : ''
+  const titre = a.resultat && !resultatCourt ? String(a.resume || '') : ''
+  const texte = titre ? String(a.resultat) : String(a.resume || '')
+  const long = !!titre || texte.length > 280 || texte.split('\n').length > 5
+  const premiereLigne = titre || texte.split('\n').find(l => l.trim())?.replace(/^#+\s*/, '') || ''
   return (
-    <li className="py-3">
+    <li className="min-w-0 py-3">
       <div className="mb-1 flex flex-wrap items-center gap-2 text-sm text-muted">
         <Pastille ton={a.type === 'appel' ? 'bleu' : 'neutre'}>{LIBELLE_ACTIVITE[a.type] || a.type}</Pastille>
         <span>{dateCourte(a.date)}{a.date?.length > 10 ? ` à ${a.date.slice(11, 16)}` : ''}</span>
-        {a.resultat && <Pastille ton={a.resultat === 'intéressé' ? 'vert' : a.resultat === 'pas intéressé' || a.resultat === 'désinscrit' ? 'rouge' : 'orange'}>{a.resultat}</Pastille>}
+        {resultatCourt && <Pastille ton={resultatCourt === 'intéressé' ? 'vert' : resultatCourt === 'pas intéressé' || resultatCourt === 'désinscrit' ? 'rouge' : 'orange'}>{resultatCourt}</Pastille>}
       </div>
       {long ? (
         <details className="text-sm">
           <summary className="min-h-11 cursor-pointer py-2 font-medium">{premiereLigne.slice(0, 120) || 'Voir le texte'} <span className="font-normal text-pen">(lire)</span></summary>
-          <div className="mt-2 max-h-[60vh] overflow-y-auto rounded-md bg-paper-2 p-3 leading-relaxed break-words whitespace-pre-wrap">{texte}</div>
+          <div className="mt-2 max-h-[60vh] overflow-y-auto rounded-md bg-paper-2 p-3 leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">{texte}</div>
         </details>
-      ) : <p className="text-sm break-words whitespace-pre-wrap">{texte}</p>}
+      ) : <p className="text-sm [overflow-wrap:anywhere] whitespace-pre-wrap">{texte}</p>}
     </li>
   )
 }
@@ -293,8 +297,8 @@ export default function FicheEntreprise({ id, tableau }) {
       </header>
       {message.texte && <Alert tone={message.ton}>{message.texte}</Alert>}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
-        <div className="grid gap-4">
+      <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+        <div className="grid min-w-0 grid-cols-1 gap-4">
           <Coordonnees key={e.maj_le || e.id} e={e} />
 
           <Bloc id="contacts-titre" titre="Contacts" action={<button type="button" className={discret} onClick={() => setModale({ type: 'contact' })}>+ Ajouter</button>}>
@@ -498,7 +502,7 @@ function CompteClient({ clientId, clients, onSupprime }) {
       <p className="mt-1 text-muted">{[c.entreprise, c.contact, c.email, c.telephone].filter(Boolean).join(' · ')}</p>
       {msg.text && <div className="mt-5"><Alert tone={msg.tone}>{msg.text}</Alert></div>}
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div className="mt-6 grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
         <section aria-labelledby="autos-titre" className="min-w-0">
           <h4 id="autos-titre" className="text-xl">Automatisations n8n <span className="text-muted tabular-nums">({presentes.length})</span></h4>
           {presentes.length > 0 && <p className="mt-1 text-sm text-muted">Le client en voit {presentes.filter(a => a.visible).length} sur {presentes.length}, avec la phrase « Ce que le client lit » sous le nom.</p>}
@@ -533,7 +537,7 @@ function CompteClient({ clientId, clients, onSupprime }) {
               <dt className="text-muted">Signé le</dt><dd>{dateLongue(c.date_contrat) || '-'}</dd>
               <dt className="text-muted">Suivi</dt><dd>{c.suivi ? 'Mensuel' : 'Non'}</dd>
             </dl>
-            {c.notes && <p className="mt-3 border-t border-rule pt-3 text-sm whitespace-pre-line">{c.notes}</p>}
+            {c.notes && <p className="mt-3 border-t border-rule pt-3 text-sm [overflow-wrap:anywhere] whitespace-pre-line">{c.notes}</p>}
           </section>
         </aside>
       </div>

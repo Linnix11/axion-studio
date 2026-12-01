@@ -128,7 +128,7 @@ export default function Accueil({ tableau, rechargerTableau }) {
                       <p className="text-muted">
                         {dateCourte(a.date)}
                         {a.entreprise_id && <> · <Link to={lienFiche(a.entreprise_id)} className="text-pen hover:underline">{nomEntreprise(a) || 'Entreprise'}</Link></>}
-                        {a.resultat && <> · {a.resultat}</>}
+                        {a.resultat && a.resultat.length <= 30 && <> · {a.resultat}</>}
                       </p>
                       <p className="line-clamp-2 break-words">{String(a.resume || '').replace(/^#+\s*/gm, '')}</p>
                     </li>
