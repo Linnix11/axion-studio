@@ -62,6 +62,12 @@ nodes = [
         "sendBody": True, "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {"timeout": 30000},
     }, [1320, 0]),
+    # Applique les règles du CRM de l'administration (relances, tâches, résumé du matin) après chaque synchro
+    node("Lancer les automatisations du CRM", "n8n-nodes-base.httpRequest", 4.2, {
+        "method": "POST", "url": "={{ $('Réglages').first().json.crm_url }}", **API_N8N,
+        "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"moteur"}',
+        "options": {"timeout": 30000},
+    }, [1552, 0]),
 ]
 
 def link(conns, a, b):
