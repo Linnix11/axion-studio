@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { btn, textLink } from './ui'
 import { CheckIcon } from './Icons'
-import { company, needs } from '../data'
+import { company } from '../data'
 import { DRAFT_KEY } from '../demande'
 
 const ENDPOINT = '/api/contact.php'
@@ -36,7 +36,8 @@ const failureText = {
 }
 
 export default function ContactForm() {
-  const empty = { nom: '', entreprise: '', email: '', telephone: '', type: needs[0], message: '', site: '' }
+  // entreprise et type restent envoyés au serveur, mais ne sont plus demandés : le message suffit.
+  const empty = { nom: '', entreprise: '', email: '', telephone: '', type: 'Audit gratuit', message: '', site: '' }
   const [values, setValues] = useState(empty)
   const [fromChat, setFromChat] = useState(false)
 
@@ -91,11 +92,13 @@ export default function ContactForm() {
       <div className="drop rounded-xl border-2 border-ok bg-paper p-6 sm:p-8" role="status">
         <p className="flex items-center gap-3 text-2xl leading-tight font-medium">
           <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-ok text-paper"><CheckIcon className="size-4" /></span>
-          Message envoyé
+          Message bien reçu
         </p>
         <p className="mt-4 text-lg leading-[1.6]">
-          Merci {values.nom.split(' ')[0]}. Je vous réponds sous {company.delai} à l’adresse {values.email}.
+          Merci {values.nom.split(' ')[0]}. Je lis votre demande et je vous réponds sous {company.delai}, à l’adresse {values.email}.
+          Vous n’avez rien d’autre à faire.
         </p>
+        <p className="mt-4 leading-[1.6] text-muted">Si ma réponse n’arrive pas, pensez à regarder dans vos courriers indésirables.</p>
         {company.rdv && (
           <p className="mt-4 text-lg leading-[1.6]">
             Pour aller plus vite, <a href={company.rdv} target="_blank" rel="noopener" className={textLink}>choisissez dès maintenant un créneau pour l’audit</a>.
@@ -136,29 +139,19 @@ export default function ContactForm() {
         </p>
       )}
       <div className="grid gap-x-5 sm:grid-cols-2">
-        <Field id="nom" label="Nom" error={errors.nom}>
+        <Field id="nom" label="Votre nom" error={errors.nom}>
           <input {...fieldProps('nom')} autoComplete="name" required />
         </Field>
-        <Field id="entreprise" label="Entreprise (facultatif)">
-          <input {...fieldProps('entreprise')} autoComplete="organization" />
-        </Field>
-      </div>
-      <div className="grid gap-x-5 sm:grid-cols-2">
-        <Field id="email" label="E-mail" error={errors.email}>
+        <Field id="email" label="Votre e-mail" error={errors.email}>
           <input {...fieldProps('email')} type="email" autoComplete="email" required />
         </Field>
-        <Field id="telephone" label="Téléphone (facultatif)" hint="Si vous préférez être rappelé." error={errors.telephone}>
-          <input {...fieldProps('telephone')} type="tel" autoComplete="tel" inputMode="tel"
-                 aria-describedby={errors.telephone ? 'telephone-err' : 'telephone-hint'} />
-        </Field>
       </div>
-      <Field id="type" label="Besoin">
-        <select {...fieldProps('type')}>
-          {needs.map(n => <option key={n}>{n}</option>)}
-        </select>
+      <Field id="telephone" label="Téléphone (facultatif)" hint="Si vous préférez être rappelé." error={errors.telephone}>
+        <input {...fieldProps('telephone')} type="tel" autoComplete="tel" inputMode="tel"
+               aria-describedby={errors.telephone ? 'telephone-err' : 'telephone-hint'} />
       </Field>
-      <Field id="message" label="Votre projet" hint="La tâche concernée, les outils utilisés et le temps qu’elle vous prend." error={errors.message}>
-        <textarea {...fieldProps('message')} rows={6} required className={`${fieldProps('message').className} resize-y`}
+      <Field id="message" label="Votre message" hint="Votre métier et la tâche qui vous fait perdre du temps. Quelques lignes suffisent." error={errors.message}>
+        <textarea {...fieldProps('message')} rows={5} required className={`${fieldProps('message').className} resize-y`}
                   aria-describedby={errors.message ? 'message-err' : 'message-hint'} />
       </Field>
       {/* Champ piège pour les robots, invisible pour les visiteurs */}
@@ -167,9 +160,9 @@ export default function ContactForm() {
         <input id="site" name="site" tabIndex={-1} autoComplete="off" value={values.site} onChange={onChange} />
       </div>
       <button type="submit" disabled={state === 'sending'} className={`${btn.primary} disabled:cursor-wait disabled:opacity-70`}>
-        {state === 'sending' ? 'Envoi en cours…' : 'Envoyer la demande'}
+        {state === 'sending' ? 'Envoi en cours…' : 'Envoyer ma demande'}
       </button>
-      <p className="mt-4 text-sm text-muted">Prestations réservées aux professionnels (entreprises, indépendants, associations).</p>
+      <p className="mt-4 text-sm text-muted">Gratuit et sans engagement. Réservé aux professionnels (entreprises, indépendants, associations).</p>
       <div role="status" aria-live="polite">
         {state === 'failed' && (
           <div className="drop mt-5 rounded-md border border-error p-4">

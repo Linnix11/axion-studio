@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
-import { PageHeader, textLink, Section, CtaBand, AuditLink, standaloneLink, usePageMeta } from '../components/ui'
+import { PageHeader, textLink, Section, SectionHead, CtaBand, AuditLink, standaloneLink, usePageMeta } from '../components/ui'
+import Demo from '../components/Demo'
 import { useCases } from '../data'
 
 export default function Exemples() {
@@ -40,6 +41,13 @@ export default function Exemples() {
           Pour aller plus loin : comment <Link to="/blog/devis-artisan-automatiser/" className={textLink}>préparer un devis d’artisan à partir de la demande</Link>,
           et comment <Link to="/blog/relances-factures-impayees/" className={textLink}>automatiser les relances de factures impayées</Link>.
         </p>
+      </Section>
+
+      <Section id="demo" tone="alt" note="Démonstration en 5 étapes">
+        <SectionHead title="Regardez une demande de devis se traiter seule">
+          Un client vous écrit. Sa demande est lue et rangée, et une réponse vous attend. Lancez la démonstration.
+        </SectionHead>
+        <Demo />
       </Section>
 
       <CtaBand title="Votre cas n’est pas dans la liste ?" text="Chaque entreprise a ses propres tâches répétitives. Décrivez la vôtre, je vous dis si elle peut être automatisée." />

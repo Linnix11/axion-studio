@@ -7,10 +7,10 @@ export default function AgenceN8n() {
   usePageMeta('/agence-n8n')
   return (
     <>
-      <PageHeader title={n8n.title} note="Workflows n8n sur mesure">{n8n.intro}</PageHeader>
+      <PageHeader title={n8n.title} note="Automatisations n8n sur mesure">{n8n.intro}</PageHeader>
 
       <Section note="Pourquoi n8n">
-        <SectionHead title="Pourquoi choisir n8n pour automatiser votre entreprise" />
+        <SectionHead title="Pourquoi n8n pour votre entreprise" />
         <ul className="grid gap-5 md:grid-cols-2">
           {n8n.pourquoi.map(p => (
             <li key={p.titre} className="rounded-xl border border-rule bg-paper p-6">
@@ -20,9 +20,8 @@ export default function AgenceN8n() {
           ))}
         </ul>
         <p className="mt-8 max-w-[64ch] text-lg leading-[1.6] text-muted">
-          n8n n’est pas toujours le bon choix : pour un petit besoin, Make ou Zapier peuvent suffire.
-          Le comparatif est dans l’article <Link to="/blog/n8n-make-zapier-comparatif/" className={textLink}>n8n, Make ou Zapier : quel outil choisir</Link>.
-          Pour découvrir l’outil : <Link to="/blog/n8n-c-est-quoi/" className={textLink}>n8n, c’est quoi ?</Link> et <Link to="/blog/agent-ia-n8n/" className={textLink}>créer un agent IA avec n8n</Link>.
+          n8n n’est pas toujours le bon choix : pour un petit besoin, Make ou Zapier suffisent. Pour en savoir plus : <Link to="/blog/n8n-c-est-quoi/" className={textLink}>n8n, c’est quoi ?</Link>,{' '}
+          <Link to="/blog/n8n-make-zapier-comparatif/" className={textLink}>n8n, Make ou Zapier</Link> et <Link to="/blog/agent-ia-n8n/" className={textLink}>créer un agent IA avec n8n</Link>.
         </p>
       </Section>
 
@@ -37,9 +36,9 @@ export default function AgenceN8n() {
         </div>
       </Section>
 
-      <Section note="Exemples de workflows">
-        <SectionHead title="Des workflows n8n concrets">
-          D’autres cas par métier : <Link to="/automatisation/artisans-batiment/" className={textLink}>artisans</Link>,{' '}
+      <Section note="Exemples">
+        <SectionHead title="Ce que n8n peut faire pour vous">
+          D’autres exemples par métier : <Link to="/automatisation/artisans-batiment/" className={textLink}>artisans</Link>,{' '}
           <Link to="/automatisation/experts-comptables/" className={textLink}>experts-comptables</Link>,{' '}
           <Link to="/automatisation/agences-immobilieres/" className={textLink}>agences immobilières</Link>,{' '}
           <Link to="/exemples/" className={textLink}>et tous les exemples</Link>.
@@ -66,7 +65,7 @@ export default function AgenceN8n() {
         </dl>
       </Section>
 
-      <CtaBand title="Un workflow n8n à créer ou à reprendre ?" />
+      <CtaBand title="Une automatisation n8n à créer ou à reprendre ?" />
     </>
   )
 }

@@ -7,7 +7,7 @@ import { preparerDemande } from '../demande'
 
 /** Bouton d’audit gratuit : page de réservation Google Agenda si `company.rdv` est rempli, sinon formulaire
  *  de contact, pré-rempli avec `demande` (le contexte du visiteur : formule, métier, temps calculé…). */
-export function AuditLink({ className, demande, children = 'Réserver un audit gratuit' }) {
+export function AuditLink({ className, demande, children = 'Audit gratuit' }) {
   if (company.rdv) return <a href={company.rdv} target="_blank" rel="noopener" className={className}>{children}</a>
   return <Link to="/contact/" onClick={() => demande && preparerDemande(demande)} className={className}>{children}</Link>
 }

@@ -9,9 +9,8 @@ export default function Tarifs() {
   return (
     <>
       <PageHeader title="Tarifs de l’automatisation pour TPE, dès 150 €" note="Forfait, jamais à l’heure">
-        Chez Axion Studio, un projet d’automatisation coûte à partir de 150 € au forfait et le suivi mensuel à partir de
-        250 € par mois, sans engagement. L’audit de 30 minutes qui précède est gratuit et le prix exact du projet est fixé par
-        écrit avant de commencer. Pas de facturation à l’heure : vous savez ce que vous payez avant de vous engager.
+        Chez Axion Studio, l’audit de 30 minutes est gratuit. Un projet coûte à partir de 150 € au forfait, le suivi
+        à partir de 250 € par mois, sans engagement. Le prix exact est fixé par écrit avant de commencer.
       </PageHeader>
 
       <Section note="3 formules">
@@ -28,47 +27,18 @@ export default function Tarifs() {
               <ul className="mt-6 mb-8 border-t border-rule">
                 {o.items.map(i => <li key={i} className="border-b border-rule py-3">{i}</li>)}
               </ul>
-              <Link to="/contact/" onClick={() => preparerDemande(`Bonjour,\n\nJe m’intéresse à la formule ${o.name}. Mon besoin : `)} className={`${o.featured ? btn.primary : btn.ghost} mt-auto`}>{o.cta}</Link>
+              <Link to="/contact/" onClick={() => preparerDemande(`Bonjour,\n\nJe m’intéresse à la formule ${o.name}. Mon besoin : `)} className={`${o.price === 'Offert' ? btn.primary : btn.ghost} mt-auto`}>{o.cta}</Link>
             </article>
           ))}
         </div>
         <div className="mt-10 max-w-[64ch] space-y-3 leading-[1.6] text-muted">
           <p className="font-sans font-medium text-ink">Prestations réservées aux professionnels : entreprises, indépendants, professions libérales et associations.</p>
-          <p>TVA non applicable, article 293 B du CGI : les prix indiqués sur les devis sont les prix que vous payez.
-            Acompte, paiement et conditions détaillés dans les <Link to="/cgv/" className={textLink}>conditions générales de vente</Link>.</p>
-          <p>
-            Les abonnements aux outils d’automatisation ou d’IA (par exemple n8n, Make ou une API d’IA) restent à votre
-            nom et à votre charge. Je vous indique leur coût dans la proposition.
-            {' '}<Link to="/faq/" className={textLink}>Voir les questions fréquentes</Link>
-          </p>
-          <p>Comment se déroule un projet : <Link to="/methode/" className={textLink}>les étapes, de l’audit gratuit au suivi</Link>.</p>
+          <p>TVA non applicable, article 293 B du CGI : le prix du devis est le prix que vous payez.
+            Acompte et paiement détaillés dans les <Link to="/cgv/" className={textLink}>conditions générales de vente</Link>.</p>
         </div>
       </Section>
 
-      <Section tone="alt" note="Ce qui fait le prix">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 className="text-[2rem] leading-tight">Ce qui fait varier le prix d’un projet</h2>
-            <ul className="mt-6 list-disc space-y-2 pl-6 text-lg leading-[1.6] marker:text-pen">
-              <li>Le nombre de logiciels à relier, et s’ils proposent une connexion (API) ou non.</li>
-              <li>Les étapes d’intelligence artificielle : lecture de documents, tri, rédaction de brouillons.</li>
-              <li>Le volume de données et les cas particuliers à prévoir.</li>
-              <li>La reprise de l’existant : fichiers à nettoyer, workflows à corriger.</li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-[2rem] leading-tight">Ce qui est toujours inclus</h2>
-            <ul className="mt-6 list-disc space-y-2 pl-6 text-lg leading-[1.6] marker:text-pen">
-              <li>L’audit gratuit de 30 minutes et une proposition écrite sous 72 heures.</li>
-              <li>La construction et les tests sur vos données réelles.</li>
-              <li>La documentation en mots simples, et tout reste à votre nom.</li>
-              <li>Un mois de suivi : corrections sans frais si quelque chose ne marche pas.</li>
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      <Section note="Questions sur les prix">
+      <Section tone="alt" note="Questions sur les prix">
         <h2 className="text-[2rem] leading-tight">Questions fréquentes sur les tarifs</h2>
         <dl className="mt-8 max-w-3xl space-y-8 text-lg leading-[1.6]">
           {tarifsFaq.map(f => (

@@ -1,46 +1,37 @@
 import { Link } from 'react-router'
-import { PageHeader, textLink, Section, SectionHead, CtaBand, usePageMeta } from '../components/ui'
+import { PageHeader, textLink, standaloneLink, Section, SectionHead, CtaBand, usePageMeta } from '../components/ui'
 import { steps, proposalSample as ps } from '../data'
-import { Guarantees } from '../components/Trust'
-
-const needed = [
-  'Une heure de votre temps pour l’audit et la validation de la proposition',
-  'Des accès aux outils concernés, que vous pouvez retirer à tout moment',
-  'Quelques exemples réels : e-mails, factures, exports, pour tester',
-  'Un interlocuteur disponible pour valider chaque étape',
-]
 
 export default function Methode() {
   usePageMeta('/methode')
   return (
     <>
-      <PageHeader title="Méthode : de l’audit gratuit au suivi" note="4 étapes, aucune surprise">
-        Un projet d’automatisation avec Axion Studio se déroule en quatre étapes : un audit gratuit de 30 minutes, une
-        proposition écrite au forfait sous 72 h, la mise en place en 1 à 4 semaines avec des tests sur vos vraies
-        données, puis un mois de suivi inclus. Vous validez chaque étape avant de passer à la suivante et le prix est
-        fixé à l’avance.
+      <PageHeader title="Comment ça se passe" note="4 étapes, prix fixé à l’étape 2">
+        Un projet avec Axion Studio se déroule en quatre étapes, de l’audit gratuit au suivi. Vous validez chaque étape
+        avant de passer à la suivante, et le prix est fixé avant de commencer.
       </PageHeader>
 
-      <Section note="Vous validez chaque étape">
+      <Section note="Ce que je fais, ce que vous faites">
         <ol className="border-t-2 border-ink">
           {steps.map((s, i) => (
             <li key={s.title} className="grid gap-3 border-b border-rule py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10">
               <div>
-                <p className="text-sm text-pen">Étape {i + 1}, {s.duration}</p>
+                <p className="text-sm font-semibold text-pen">Étape {i + 1} · {s.duration}</p>
                 <h2 className="mt-1 text-[2rem] leading-tight">{s.title}</h2>
               </div>
               <div className="max-w-[62ch]">
                 <p className="text-lg leading-[1.6]">{s.text}</p>
-                <p className="mt-3 text-lg leading-[1.6] text-muted">{s.detail}</p>
+                <p className="mt-3 text-lg leading-[1.6] text-muted"><span className="font-semibold text-ink">À vous : </span>{s.detail}</p>
               </div>
             </li>
           ))}
         </ol>
+        <p className="mt-8"><Link to="/a-propos/" className={standaloneLink}>Mes garanties et qui je suis</Link></p>
       </Section>
 
       <Section tone="alt" note="Ce que vous recevez à l’étape 2">
         <SectionHead title="À quoi ressemble une proposition">
-          Un document d’une page, sans jargon, qui dit exactement ce qui sera fait, en combien de temps et pour quel prix.
+          Un document d’une page, sans jargon : ce qui sera fait, en combien de temps et pour quel prix.
         </SectionHead>
         <article className="max-w-3xl rounded-xl border border-rule bg-paper">
           <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule px-6 py-4">
@@ -66,21 +57,6 @@ export default function Methode() {
         <p className="mt-8 max-w-[62ch] text-lg leading-[1.6] text-muted">
           Ce qui fait varier le prix : <Link to="/blog/cout-automatisation-petite-entreprise/" className={textLink}>combien coûte une automatisation pour une petite entreprise</Link>.
         </p>
-      </Section>
-
-      <Section note="Votre part, mes garanties">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="mb-8 text-[2rem] leading-tight">Ce dont j’ai besoin de votre part</h2>
-            <ul className="border-t-2 border-ink">
-              {needed.map(n => <li key={n} className="border-b border-rule py-4 text-lg leading-[1.5]">{n}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h2 className="mb-8 text-[2rem] leading-tight">Mes garanties</h2>
-            <Guarantees />
-          </div>
-        </div>
       </Section>
 
       <CtaBand />

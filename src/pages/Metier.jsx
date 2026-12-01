@@ -4,7 +4,8 @@ import { metiers } from '../data'
 import { posts } from '../blog.js?meta'
 import NotFound from './NotFound'
 
-/** Page « Automatisation pour … » d'un métier (contenu dans data.js, tableau metiers). */
+/** Page « Automatisation pour … » d'un métier (contenu dans data.js, tableau metiers).
+ *  Ordre volontairement court : ce qu'on vous enlève, les tâches, un exemple, ce qui reste à vous, la FAQ. */
 export default function Metier() {
   const { slug } = useParams()
   const m = metiers.find(x => x.slug === slug)
@@ -15,10 +16,10 @@ export default function Metier() {
 
   return (
     <>
-      <PageHeader title={m.title} note={m.cible}>{m.reponse || m.probleme}</PageHeader>
+      <PageHeader title={m.title} note={m.cible}>{m.reponse}</PageHeader>
 
-      <Section note={`${m.taches.length} tâches qui se répètent`}>
-        <SectionHead title="Ce qui peut être automatisé">{m.reponse && m.probleme}</SectionHead>
+      <Section note="Ce que vous n’aurez plus à faire">
+        <SectionHead title="Les tâches qui se font seules">{m.probleme}</SectionHead>
         <ul className="grid gap-5 md:grid-cols-2">
           {m.taches.map(t => (
             <li key={t.titre} className="rounded-xl border border-rule bg-paper p-6">
@@ -27,68 +28,37 @@ export default function Metier() {
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <AuditLink className={btn.primary} demande={`Bonjour,\n\nMon activité : ${m.nom.toLowerCase()}. La tâche qui me prend le plus de temps : `} />
-          <Link to="/tarifs/" className={btn.ghost}>Voir les tarifs</Link>
+        <p className="mt-6 max-w-3xl leading-[1.6] text-muted">Vous gardez vos outils : {m.outils.join(', ')}.</p>
+        <div className="mt-8">
+          <AuditLink className={btn.primary} demande={`Bonjour,\n\nMon activité : ${m.nom.toLowerCase()}. La tâche qui me prend le plus de temps : `} />
         </div>
       </Section>
 
-      {m.etapes && (
-        <Section tone="alt" note="Un exemple pas à pas">
-          <SectionHead title="Concrètement, comment ça se passe" />
-          <ol className="max-w-3xl space-y-4">
-            {m.etapes.map((e, i) => (
-              <li key={e} className="grid grid-cols-[2.5rem_1fr] gap-3 text-lg leading-[1.6]">
-                <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-pen font-sans text-base font-medium text-paper">{i + 1}</span>
-                <span>{e}</span>
-              </li>
-            ))}
-          </ol>
-        </Section>
-      )}
-
-      <Section note="Ordre de grandeur, à confirmer à l’audit">
-        <SectionHead title="Avant, après" />
-        <article className="max-w-3xl rounded-xl border border-rule bg-paper p-6 sm:p-8">
-          <p className="font-display text-4xl leading-none font-extrabold [font-stretch:85%]">{m.exemple.gain}</p>
-          <p className="mt-2 text-sm text-muted">de temps rendu, en moyenne indicative</p>
-          <p className="mt-6 leading-[1.6] text-muted line-through decoration-pen/60">{m.exemple.avant}</p>
-          <p className="mt-3 leading-[1.6]">{m.exemple.apres}</p>
-        </article>
+      <Section tone="alt" note="Un exemple pas à pas">
+        <SectionHead title="Concrètement, comment ça se passe" />
+        <ol className="max-w-3xl space-y-4">
+          {m.etapes.map((e, i) => (
+            <li key={e} className="grid grid-cols-[2.5rem_1fr] gap-3 text-lg leading-[1.6]">
+              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-pen font-sans text-base font-medium text-paper">{i + 1}</span>
+              <span>{e}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-3xl text-lg leading-[1.6]">
+          Temps rendu, en ordre de grandeur : <strong>{m.exemple.gain}</strong>. On le vérifie ensemble pendant l’audit.
+        </p>
       </Section>
 
-      {m.limites && (
-        <Section tone="alt" note="Ce qui ne s’automatise pas">
-          <SectionHead title="Ce qui reste entre vos mains">
-            L’automatisation prend les tâches répétitives, pas les décisions. Dans ce métier, ces points restent les vôtres :
-          </SectionHead>
-          <ul className="max-w-3xl list-disc space-y-2 pl-6 text-lg leading-[1.6] marker:text-pen">
-            {m.limites.map(l => <li key={l}>{l}</li>)}
-          </ul>
-        </Section>
-      )}
-
-      <Section note="Vos outils d’abord">
-        <SectionHead title="Avec les outils que vous utilisez déjà">
-          Je relie vos logiciels entre eux au lieu de vous en imposer de nouveaux. Exemples courants dans ce métier :
+      <Section note="Ce qui reste à vous">
+        <SectionHead title="Ce que vous gardez en main">
+          L’automatisation fait les tâches répétitives. Les décisions restent les vôtres :
         </SectionHead>
-        <ul className="flex flex-wrap gap-2">
-          {m.outils.map(o => <li key={o} className="rounded-md border border-rule bg-paper px-3 py-2">{o}</li>)}
+        <ul className="max-w-3xl list-disc space-y-2 pl-6 text-lg leading-[1.6] marker:text-pen">
+          {m.limites.map(l => <li key={l}>{l}</li>)}
         </ul>
       </Section>
 
-      {m.audit && (
-        <Section tone="alt" note="Audit gratuit de 30 minutes">
-          <SectionHead title="Ce que l’audit regarde chez vous">
-            En 30 minutes, en visio ou par téléphone, on fait le tour de ces points. Vous repartez avec la liste de ce qui vaut la peine d’être automatisé, même si vous ne donnez pas suite.
-          </SectionHead>
-          <ul className="max-w-3xl list-disc space-y-2 pl-6 text-lg leading-[1.6] marker:text-pen">
-            {m.audit.map(a => <li key={a}>{a}</li>)}
-          </ul>
-        </Section>
-      )}
-
-      <Section note="Questions fréquentes">
+      <Section tone="alt" note="Questions fréquentes">
         <SectionHead title="Vos questions" />
         <div className="max-w-3xl border-t-2 border-ink">
           {m.faq.map(f => (
@@ -103,7 +73,7 @@ export default function Metier() {
         </div>
       </Section>
 
-      <Section tone="alt" note="Pour aller plus loin">
+      <Section note="Pour aller plus loin">
         {lectures.length > 0 && (
           <>
             <SectionHead title="À lire sur le blog" />
@@ -117,7 +87,7 @@ export default function Metier() {
             </ul>
           </>
         )}
-        <SectionHead title="L’automatisation dans d’autres métiers" />
+        <SectionHead title="Les autres métiers" />
         <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {autres.map(x => <li key={x.slug}><Link to={`/automatisation/${x.slug}/`} className={standaloneLink}>{x.nom}</Link></li>)}
         </ul>

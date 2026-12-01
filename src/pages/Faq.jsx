@@ -7,7 +7,7 @@ export default function Faq() {
   return (
     <>
       <PageHeader title="Questions fréquentes sur l’automatisation et l’IA" note={`${faq.length} questions avant de se lancer`} />
-      <Section note="Cliquez pour lire la réponse">
+      <Section note="Touchez une question pour lire la réponse">
         <div className="max-w-3xl border-t-2 border-ink">
           {faq.map(f => (
             <details key={f.q} className="group border-b border-rule">

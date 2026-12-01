@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { Container } from './ui'
 import { LogoMark } from './Logo'
-import { company, nav, services, metiers } from '../data'
+import { company, nav, footerNav, services, metiers } from '../data'
 
 const link = 'inline-flex min-h-11 items-center text-ink no-underline hover:text-pen'
 
@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="max-w-xs">
           <p className="flex items-center gap-2.5 text-lg font-semibold"><LogoMark className="h-7 w-auto text-ink" />{company.brand}</p>
           <p className="mt-2 text-base leading-[1.6] text-muted">
-            Automatisation des processus, intelligence artificielle et sites web pour les TPE, PME et indépendants.
+            J’automatise les tâches répétitives des artisans, commerçants, indépendants et petites entreprises. Projets dès 150 €, audit gratuit.
           </p>
         </div>
         <div>
@@ -25,7 +25,7 @@ export default function Footer() {
         </div>
         <div>
           <h2 className="mb-2 text-base">Le studio</h2>
-          <ul className="space-y-2">{nav.filter(n => n.to !== '/services/').map(n => <li key={n.to}><Link className={link} to={n.to}>{n.label}</Link></li>)}<li><Link className={link} to="/realisations/">Réalisations</Link></li><li><Link className={link} to="/securite/">Sécurité et données</Link></li></ul>
+          <ul className="space-y-2">{[...nav.filter(n => n.to !== '/services/'), ...footerNav].map(n => <li key={n.to}><Link className={link} to={n.to}>{n.label}</Link></li>)}</ul>
         </div>
         <div>
           <h2 className="mb-2 text-base">Contact</h2>

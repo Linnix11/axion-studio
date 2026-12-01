@@ -1,8 +1,7 @@
 import { Link } from 'react-router'
 import { PageHeader, Section, SectionHead, btn, usePageMeta } from '../components/ui'
 import ContactForm from '../components/ContactForm'
-import { CheckIcon } from '../components/Icons'
-import { company, guarantees } from '../data'
+import { company } from '../data'
 import { contactFaq } from '../n8n'
 
 export default function Contact() {
@@ -11,13 +10,12 @@ export default function Contact() {
     ['E-mail', <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center text-pen">{company.email.split('@')[0]}@<wbr />{company.email.split('@')[1]}</a>],
     ['Téléphone', <a href={`tel:${company.phoneHref}`} className="inline-flex min-h-11 items-center text-pen">{company.phone}</a>],
     ['Zone', `${company.city}, Île-de-France, et à distance partout en France`],
-    ['Délai de réponse', `Sous ${company.delai}`],
   ]
   return (
     <>
-      <PageHeader title="Parlons de votre semaine : audit gratuit de 30 minutes" note={`Réponse sous ${company.delai}`}>
-        Décrivez la tâche qui vous fait perdre du temps. Je vous réponds sous {company.delai} pour fixer l’audit
-        gratuit de 30 minutes.
+      <PageHeader title="Demandez votre audit gratuit de 30 minutes" note={`Réponse sous ${company.delai}`}>
+        Dites-moi en quelques lignes la tâche qui vous fait perdre du temps. Je vous réponds sous {company.delai} pour
+        fixer l’audit, par téléphone ou en visio.
       </PageHeader>
       <Section note="Audit gratuit, sans engagement">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
@@ -32,9 +30,9 @@ export default function Contact() {
             </ul>
             <h2 className="mt-10 text-2xl leading-tight">Ce qui se passe ensuite</h2>
             <ol className="mt-4 space-y-3 text-lg leading-[1.6] text-muted">
-              <li>1. Je lis votre message et vous propose un créneau pour l’audit, sous {company.delai}.</li>
-              <li>2. On échange 30 minutes, en visio ou par téléphone, sur votre semaine et vos outils. Je vous dis ce qui peut être automatisé, et ce qui ne vaut pas la peine de l’être.</li>
-              <li>3. Si vous le souhaitez, vous recevez une proposition chiffrée au forfait sous 72 heures : ce qui sera construit, le prix, le délai et le temps gagné estimé. Sans engagement ni relance insistante.</li>
+              <li>1. Je vous réponds sous {company.delai} pour fixer l’audit.</li>
+              <li>2. On parle 30 minutes de votre semaine. Je vous dis ce qui peut se faire tout seul, et ce qui n’en vaut pas la peine.</li>
+              <li>3. Si vous le souhaitez, vous recevez un prix au forfait par écrit sous 72 heures. Sans engagement ni relance.</li>
             </ol>
           </div>
           {/* Sur mobile, le formulaire passe avant les coordonnées */}
@@ -48,14 +46,6 @@ export default function Contact() {
               </div>
             )}
             <ContactForm />
-            <ul className="mt-6 space-y-3">
-              {guarantees.slice(0, 3).map(g => (
-                <li key={g.title} className="flex gap-3 text-sm">
-                  <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-ok text-paper"><CheckIcon className="size-3" /></span>
-                  <span><strong>{g.title}.</strong> <span className="text-muted">{g.text}</span></span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Section>

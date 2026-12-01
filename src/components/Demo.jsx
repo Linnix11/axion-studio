@@ -16,7 +16,7 @@ function Check({ done, active }) {
   )
 }
 
-/** Démonstration déclenchée par le visiteur : un e-mail devient une fiche CRM et un brouillon. */
+/** Démonstration déclenchée par le visiteur : un e-mail devient une fiche client et un brouillon. */
 export default function Demo() {
   const [stage, setStage] = useState(0) // 0 = pas lancé, n = nombre d’étapes terminées
   const [running, setRunning] = useState(false)
@@ -82,7 +82,7 @@ export default function Demo() {
           ) : (
             <div className="mt-4 space-y-4">
               <dl className="drop rounded-md border border-rule text-sm">
-                <div className="border-b border-rule bg-paper-2 px-4 py-2 font-medium">Fiche CRM</div>
+                <div className="border-b border-rule bg-paper-2 px-4 py-2 font-medium">Fiche client</div>
                 {demo.record.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[90px_1fr] gap-2 border-b border-rule px-4 py-2 last:border-0">
                     <dt className="text-muted">{k}</dt><dd>{v}</dd>

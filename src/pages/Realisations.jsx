@@ -28,9 +28,9 @@ function Apercu({ apercu: a }) {
 }
 
 const GROUPES = [
-  { id: 'batiment', titre: 'Artisans du bâtiment et services', texte: 'Des sites rapides et sobres, pensés pour un téléphone en 4G : ils s’affichent tout de suite et mènent au devis.' },
-  { id: 'axion', titre: 'Mon propre site', texte: 'Le site d’Axion Studio, en ligne : conçu, écrit et développé par moi.' },
-  { id: 'immersif', titre: 'Sites immersifs', texte: 'Pour une entreprise qui veut se démarquer : effets au défilement et 3D sur grand écran, une page simple et légère sur mobile.' },
+  { id: 'batiment', titre: 'Artisans du bâtiment et services', texte: 'Des sites sobres, qui s’affichent tout de suite sur téléphone et mènent au devis.' },
+  { id: 'axion', titre: 'Mon propre site', texte: 'Le site d’Axion Studio, conçu, écrit et développé par moi.' },
+  { id: 'immersif', titre: 'Sites immersifs', texte: 'Pour se démarquer : effets et 3D sur grand écran, une page simple et légère sur téléphone.' },
 ]
 
 export default function Realisations() {
@@ -38,9 +38,8 @@ export default function Realisations() {
   return (
     <>
       <PageHeader title="Réalisations : sites vitrine" note="Sites web">
-        Je crée des sites vitrine soignés, rapides et reliés à vos outils : un formulaire qui crée la fiche client,
-        une prise de rendez-vous qui remplit votre agenda, une confirmation envoyée seule. Voici des concepts de
-        démonstration, d’abord pour les artisans du bâtiment, puis mon propre site et des sites plus spectaculaires.
+        Des sites vitrine rapides, lisibles sur téléphone et reliés à vos outils : une demande de devis crée la fiche
+        client, une réservation remplit votre agenda. Voici mon propre site et des concepts de démonstration.
       </PageHeader>
 
       {GROUPES.map((g, i) => {
@@ -87,8 +86,8 @@ export default function Realisations() {
 
       <Section>
         <p className="max-w-[64ch] text-lg leading-[1.6] text-muted">
-          Les démos présentent des entreprises inventées. Leurs formulaires n’envoient rien : chaque démo explique ce qui
-          se passerait chez un vrai client. Le détail de l’offre est sur la page <Link to="/services/#sites-web" className={textLink}>services</Link>.
+          Les démos présentent des entreprises inventées et leurs formulaires n’envoient rien. Le détail de l’offre est
+          sur la page <Link to="/services/#sites-web" className={textLink}>services</Link>.
         </p>
       </Section>
 

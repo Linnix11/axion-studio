@@ -71,7 +71,7 @@ export default function Header() {
               <NavLink key={item.to} to={item.to} className={linkClass}>{item.label}</NavLink>
             ))}
             <a href={`tel:${company.phoneHref}`} className={`flex min-h-11 items-center whitespace-nowrap text-base text-ink no-underline hover:text-pen ${c.phone}`}>{company.phone}</a>
-            <Link to="/contact/" className={`${btn.primary} mt-3 min-h-11 whitespace-nowrap ${c.contact}`}>Contact</Link>
+            <AuditLink className={`${btn.primary} mt-3 min-h-11 whitespace-nowrap ${c.contact}`}>Audit gratuit</AuditLink>
           </nav>
 
           {/* Sur mobile, le bouton d'audit reste visible sans ouvrir le menu */}
