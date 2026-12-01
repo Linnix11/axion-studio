@@ -1,0 +1,47 @@
+// Envoie la prospection du Mac (~/Documents/Axion-prospection : prospects.csv, fiches/*.md, contacts/*.md) dans le CRM
+// en ligne (administration d'axionstudio.fr). Lancé par l'agent prospect-chef à la fin de chaque tournée, ou à la main :
+//   node scripts/envoyer-prospects.mjs
+// Sans doublon : un prospect déjà présent n'est pas recréé, un statut posé dans le CRM n'est pas écrasé, un « désinscrit » ne bouge plus.
+//
+// Jeton : le même que n8n (crm_n8n_token), rangé une fois pour toutes dans ~/.config/axion/crm-token (lisible par vous seul).
+// Il n'est jamais affiché. Variables facultatives : AXION_PROSPECTION (dossier), AXION_CRM_URL (adresse de n8n.php).
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
+import { join, basename } from 'node:path'
+import { homedir } from 'node:os'
+
+const DOSSIER = process.env.AXION_PROSPECTION || join(homedir(), 'Documents', 'Axion-prospection')
+const URL_CRM = process.env.AXION_CRM_URL || 'https://axionstudio.fr/api/crm/n8n.php'
+const FICHIER_JETON = join(homedir(), '.config', 'axion', 'crm-token')
+
+function arreter(message) { console.error(message); process.exit(1) }
+
+if (!existsSync(FICHIER_JETON)) arreter(`Jeton absent : créez ${FICHIER_JETON} (voir docs/prospection-sans-site.md, « Envoi automatique dans le CRM »).`)
+if ((statSync(FICHIER_JETON).mode & 0o077) !== 0) arreter(`${FICHIER_JETON} est lisible par d'autres comptes : lancez  chmod 600 ${FICHIER_JETON}`)
+const jeton = readFileSync(FICHIER_JETON, 'utf8').trim()
+if (jeton.length < 32) arreter('Le jeton semble incomplet (moins de 32 caractères).')
+
+const csvChemin = join(DOSSIER, 'prospects.csv')
+if (!existsSync(csvChemin)) arreter(`Aucun fichier ${csvChemin} : rien à envoyer.`)
+
+/** fiches/123456789.md → { "123456789": texte } */
+function lireMd(sousDossier) {
+  const d = join(DOSSIER, sousDossier)
+  if (!existsSync(d)) return {}
+  return Object.fromEntries(readdirSync(d).filter(f => /^\d{9}\.md$/.test(f)).map(f => [basename(f, '.md'), readFileSync(join(d, f), 'utf8')]))
+}
+
+const corps = { action: 'prospects', csv: readFileSync(csvChemin, 'utf8'), fiches: lireMd('fiches'), scripts: lireMd('contacts') }
+let reponse
+try {
+  reponse = await fetch(URL_CRM, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Axion-Token': jeton },
+    body: JSON.stringify(corps),
+    signal: AbortSignal.timeout(60000),
+  })
+} catch (e) { arreter(`Le CRM ne répond pas (${e.message}). Vérifiez la connexion internet.`) }
+
+const r = await reponse.json().catch(() => ({}))
+if (reponse.status === 401) arreter('Jeton refusé par le CRM : recopiez la valeur de crm_n8n_token dans ' + FICHIER_JETON + '.')
+if (!reponse.ok || !r.ok) arreter(`Envoi refusé (HTTP ${reponse.status}) : ${r.message || r.error || 'erreur inconnue'}`)
+console.log(`CRM en ligne : ${r.ajoutes} prospect(s) ajouté(s), ${r.mis_a_jour} mis à jour, ${r.inchanges} inchangé(s)` + (r.ignores ? `, ${r.ignores} ligne(s) ignorée(s)` : '') + '.')

@@ -11,6 +11,9 @@
 //
 // POST {"action":"moteur"}
 //   → applique les règles d'automatisation du CRM (à appeler toutes les 15 minutes) et renvoie le bilan.
+//
+// POST {"action":"prospects","csv":"…","fiches":{siren:texte},"scripts":{siren:texte}}
+//   → importe la prospection dans le CRM (envoyé par scripts/envoyer-prospects.mjs après chaque tournée des agents).
 
 require __DIR__ . '/_crm.php';
 
@@ -84,6 +87,20 @@ if ($action === 'moteur') {
   require_once __DIR__ . '/_crm_schema.php';
   require_once __DIR__ . '/_crm_auto.php';
   reply(200, ['ok' => true] + crm_moteur());
+}
+
+if ($action === 'prospects') {
+  require_once __DIR__ . '/_crm_schema.php';
+  // _crm_relation.php déclare aussi les routes de l'administration : ici on n'en veut que les fonctions
+  if (!function_exists('crm_route')) { function crm_route(string $m, string $c, callable $f): void {} }
+  if (!function_exists('crm_erreur')) {
+    function crm_erreur(int $statut, string $message, array $champs = []): void {
+      reply($statut, ['ok' => false, 'error' => $statut === 422 ? 'validation' : 'crm', 'message' => $message, 'fields' => (object) $champs]);
+    }
+  }
+  require_once __DIR__ . '/_crm_relation.php';
+  crm_db();
+  reply(200, ['ok' => true] + crm_rel_importer_prospects($d));
 }
 
 reply(400, ['ok' => false, 'error' => 'action']);

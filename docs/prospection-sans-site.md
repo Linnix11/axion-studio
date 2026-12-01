@@ -61,6 +61,18 @@ Colonnes de `prospects.csv` (séparateur `;`, UTF-8) :
   Les démos sont présentées comme des exemples d'entreprises fictives. Prix : ceux de `src/data.js` (offres), sans remise inventée.
 - **Durée** : effacer une ligne 3 ans après le dernier contact sans réponse (sauf `désinscrit`, gardé pour ne pas recontacter).
 
+## Envoi automatique dans le CRM
+
+À la fin de chaque tournée, `prospect-chef` lance `node scripts/envoyer-prospects.mjs` : les prospects arrivent dans l'administration
+d'axionstudio.fr (onglet Entreprises), avec leur fiche d'analyse et leur script d'appel dans l'historique. Sans doublon ; un statut
+noté dans le CRM (appelé, intéressé…) n'est jamais écrasé ; un « désinscrit » ne bouge plus. Ensuite, **le CRM fait foi** :
+c'est là qu'Arthur note ses appels. Le fichier `prospects.csv` reste la mémoire des agents.
+
+Une seule fois, ranger sur le Mac le jeton déjà utilisé par n8n (`crm_n8n_token`, dans `domains/axionstudio.fr/axion-config.php`
+sur Hostinger) : le copier, puis dans le Terminal
+`mkdir -p ~/.config/axion && pbpaste > ~/.config/axion/crm-token && chmod 600 ~/.config/axion/crm-token`.
+Le script ne l'affiche jamais. Côté serveur : `public/api/crm/n8n.php`, action `prospects`.
+
 ## Les agents (`.claude/agents/`)
 
 | Agent | Rôle |

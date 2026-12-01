@@ -49,6 +49,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 - `POST /import/prospects` `{ csv, fiches: { siren: texte }, scripts: { siren: texte } }` : textes envoyés par l'interface (fichiers choisis
   sur le Mac : `prospects.csv`, `fiches/*.md`, `contacts/*.md`) ; dédoublonne par siren ; ne sort jamais une entreprise de `désinscrit` ;
   renvoie `{ ajoutes, mis_a_jour, inchanges }`
+  (même import par `n8n.php`, action `prospects`, avec le jeton de n8n : envoyé depuis le Mac par `scripts/envoyer-prospects.mjs`)
 
 ### Ventes (`_crm_ventes.php`)
 - `GET /parametres` ; `PUT /parametres` : nom_entreprise, dirigeant, forme_juridique (EI), adresse, siret, email, telephone, iban,

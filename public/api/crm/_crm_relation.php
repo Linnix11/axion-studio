@@ -620,7 +620,8 @@ function crm_rel_note(int $entrepriseId, ?string $contenu, string $titre): bool 
   return true;
 }
 
-crm_route('POST', '/import/prospects', function ($p, $q, $corps) {
+/** Import de la prospection : utilisé par l'administration (bouton) et par n8n.php (action « prospects », envoi automatique depuis le Mac). */
+function crm_rel_importer_prospects(array $corps): array {
   $csv = $corps['csv'] ?? '';
   if (!is_string($csv) || trim($csv) === '') crm_erreur(422, 'Choisissez le fichier prospects.csv.', ['csv' => 'Le fichier est vide.']);
   if (strlen($csv) > CRM_REL_CSV_MAX) crm_erreur(422, 'Fichier trop gros' . CRM_REL_DP . ' 2' . "\u{a0}" . 'Mo au plus.', ['csv' => 'Fichier trop gros.']);
@@ -691,4 +692,6 @@ crm_route('POST', '/import/prospects', function ($p, $q, $corps) {
       . ($bilan['ignores'] ? ", {$bilan['ignores']} ligne(s) ignorée(s)" : ''));
   });
   return $bilan;
-});
+}
+
+crm_route('POST', '/import/prospects', fn($p, $q, $corps) => crm_rel_importer_prospects($corps));

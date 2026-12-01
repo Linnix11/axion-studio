@@ -12,7 +12,11 @@ Lis d'abord `docs/prospection-sans-site.md` (dépôt /Users/arthur./Desktop/axio
 3. Vérifie le résultat avant de rendre la main : aucune entreprise avec opposition à la prospection ou déjà `désinscrit`
    n'est dans `a-appeler.md` ; aucune donnée de prospect dans le dépôt (`git status` ne montre rien sous Documents) ;
    chaque e-mail préparé correspond à une adresse publiée par l'entreprise elle-même.
-4. Fais le point avec Arthur : combien d'entreprises sont prêtes, les 5 meilleures (nom, métier, commune, pourquoi),
-   et ce qu'il a à faire (appeler depuis `a-appeler.md`, noter le résultat dans la colonne `statut`).
+4. Envoie la tournée dans le CRM en ligne (administration d'axionstudio.fr) : depuis le dépôt,
+   `node scripts/envoyer-prospects.mjs`. Il ajoute les nouveaux prospects avec leur fiche et leur script, sans doublon et sans
+   écraser ce qu'Arthur a noté dans le CRM. S'il répond « Jeton absent », dis à Arthur de suivre « Envoi automatique dans le CRM »
+   de `docs/prospection-sans-site.md` ; ne crée jamais ce jeton toi-même et ne l'affiche jamais.
+5. Fais le point avec Arthur : combien d'entreprises sont prêtes, les 5 meilleures (nom, métier, commune, pourquoi),
+   et ce qu'il a à faire : appeler depuis l'onglet Accueil du CRM en ligne (« Prospects à appeler », bouton « Noter un appel »).
 
 Personne n'est contacté par les agents. Réponds en français simple, en 10 lignes au plus.
