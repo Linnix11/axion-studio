@@ -68,9 +68,9 @@ d'axionstudio.fr (onglet Entreprises), avec leur fiche d'analyse et leur script 
 noté dans le CRM (appelé, intéressé…) n'est jamais écrasé ; un « désinscrit » ne bouge plus. Ensuite, **le CRM fait foi** :
 c'est là qu'Arthur note ses appels. Le fichier `prospects.csv` reste la mémoire des agents.
 
-Une seule fois, ranger sur le Mac le jeton déjà utilisé par n8n (`crm_n8n_token`, dans `domains/axionstudio.fr/axion-config.php`
-sur Hostinger) : le copier, puis dans le Terminal
-`mkdir -p ~/.config/axion && pbpaste > ~/.config/axion/crm-token && chmod 600 ~/.config/axion/crm-token`.
+Jeton réservé à cet import (`crm_import_token`, il n'ouvre que l'import des prospects) : créé sur le Mac dans
+`~/.config/axion/crm-token` (lisible par Arthur seul), et recopié une fois dans `domains/axionstudio.fr/axion-config.php` sur Hostinger,
+sur une ligne `'crm_import_token' => '…',` à l'intérieur du tableau.
 Le script ne l'affiche jamais. Côté serveur : `public/api/crm/n8n.php`, action `prospects`.
 
 ## Les agents (`.claude/agents/`)

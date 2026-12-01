@@ -23,13 +23,17 @@ $token = (string) (crm_config()['crm_n8n_token'] ?? getenv('CRM_N8N_TOKEN') ?: '
 // En-tête X-Axion-Token (conseillé : certains serveurs retirent Authorization) ou Authorization: Bearer
 $auth = isset($_SERVER['HTTP_X_AXION_TOKEN']) ? 'Bearer ' . $_SERVER['HTTP_X_AXION_TOKEN']
       : ($_SERVER['HTTP_AUTHORIZATION'] ?? ($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? ''));
-if (strlen($token) < 32 || !preg_match('/^Bearer\s+(\S+)$/', $auth, $m) || !hash_equals($token, $m[1])) {
+$d = input();
+$action = $d['action'] ?? '';
+// Jeton réservé à l'import de la prospection depuis le Mac (crm_import_token) : il n'ouvre QUE l'action « prospects »
+$tokenImport = (string) (crm_config()['crm_import_token'] ?? getenv('CRM_IMPORT_TOKEN') ?: '');
+$recu = preg_match('/^Bearer\s+(\S+)$/', $auth, $m) ? $m[1] : '';
+$ok = $recu !== '' && ((strlen($token) >= 32 && hash_equals($token, $recu))
+  || ($action === 'prospects' && strlen($tokenImport) >= 32 && hash_equals($tokenImport, $recu)));
+if (!$ok) {
   if (hit_limit('crm_n8n_ko_' . client_ip(), 20, 3600)) reply(429, ['ok' => false, 'error' => 'rate']);
   reply(401, ['ok' => false, 'error' => 'auth']);
 }
-
-$d = input();
-$action = $d['action'] ?? '';
 $pdo = db();
 
 if ($action === 'synchro') {

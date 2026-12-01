@@ -3,7 +3,7 @@
 //   node scripts/envoyer-prospects.mjs
 // Sans doublon : un prospect déjà présent n'est pas recréé, un statut posé dans le CRM n'est pas écrasé, un « désinscrit » ne bouge plus.
 //
-// Jeton : le même que n8n (crm_n8n_token), rangé une fois pour toutes dans ~/.config/axion/crm-token (lisible par vous seul).
+// Jeton : crm_import_token (réservé à cet import), rangé dans ~/.config/axion/crm-token (lisible par vous seul) et dans axion-config.php.
 // Il n'est jamais affiché. Variables facultatives : AXION_PROSPECTION (dossier), AXION_CRM_URL (adresse de n8n.php).
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { join, basename } from 'node:path'
@@ -42,6 +42,6 @@ try {
 } catch (e) { arreter(`Le CRM ne répond pas (${e.message}). Vérifiez la connexion internet.`) }
 
 const r = await reponse.json().catch(() => ({}))
-if (reponse.status === 401) arreter('Jeton refusé par le CRM : recopiez la valeur de crm_n8n_token dans ' + FICHIER_JETON + '.')
+if (reponse.status === 401) arreter('Jeton refusé par le CRM : la valeur de crm_import_token dans axion-config.php doit être identique à ' + FICHIER_JETON + '.')
 if (!reponse.ok || !r.ok) arreter(`Envoi refusé (HTTP ${reponse.status}) : ${r.message || r.error || 'erreur inconnue'}`)
 console.log(`CRM en ligne : ${r.ajoutes} prospect(s) ajouté(s), ${r.mis_a_jour} mis à jour, ${r.inchanges} inchangé(s)` + (r.ignores ? `, ${r.ignores} ligne(s) ignorée(s)` : '') + '.')
