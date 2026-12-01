@@ -1,0 +1,136 @@
+<?php
+// Tables du CRM (préfixe crm_), dans la même base SQLite que l'espace client. Référence commune : docs/crm-admin.md.
+// Un client de l'espace client (table clients) a sa fiche CRM (crm_entreprises.client_id) : créée ici si elle manque.
+
+function crm_db(): PDO {
+  static $pret = false;
+  $pdo = db();
+  if ($pret) return $pdo;
+  $pdo->exec(<<<SQL
+    CREATE TABLE IF NOT EXISTS crm_entreprises (
+      id INTEGER PRIMARY KEY,
+      nom TEXT NOT NULL,
+      siren TEXT UNIQUE,
+      metier TEXT NOT NULL DEFAULT '',
+      adresse TEXT NOT NULL DEFAULT '',
+      code_postal TEXT NOT NULL DEFAULT '',
+      commune TEXT NOT NULL DEFAULT '',
+      site TEXT NOT NULL DEFAULT '',
+      telephone TEXT NOT NULL DEFAULT '',
+      email TEXT NOT NULL DEFAULT '',
+      type TEXT NOT NULL DEFAULT 'prospect',            -- prospect | client | ancien_client | partenaire
+      statut_prospection TEXT NOT NULL DEFAULT 'à contacter',
+      score INTEGER,
+      source TEXT NOT NULL DEFAULT '',
+      tags TEXT NOT NULL DEFAULT '',
+      notes TEXT NOT NULL DEFAULT '',
+      client_id INTEGER UNIQUE REFERENCES clients(id) ON DELETE SET NULL,   -- compte de l'espace client, s'il existe
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+      maj_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE TABLE IF NOT EXISTS crm_contacts (
+      id INTEGER PRIMARY KEY,
+      entreprise_id INTEGER REFERENCES crm_entreprises(id) ON DELETE CASCADE,
+      prenom TEXT NOT NULL DEFAULT '', nom TEXT NOT NULL DEFAULT '', role TEXT NOT NULL DEFAULT '',
+      email TEXT NOT NULL DEFAULT '', telephone TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '',
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE TABLE IF NOT EXISTS crm_affaires (
+      id INTEGER PRIMARY KEY,
+      entreprise_id INTEGER NOT NULL REFERENCES crm_entreprises(id) ON DELETE CASCADE,
+      titre TEXT NOT NULL,
+      etape TEXT NOT NULL DEFAULT 'nouveau',           -- nouveau | contacté | audit planifié | audit fait | devis envoyé | gagné | perdu
+      montant REAL NOT NULL DEFAULT 0, offre TEXT NOT NULL DEFAULT '', date_prevue TEXT NOT NULL DEFAULT '',
+      raison_perte TEXT NOT NULL DEFAULT '',
+      etape_depuis TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+      maj_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE TABLE IF NOT EXISTS crm_activites (
+      id INTEGER PRIMARY KEY,
+      entreprise_id INTEGER REFERENCES crm_entreprises(id) ON DELETE CASCADE,
+      contact_id INTEGER REFERENCES crm_contacts(id) ON DELETE SET NULL,
+      affaire_id INTEGER REFERENCES crm_affaires(id) ON DELETE SET NULL,
+      type TEXT NOT NULL DEFAULT 'note',               -- appel | email | rdv | note | courrier | systeme
+      date TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+      resume TEXT NOT NULL DEFAULT '', resultat TEXT NOT NULL DEFAULT ''
+    );
+    CREATE TABLE IF NOT EXISTS crm_taches (
+      id INTEGER PRIMARY KEY,
+      titre TEXT NOT NULL, echeance TEXT NOT NULL DEFAULT '',
+      fait INTEGER NOT NULL DEFAULT 0, fait_le TEXT, priorite INTEGER NOT NULL DEFAULT 2,
+      entreprise_id INTEGER REFERENCES crm_entreprises(id) ON DELETE CASCADE,
+      affaire_id INTEGER REFERENCES crm_affaires(id) ON DELETE SET NULL,
+      origine TEXT NOT NULL DEFAULT 'manuel',          -- manuel | auto:<id>
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE TABLE IF NOT EXISTS crm_devis (
+      id INTEGER PRIMARY KEY,
+      numero TEXT UNIQUE,
+      entreprise_id INTEGER NOT NULL REFERENCES crm_entreprises(id),
+      affaire_id INTEGER REFERENCES crm_affaires(id) ON DELETE SET NULL,
+      date TEXT NOT NULL DEFAULT (date('now','localtime')),
+      validite_jours INTEGER NOT NULL DEFAULT 30,
+      statut TEXT NOT NULL DEFAULT 'brouillon',        -- brouillon | envoyé | accepté | refusé
+      lignes TEXT NOT NULL DEFAULT '[]', total REAL NOT NULL DEFAULT 0, acompte_pct INTEGER NOT NULL DEFAULT 30,
+      notes TEXT NOT NULL DEFAULT '', envoye_le TEXT,
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE TABLE IF NOT EXISTS crm_factures (
+      id INTEGER PRIMARY KEY,
+      numero TEXT UNIQUE,                               -- FA-AAAA-NNNN à l'émission, continu
+      entreprise_id INTEGER NOT NULL REFERENCES crm_entreprises(id),
+      devis_id INTEGER REFERENCES crm_devis(id) ON DELETE SET NULL,
+      nature TEXT NOT NULL DEFAULT 'simple',           -- simple | acompte | solde | avoir
+      date TEXT NOT NULL DEFAULT (date('now','localtime')),
+      echeance TEXT NOT NULL DEFAULT '',
+      statut TEXT NOT NULL DEFAULT 'brouillon',        -- brouillon | émise | payée | annulée
+      lignes TEXT NOT NULL DEFAULT '[]', total REAL NOT NULL DEFAULT 0,
+      payee_le TEXT, notes TEXT NOT NULL DEFAULT '',
+      date_prestation TEXT NOT NULL DEFAULT '',
+      instantane TEXT NOT NULL DEFAULT '',             -- émetteur et client figés à l'émission
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE TABLE IF NOT EXISTS crm_automatisations (
+      id INTEGER PRIMARY KEY,
+      nom TEXT NOT NULL, declencheur TEXT NOT NULL, parametres TEXT NOT NULL DEFAULT '{}',
+      action TEXT NOT NULL, action_parametres TEXT NOT NULL DEFAULT '{}',   -- creer_tache | changer_etape | email | webhook
+      actif INTEGER NOT NULL DEFAULT 1, derniere_execution TEXT,
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE TABLE IF NOT EXISTS crm_journal_automatisations (
+      id INTEGER PRIMARY KEY,
+      automatisation_id INTEGER NOT NULL REFERENCES crm_automatisations(id) ON DELETE CASCADE,
+      cible TEXT NOT NULL, date TEXT NOT NULL DEFAULT (datetime('now','localtime')), resultat TEXT NOT NULL DEFAULT '',
+      UNIQUE (automatisation_id, cible)
+    );
+    CREATE TABLE IF NOT EXISTS crm_parametres (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL DEFAULT '');
+    CREATE INDEX IF NOT EXISTS idx_crm_affaires_etape ON crm_affaires(etape);
+    CREATE INDEX IF NOT EXISTS idx_crm_activites ON crm_activites(entreprise_id, date);
+    CREATE INDEX IF NOT EXISTS idx_crm_taches ON crm_taches(fait, echeance);
+  SQL);
+  // Chaque client de l'espace client a sa fiche CRM
+  $pdo->exec("INSERT INTO crm_entreprises (nom, email, telephone, type, statut_prospection, source, client_id, notes)
+              SELECT c.entreprise, c.email, c.telephone, 'client', 'intéressé', 'espace client', c.id, ''
+              FROM clients c WHERE NOT EXISTS (SELECT 1 FROM crm_entreprises e WHERE e.client_id = c.id)");
+  $pret = true;
+  return $pdo;
+}
+
+/** Note un événement dans l'historique d'une entreprise. */
+function crm_journaliser(?int $entreprise_id, string $resume, string $type = 'systeme', ?int $affaire_id = null, string $resultat = ''): void {
+  crm_db()->prepare('INSERT INTO crm_activites (entreprise_id, affaire_id, type, resume, resultat) VALUES (?, ?, ?, ?, ?)')
+    ->execute([$entreprise_id, $affaire_id, $type, $resume, $resultat]);
+}
+
+/** Lignes [{designation, quantite, prix_unitaire}] → total arrondi au centime. */
+function crm_total(array $lignes): float {
+  $t = 0.0;
+  foreach ($lignes as $l) $t += (float) ($l['quantite'] ?? 0) * (float) ($l['prix_unitaire'] ?? 0);
+  return round($t, 2);
+}
+
+/** Paramètres de facturation (nom, SIRET, mentions…) en tableau. */
+function crm_parametres(): array {
+  return crm_db()->query('SELECT cle, valeur FROM crm_parametres')->fetchAll(PDO::FETCH_KEY_PAIR);
+}

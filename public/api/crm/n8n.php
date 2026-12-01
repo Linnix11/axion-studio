@@ -8,6 +8,9 @@
 //
 // POST {"action":"nouveau-client","entreprise","contact","email","telephone","formule","suivi","date_contrat","envoyer":true}
 //   → crée le client et son compte, et envoie l'e-mail d'accès (par ex. depuis un workflow « contrat signé »).
+//
+// POST {"action":"moteur"}
+//   → applique les règles d'automatisation du CRM (à appeler toutes les 15 minutes) et renvoie le bilan.
 
 require __DIR__ . '/_crm.php';
 
@@ -74,6 +77,13 @@ if ($action === 'synchro') {
 if ($action === 'nouveau-client') {
   [$client, , $sent] = create_client($d, !array_key_exists('envoyer', $d) || !empty($d['envoyer']));
   reply(200, ['ok' => true, 'client' => $client, 'mail_envoye' => $sent]);
+}
+
+if ($action === 'moteur') {
+  // Automatisations du CRM (toutes les 15 minutes depuis n8n) : renvoie le bilan { regles, declenchements, erreurs }
+  require_once __DIR__ . '/_crm_schema.php';
+  require_once __DIR__ . '/_crm_auto.php';
+  reply(200, ['ok' => true] + crm_moteur());
 }
 
 reply(400, ['ok' => false, 'error' => 'action']);
