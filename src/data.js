@@ -483,6 +483,21 @@ export const realisations = [
     apercu: { fond: '#e6e3de', accent: '#e8601c', texte: '#24262a', mot: 'Socle' },
   },
   {
+    dossier: 'nuance-finitions', groupe: 'batiment',
+    nom: 'Nuance',
+    type: 'Peintre et plaquiste',
+    metier: 'artisans-batiment',
+    texte: 'Un site clair et lumineux, qui rassure sur la propreté du chantier et mène au devis pièce par pièce.',
+    inclus: [
+      'Engagements de chantier propre et déroulé des travaux, de la visite à la réception',
+      'Demande de devis avec photos des pièces : chez un vrai client, la visite est proposée dans l’agenda',
+      'Bouton de devis toujours visible sur mobile, page très légère',
+    ],
+    lien: '/demos/nuance-finitions/',
+    demo: true,
+    apercu: { fond: '#f6f4ef', accent: '#5b7fa6', texte: '#1f2430', mot: 'Nuance' },
+  },
+  {
     dossier: 'verdure-paysage', groupe: 'batiment',
     nom: 'Verdure',
     type: 'Paysagiste',

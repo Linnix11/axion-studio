@@ -51,12 +51,18 @@ function ProchaineTache({ t }) {
   return <span>{t.titre}{t.echeance && <span className="text-muted"> · {dateCourte(t.echeance)}</span>}</span>
 }
 
+/** Pastille « E-mail » : l'entreprise a une adresse e-mail (l'adresse complète au survol). */
+function BadgeEmail({ email }) {
+  return <span title={email}><Pastille ton="vert">E-mail</Pastille></span>
+}
+
 export default function Entreprises() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const type = params.get('type') || ''
   const statut = params.get('statut') || ''
   const q = params.get('q') || ''
+  const avecEmail = params.get('email') || ''   // '' | 'oui' | 'non' : filtré ici, sans appel au serveur
   const [texte, setTexte] = useState(q)
   const [creation, setCreation] = useState(false)
 
@@ -74,8 +80,9 @@ export default function Entreprises() {
   if (type) recherche.set('type', type)
   if (statut) recherche.set('statut', statut)
   const { donnees, erreur, chargement, recharger } = useDonnees(`/entreprises${recherche.size ? '?' + recherche : ''}`)
-  const filtre = !!(q || type || statut)
-  const liste = donnees || []
+  const filtre = !!(q || type || statut || avecEmail)
+  const liste = (donnees || []).filter(e => !avecEmail || (avecEmail === 'oui') === !!e.email)
+  const nbAvecEmail = (donnees || []).filter(e => e.email).length
   const toutAfficher = () => { setTexte(''); setParams({ vue: 'entreprises' }, { replace: true }) }
 
   return (
@@ -91,7 +98,7 @@ export default function Entreprises() {
         </div>
       </div>
 
-      <div className={`${card} mt-6 mb-5 grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto]`}>
+      <div className={`${card} mt-6 mb-5 grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]`}>
         <label>
           <span className="sr-only">Chercher une entreprise</span>
           <input type="search" className={input} value={texte} onChange={e => setTexte(e.target.value)} placeholder="Nom, métier, commune…" />
@@ -108,6 +115,14 @@ export default function Entreprises() {
           <select className={input} value={statut} onChange={e => filtrer('statut', e.target.value)}>
             <option value="">Tous les statuts</option>
             {STATUTS_PROSPECTION.map(s => <option key={s}>{s}</option>)}
+          </select>
+        </label>
+        <label>
+          <span className="sr-only">Adresse e-mail</span>
+          <select className={input} value={avecEmail} onChange={e => filtrer('email', e.target.value)}>
+            <option value="">Avec ou sans e-mail</option>
+            <option value="oui">Avec e-mail{donnees ? ` (${nbAvecEmail})` : ''}</option>
+            <option value="non">Sans e-mail</option>
           </select>
         </label>
       </div>
@@ -141,7 +156,12 @@ export default function Entreprises() {
                       <span className="block text-sm text-muted">{[TYPES_ENTREPRISE[e.type] || e.type, e.metier, e.client_id ? 'espace client' : ''].filter(Boolean).join(' · ')}</span>
                     </td>
                     <td className="px-4 py-3">{e.commune}</td>
-                    <td className="px-4 py-3">{e.statut_prospection && <Pastille ton={TON_PROSPECTION[e.statut_prospection]}>{e.statut_prospection}</Pastille>}</td>
+                    <td className="px-4 py-3">
+                      <span className="flex flex-wrap gap-1.5">
+                        {e.statut_prospection && <Pastille ton={TON_PROSPECTION[e.statut_prospection]}>{e.statut_prospection}</Pastille>}
+                        {e.email && <BadgeEmail email={e.email} />}
+                      </span>
+                    </td>
                     <td className="px-4 py-3 tabular-nums">{e.nb_affaires || 0}</td>
                     <td className="px-4 py-3"><ProchaineTache t={e.prochaine_tache} /></td>
                   </tr>
@@ -156,7 +176,10 @@ export default function Entreprises() {
                 <Link to={lienFiche(e.id)} className={`${card} block p-4 no-underline hover:border-pen`}>
                   <span className="flex items-start justify-between gap-2">
                     <span className="min-w-0 font-medium break-words">{e.nom}</span>
-                    {e.statut_prospection && <Pastille ton={TON_PROSPECTION[e.statut_prospection]}>{e.statut_prospection}</Pastille>}
+                    <span className="flex shrink-0 flex-wrap justify-end gap-1.5">
+                      {e.statut_prospection && <Pastille ton={TON_PROSPECTION[e.statut_prospection]}>{e.statut_prospection}</Pastille>}
+                      {e.email && <BadgeEmail email={e.email} />}
+                    </span>
                   </span>
                   <span className="block text-sm text-muted">{[TYPES_ENTREPRISE[e.type] || e.type, e.metier, e.commune].filter(Boolean).join(' · ')}</span>
                   {e.prochaine_tache && <span className="mt-1 block text-sm">Prochaine tâche : <ProchaineTache t={e.prochaine_tache} /></span>}

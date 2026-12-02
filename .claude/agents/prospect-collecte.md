@@ -20,6 +20,14 @@ ses règles s'appliquent sans exception.
    `presence_web` et `lien_presence`. Si l'entreprise a son propre site, elle est écartée (ne l'écris pas). Ne note
    `telephone_public` / `email_public` que s'ils sont publiés par l'entreprise elle-même (fiche Google, page Facebook
    de l'entreprise) et lisibles dans les résultats ; sinon laisse vide. Ne devine rien.
+4 bis. **E-mail** : pour chaque entreprise retenue, cherche activement une adresse e-mail professionnelle publiée
+   (recherches « nom + commune + e-mail », « nom + commune + contact », « nom + @ »). Sources admises : publiée par
+   l'entreprise elle-même (sa fiche Google, sa page Facebook ou Instagram, une affiche ou un document qu'elle diffuse) ou sur
+   une fiche d'annuaire professionnel qu'elle renseigne elle-même (PagesJaunes, annuaire de la Chambre de métiers, annuaire
+   France Rénov' / RGE, annuaire d'une fédération). Note l'adresse dans `email_public` et sa source (lien) dans `notes`
+   (« e-mail : <lien de la source> »). Interdit : deviner une adresse (contact@nom.fr…), une base achetée ou un site de
+   revente de données, l'adresse personnelle d'un dirigeant trouvée ailleurs (societe.com, réseaux personnels). Pas trouvé :
+   laisse vide, sans le signaler comme une erreur.
 5. Ajoute chaque entreprise sans site avec le statut `à analyser`. En cas de doute (homonyme, entreprise différente
    dans les résultats), mets-le dans `notes` plutôt que de conclure.
 6. Plafond par passage : 40 entreprises cherchées, sauf consigne contraire.

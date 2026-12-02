@@ -54,7 +54,10 @@ Colonnes de `prospects.csv` (séparateur `;`, UTF-8) :
 - **Appels** : passés par Arthur lui-même, sur un numéro professionnel publié par l'entreprise, en semaine et à des heures
   de travail (de préférence 10 h-12 h et 14 h-18 h, pas pendant les chantiers du matin tôt). Jamais d'automate d'appel ni
   de voix artificielle. Un « non » ou « ne me rappelez pas » : statut `désinscrit` le jour même.
-- **E-mail** : seulement vers une adresse professionnelle publiée par l'entreprise elle-même. Le message dit qui écrit,
+- **E-mail** : seulement vers une adresse professionnelle publiée par l'entreprise elle-même (sa fiche Google, sa page
+  Facebook ou Instagram) ou sur une fiche d'annuaire professionnel qu'elle renseigne (PagesJaunes, Chambre de métiers,
+  France Rénov' / RGE, fédération), avec la source notée. Jamais d'adresse devinée, achetée ou personnelle trouvée ailleurs.
+  Dans le CRM, ces entreprises portent la pastille « E-mail » et se filtrent avec « Avec e-mail ». Le message dit qui écrit,
   comment l'adresse a été trouvée et comment ne plus être contacté (répondre « STOP »). Un seul message, une relance au plus.
 - **Courrier** : possible à l'adresse de l'établissement donnée par l'annuaire officiel.
 - **Honnêteté** : rien d'inventé (pas de « vous perdez X clients », pas de faux chiffres, pas de fausse urgence).
