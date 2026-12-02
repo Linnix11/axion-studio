@@ -1,0 +1,15 @@
+/* Bouton « Mettre fin à la démo », commun à toutes les démos : toujours visible, ramène sur axionstudio.fr. */
+.fin-demo {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2147483000;
+  display: inline-flex; align-items: center; gap: .45em; min-height: 44px; padding: 0 18px;
+  font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; text-transform: none;
+  color: #fff; background: #111; border: 2px solid #fff; border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .35); text-decoration: none; cursor: pointer;
+}
+.fin-demo:hover { background: #333; color: #fff; }
+.fin-demo:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+/* Téléphone : au-dessus des barres « Appeler / Devis » collées en bas des démos */
+@media (max-width: 760px) {
+  .fin-demo { right: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); min-height: 40px; padding: 0 14px; font-size: 14px; }
+}
+@media print { .fin-demo { display: none; } }
