@@ -8,8 +8,8 @@
 }
 .fin-demo:hover { background: #333; color: #fff; }
 .fin-demo:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
-/* Téléphone : au-dessus des barres « Appeler / Devis » collées en bas des démos */
-@media (max-width: 760px) {
+/* Téléphone et tablette : au-dessus des barres « Appeler / Devis » collées en bas des démos */
+@media (max-width: 1000px) {
   .fin-demo { right: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); min-height: 40px; padding: 0 14px; font-size: 14px; }
 }
 @media print { .fin-demo { display: none; } }

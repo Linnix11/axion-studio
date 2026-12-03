@@ -1,4 +1,4 @@
-// Ampère & Fils : démo Axion Studio. Apparitions discrètes, bouton mobile, formulaire qui n'envoie rien.
+// Calibre Électricité : démo Axion Studio. Apparitions discrètes, menu mobile, formulaire qui n'envoie rien.
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,13 +16,19 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  // Bouton « Demander un devis » mobile : masqué quand le formulaire est visible
-  var cta = document.querySelector('.cta-mobile');
-  var devis = document.getElementById('devis');
-  if (cta && devis && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      cta.classList.toggle('is-hidden', entries[0].isIntersecting);
-    }).observe(devis);
+  // Menu mobile
+  var top = document.querySelector('.top');
+  var menuBtn = document.querySelector('.top__menu');
+  if (top && menuBtn) {
+    var setMenu = function (open) {
+      top.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.getElementById('menu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && top.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+    });
   }
 
   // Formulaire de devis : vérifie, puis n'envoie rien
@@ -57,10 +63,8 @@
 
     if (first) { statut.innerHTML = ''; first.focus(); return; }
 
-    var n = document.getElementById('f-photos').files.length;
-    statut.innerHTML = '<strong>Démo : rien n’a été envoyé.</strong>' +
-      '<p>' + (n ? n + ' photo' + (n > 1 ? 's' : '') + ' sélectionnée' + (n > 1 ? 's' : '') + ', restée' + (n > 1 ? 's' : '') + ' sur votre appareil. ' : '') +
-      'Chez un vrai client, la demande serait classée avec ses photos, un devis préparé à partir des informations reçues, ' +
-      'une visite proposée dans l’agenda de l’entreprise, et une relance envoyée si le devis reste sans réponse.</p>';
+    statut.innerHTML = '<strong>Merci, votre demande est bien prise en compte.</strong>' +
+      '<p>Nous vous rappelons sous 24&nbsp;h ouvrées pour convenir d’une visite. Pour une panne urgente, appelez le 06&nbsp;39&nbsp;98&nbsp;21&nbsp;10.</p>' +
+      '<p class="demo-sent">Démo&nbsp;: rien n’a été envoyé.</p>';
   });
 })();

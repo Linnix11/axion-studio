@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Atelier Veine, ébéniste (concept de démonstration) | Axion Studio</title>
-  <meta name="description" content="Concept de démonstration réalisé par Axion Studio pour une entreprise fictive d’ébénisterie et de menuiserie sur mesure.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Atelier Veine · Ébéniste à Andilly · Démo Axion Studio</title>
+  <meta name="description" content="Atelier Veine, ébéniste à Andilly (Val-d’Oise) : meubles sur mesure, agencements et restauration de meubles anciens. Site de démonstration réalisé par Axion Studio.">
   <meta name="theme-color" content="#1b120c">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
     document.documentElement.classList.add('js');
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
@@ -56,15 +56,23 @@
       <span>Atelier Veine</span>
     </a>
     <nav aria-label="Navigation principale">
-      <ul>
-        <li class="nav-opt"><a href="#geste">Le geste</a></li>
-        <li class="nav-opt"><a href="#atelier">L’atelier</a></li>
-        <li class="nav-opt"><a href="#methode">Méthode</a></li>
-        <li class="nav-opt"><a href="#pieces">Pièces</a></li>
+      <ul id="menu">
+        <li><a href="#atelier">L’atelier</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#pieces">Pièces et tarifs</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li class="nav-tel-li"><a class="nav-tel" href="tel:+33199001820">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a></li>
         <li><a class="nav-cta" href="#devis">Devis</a></li>
       </ul>
     </nav>
-    <p class="demo-badge">Démo, entreprise fictive</p>
+    <a class="hdr-call" href="tel:+33199001820" aria-label="Appeler l’atelier au 01 99 00 18 20">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span>Appeler</span>
+    </a>
+    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="hdr-menu-ico" aria-hidden="true"></span><span class="hdr-menu-txt">Menu</span>
+    </button>
+    <p class="demo-badge">Démo · entreprise fictive</p>
   </header>
 
   <main id="contenu" tabindex="-1">
@@ -73,7 +81,7 @@
 
       <section class="hero" id="accueil" aria-labelledby="hero-title">
         <div class="hero-inner">
-          <p class="eyebrow">Ébénisterie · Menuiserie · Restauration</p>
+          <p class="eyebrow">Ébéniste à Andilly · Val-d’Oise</p>
           <h1 class="hero-title" id="hero-title">
             <span class="line"><span class="w">Le</span> <span class="w">bois</span> <span class="w">garde</span></span>
             <span class="line"><span class="w">la</span> <span class="w w-em">mémoire</span></span>
@@ -82,7 +90,7 @@
           <p class="hero-sub">Meubles sur mesure, agencements intérieurs et restauration de pièces anciennes. Dessinés pour un lieu, fabriqués à la main, posés avec soin.</p>
           <p class="hero-cta">
             <a class="btn btn-light" href="#devis">Parler de votre projet</a>
-            <a class="btn btn-ghost" href="#pieces">Voir des pièces types</a>
+            <a class="btn btn-ghost" href="#pieces">Pièces et tarifs</a>
           </p>
         </div>
         <p class="scroll-hint" aria-hidden="true"><span>Faites défiler</span><i></i></p>
@@ -109,6 +117,17 @@
       <div class="wrap">
         <p class="kicker">02 · L’atelier</p>
         <h2 class="split-title" id="atelier-title">Ce que fait l’atelier</h2>
+        <div class="atelier-intro">
+          <figure class="atelier-photo">
+            <img src="photo-1.webp" alt="Établi de l’atelier : plateau de noyer massif huilé en lumière rasante, rabot à main et copeaux" width="896" height="512" loading="lazy" decoding="async">
+          </figure>
+          <div class="atelier-bio">
+            <p class="atelier-bio-lead">Mathis Lavergnac a ouvert l’atelier à Andilly en 2014, après dix ans chez des ébénistes et des restaurateurs de meubles à Paris.</p>
+            <p>Un atelier de 140&nbsp;m² au pied de la forêt de Montmorency, une scie à ruban, une raboteuse et surtout des outils à main. Mathis travaille seul, avec un compagnon les jours de pose&nbsp;: c’est lui qui vient chez vous, dessine, fabrique et installe.</p>
+            <p>Les essences viennent de scieries françaises&nbsp;: chêne, noyer, frêne, merisier, hêtre. Les finitions sont à l’huile dure ou à la cire, sans vernis plastique.</p>
+            <p class="atelier-statut">Artisan inscrit au répertoire des métiers · assurance responsabilité civile professionnelle · garantie décennale pour les agencements fixés au bâti</p>
+          </div>
+        </div>
         <div class="services">
           <article class="service">
             <span class="service-num" aria-hidden="true">a</span>
@@ -152,21 +171,25 @@
           <li class="step">
             <span class="step-num" aria-hidden="true">01</span>
             <h3>Visite</h3>
+            <p class="step-delai">Sous deux semaines</p>
             <p>On vient voir le lieu, la lumière, les contraintes. On prend les mesures et on écoute ce que la pièce doit vous apporter au quotidien.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">02</span>
-            <h3>Plan</h3>
-            <p>Vous recevez un plan coté, une proposition d’essence et de finition, et un devis détaillé. On ajuste jusqu’à ce que tout soit clair.</p>
+            <h3>Plan et devis</h3>
+            <p class="step-delai">Sous dix jours après la visite</p>
+            <p>Vous recevez un plan coté, une proposition d’essence et de finition, et un devis détaillé, gratuit. On ajuste jusqu’à ce que tout soit clair&nbsp;; un acompte de 30&nbsp;% lance la fabrication.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">03</span>
             <h3>Fabrication</h3>
+            <p class="step-delai">De six à dix semaines</p>
             <p>Débit, usinage, assemblages, finitions&nbsp;: tout se fait à l’atelier. Vous êtes tenu informé à chaque étape importante.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">04</span>
             <h3>Pose</h3>
+            <p class="step-delai">Une demi-journée à deux jours</p>
             <p>Livraison et pose par les mains qui ont fabriqué la pièce. Derniers réglages, puis quelques conseils pour l’entretenir.</p>
           </li>
         </ol>
@@ -175,9 +198,9 @@
 
     <section class="pieces" id="pieces" aria-labelledby="pieces-title">
       <div class="pieces-head">
-        <p class="kicker">04 · Pièces types</p>
+        <p class="kicker">04 · Pièces et tarifs</p>
         <h2 class="split-title" id="pieces-title">Des pièces pensées pour durer</h2>
-        <p class="pieces-note">Visuels dessinés en code pour cette démonstration&nbsp;: ce sont des exemples de pièces, pas des réalisations.</p>
+        <p class="pieces-note">Croquis d’atelier des pièces les plus demandées. Tarifs indicatifs TTC, livraison et pose comprises dans le Val-d’Oise&nbsp;; chaque projet fait l’objet d’un devis gratuit après visite.</p>
       </div>
       <div class="gallery-track">
         <figure class="piece">
@@ -192,7 +215,7 @@
             <path d="M336 158 L348 262 L334 262 L318 158 Z" fill="url(#g-noyer)"/>
             <path d="M82 166 L318 166" stroke="#2c1a0f" stroke-width="6"/>
           </svg>
-          <figcaption><span class="tag">Exemple de pièce</span><strong>Table de repas en noyer</strong><span>Plateau massif aux chants adoucis, piétement fuselé.</span></figcaption>
+          <figcaption><span class="tag">Noyer massif · 220 × 95 cm</span><strong>Table de repas en noyer</strong><span>Plateau massif aux chants adoucis, piétement fuselé.</span><span class="prix">À partir de 3&#8239;400&nbsp;€</span></figcaption>
         </figure>
         <figure class="piece">
           <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’une bibliothèque murale en chêne">
@@ -213,7 +236,7 @@
             </g>
             <rect x="86" y="30" width="228" height="10" fill="url(#grain)"/>
           </svg>
-          <figcaption><span class="tag">Exemple de pièce</span><strong>Bibliothèque murale en chêne</strong><span>Montants et tablettes ajustés à l’alcôve, sans fixation visible.</span></figcaption>
+          <figcaption><span class="tag">Chêne massif · sur mesure</span><strong>Bibliothèque murale en chêne</strong><span>Montants et tablettes ajustés à l’alcôve, sans fixation visible.</span><span class="prix">À partir de 1&#8239;400&nbsp;€ le mètre linéaire</span></figcaption>
         </figure>
         <figure class="piece">
           <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’une commode ancienne restaurée">
@@ -228,7 +251,7 @@
             <g fill="#c9a46a"><circle cx="150" cy="133" r="4"/><circle cx="250" cy="133" r="4"/><circle cx="150" cy="175" r="4"/><circle cx="250" cy="175" r="4"/><circle cx="150" cy="217" r="4"/><circle cx="250" cy="217" r="4"/></g>
             <path d="M86 242 L92 262 L100 262 L102 242 Z M314 242 L308 262 L300 262 L298 242 Z" fill="url(#g-noyer-d)"/>
           </svg>
-          <figcaption><span class="tag">Exemple de pièce</span><strong>Commode restaurée</strong><span>Assemblages repris, placage recollé, patine conservée.</span></figcaption>
+          <figcaption><span class="tag">Restauration</span><strong>Commode restaurée</strong><span>Assemblages repris, placage recollé, patine conservée.</span><span class="prix">Diagnostic offert, travaux à partir de 450&nbsp;€</span></figcaption>
         </figure>
         <figure class="piece">
           <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’un banc d’entrée en frêne">
@@ -239,7 +262,7 @@
             <rect x="80" y="226" width="240" height="8" fill="#b8996e"/>
             <g fill="#d6bf98"><rect x="100" y="234" width="64" height="20" rx="2"/><rect x="236" y="236" width="56" height="18" rx="2"/></g>
           </svg>
-          <figcaption><span class="tag">Exemple de pièce</span><strong>Banc d’entrée en frêne</strong><span>Assise d’un seul tenant, étagère basse pour les chaussures.</span></figcaption>
+          <figcaption><span class="tag">Frêne massif · 140 cm</span><strong>Banc d’entrée en frêne</strong><span>Assise d’un seul tenant, étagère basse pour les chaussures.</span><span class="prix">À partir de 980&nbsp;€</span></figcaption>
         </figure>
         <figure class="piece">
           <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’un dressing aménagé sous une pente de toit">
@@ -250,23 +273,59 @@
             <g fill="#4a2e1b"><rect x="124" y="170" width="4" height="34" rx="2"/><rect x="146" y="170" width="4" height="34" rx="2"/><rect x="231" y="170" width="4" height="34" rx="2"/><rect x="253" y="170" width="4" height="34" rx="2"/></g>
             <path d="M50 236 L350 236" stroke="#8d6a42" stroke-width="2"/>
           </svg>
-          <figcaption><span class="tag">Exemple de pièce</span><strong>Dressing sous pente</strong><span>Portes suivant l’angle du toit, tiroirs bas sur coulisses.</span></figcaption>
+          <figcaption><span class="tag">Chêne · agencement</span><strong>Dressing sous pente</strong><span>Portes suivant l’angle du toit, tiroirs bas sur coulisses.</span><span class="prix">À partir de 3&#8239;800&nbsp;€</span></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="realisations" id="realisations" aria-labelledby="real-title">
+      <div class="wrap real-grid">
+        <div class="real-texte">
+          <p class="kicker">05 · Réalisations récentes</p>
+          <h2 class="split-title" id="real-title">Trois chantiers de l’année</h2>
+          <ul class="real-liste">
+            <li><strong>Bibliothèque d’alcôve en chêne</strong><span>Montmorency · 2026 · 7 semaines de la visite à la pose</span></li>
+            <li><strong>Cuisine en noyer et chêne, plan en pierre</strong><span>Saint-Prix · 2025 · 10 semaines</span></li>
+            <li><strong>Restauration d’une commode Louis-Philippe</strong><span>Eaubonne · 2025 · 3 semaines</span></li>
+          </ul>
+        </div>
+        <figure class="real-photo">
+          <img src="photo-2.webp" alt="Plateau en chêne massif poncé, fil du bois bien visible" width="704" height="512" loading="lazy" decoding="async">
+          <figcaption>Plateau en chêne massif, poncé à la main avant huilage.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap avis">
+        <h3 class="avis-titre">Ce qu’en disent nos clients</h3>
+        <ul class="avis-liste">
+          <li>
+            <blockquote><p>«&nbsp;La bibliothèque épouse l’alcôve au millimètre alors que rien n’était d’équerre. Mathis a tenu le délai annoncé et laissé l’appartement propre.&nbsp;»</p></blockquote>
+            <p class="avis-qui">Anne&nbsp;D., Montmorency · bibliothèque sur mesure · mars 2026</p>
+          </li>
+          <li>
+            <blockquote><p>«&nbsp;La commode de ma grand-mère avait perdu deux pieds et son placage se décollait. Elle a retrouvé sa place dans l’entrée, avec sa patine.&nbsp;»</p></blockquote>
+            <p class="avis-qui">Jean-Marc&nbsp;R., Eaubonne · restauration · novembre 2025</p>
+          </li>
+          <li>
+            <blockquote><p>«&nbsp;Plan coté, échantillons de noyer, devis clair&nbsp;: on savait exactement ce qu’on allait recevoir. La table est magnifique.&nbsp;»</p></blockquote>
+            <p class="avis-qui">Léa et Thomas&nbsp;P., Montlignon · table de repas · juin 2026</p>
+          </li>
+        </ul>
+        <p class="avis-note">Avis d’exemple.</p>
       </div>
     </section>
 
     <section class="devis" id="devis" aria-labelledby="devis-title">
       <div class="wrap devis-grid">
         <div class="devis-intro">
-          <p class="kicker">05 · Votre projet</p>
+          <p class="kicker">06 · Votre projet</p>
           <h2 class="split-title" id="devis-title">Demander un devis</h2>
           <p>Décrivez votre projet en quelques lignes. Des dimensions approximatives suffisent pour commencer&nbsp;: tout sera mesuré précisément lors de la visite.</p>
+          <p>Réponse sous 48&nbsp;h ouvrées. Vous préférez appeler&nbsp;? <a href="tel:+33199001820">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a> ou <a href="tel:+33639981820">06&nbsp;39&nbsp;98&nbsp;18&nbsp;20</a>, du lundi au vendredi.</p>
         </div>
-        <!-- Démo : aucun champ n'a d'attribut name, rien ne quitte la page. -->
-        <form class="devis-form" action="#devis-demo" method="get">
+        <form class="devis-form" novalidate>
           <div class="field">
             <label for="f-type">Type de projet</label>
-            <select id="f-type" required>
+            <select id="f-type" name="type" required>
               <option value="">Choisir…</option>
               <option>Meuble sur mesure</option>
               <option>Agencement</option>
@@ -275,8 +334,8 @@
             </select>
           </div>
           <div class="field">
-            <label for="f-piece">Pièce concernée</label>
-            <select id="f-piece">
+            <label for="f-piece">Pièce concernée <span class="hint">(facultatif)</span></label>
+            <select id="f-piece" name="piece">
               <option value="">Choisir…</option>
               <option>Cuisine</option><option>Salon ou séjour</option><option>Chambre</option>
               <option>Entrée</option><option>Bureau</option><option>Combles</option><option>Autre</option>
@@ -284,39 +343,79 @@
           </div>
           <div class="field field-wide">
             <label for="f-dim">Dimensions approximatives <span class="hint">(facultatif)</span></label>
-            <input id="f-dim" type="text" placeholder="Par exemple 240 × 90 × 75 cm" autocomplete="off">
+            <input id="f-dim" name="dimensions" type="text" placeholder="240 × 90 × 75 cm environ" autocomplete="off">
           </div>
           <div class="field">
             <label for="f-nom">Nom</label>
-            <input id="f-nom" type="text" required autocomplete="name">
+            <input id="f-nom" name="nom" type="text" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-commune">Commune</label>
+            <input id="f-commune" name="commune" type="text" required autocomplete="address-level2">
+          </div>
+          <div class="field">
+            <label for="f-tel">Téléphone</label>
+            <input id="f-tel" name="tel" type="tel" inputmode="tel" required autocomplete="tel">
           </div>
           <div class="field">
             <label for="f-mail">E-mail</label>
-            <input id="f-mail" type="email" required autocomplete="email">
+            <input id="f-mail" name="email" type="email" required autocomplete="email">
           </div>
           <div class="field field-wide">
-            <label for="f-msg">Message</label>
-            <textarea id="f-msg" rows="4" placeholder="L’usage, l’essence souhaitée, une contrainte particulière…"></textarea>
+            <label for="f-msg">Votre projet</label>
+            <textarea id="f-msg" name="message" rows="4" placeholder="L’usage, l’essence souhaitée, une contrainte particulière…"></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="f-photos">Photos du lieu ou du meuble <span class="hint">(facultatif)</span></label>
+            <input id="f-photos" name="photos" type="file" accept="image/*" multiple>
           </div>
           <div class="field-wide form-actions">
             <button class="btn btn-light" type="submit">Envoyer la demande</button>
-            <p class="form-legal">Ceci est une démonstration&nbsp;: aucune donnée n’est envoyée ni enregistrée.</p>
           </div>
-          <div class="form-status" id="devis-demo" role="status" tabindex="-1">
-            <p><strong>Démonstration&nbsp;: rien n’a été envoyé.</strong></p>
-            <p>Chez un vrai client, cette demande créerait automatiquement une fiche dans son outil de suivi, préparerait un brouillon de devis à partir des informations saisies et proposerait par e-mail un rendez-vous pour la visite.</p>
-          </div>
+          <div class="form-status" id="devis-statut" role="status" tabindex="-1"></div>
+          <p class="form-legal field-wide">Vos coordonnées servent uniquement à répondre à votre demande et à préparer la visite&nbsp;; elles ne sont ni cédées ni utilisées pour de la prospection. <a href="#confidentialite">Confidentialité</a></p>
         </form>
+      </div>
+    </section>
+
+    <section class="legal" id="mentions" aria-labelledby="mentions-title">
+      <div class="wrap legal-grid">
+        <div>
+          <h2 id="mentions-title">Mentions légales</h2>
+          <p>Atelier Veine est une entreprise fictive, créée pour une démonstration&nbsp;: l’atelier, Mathis Lavergnac, les réalisations, les tarifs et les avis présentés sont des exemples. Les qualifications et assurances citées sont fictives, comme l’entreprise. Les numéros de téléphone appartiennent aux plages réservées par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
+          <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
+          <p>Photos et croquis&nbsp;: images d’illustration.</p>
+        </div>
+        <div id="confidentialite">
+          <h2>Confidentialité</h2>
+          <p>Aucune donnée n’est envoyée ni enregistrée par le formulaire de ce site&nbsp;: ce que vous saisissez, photos comprises, reste dans votre navigateur et disparaît quand vous fermez la page. Le site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <p class="footer-brand">Atelier Veine</p>
-      <p>Concept de démonstration réalisé par Axion Studio, entreprise fictive. Les visuels sont dessinés en code&nbsp;; aucun avis, chiffre ou réalisation présenté ici n’est réel.</p>
-      <p><a href="https://axionstudio.fr/realisations/">Voir les réalisations d’Axion Studio</a></p>
+      <div>
+        <p class="footer-brand">Atelier Veine</p>
+        <p>Ébéniste, menuiserie d’agencement et restauration de meubles.</p>
+        <p>95580 Andilly · visites de l’atelier sur rendez-vous</p>
+      </div>
+      <div>
+        <p class="footer-title">Contact</p>
+        <p><a href="tel:+33199001820">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a><br><a href="tel:+33639981820">06&nbsp;39&nbsp;98&nbsp;18&nbsp;20</a><br><a href="mailto:contact@atelier-veine.example">contact@atelier-veine.example</a></p>
+      </div>
+      <div>
+        <p class="footer-title">Horaires</p>
+        <p>Du lundi au vendredi, 8&nbsp;h – 18&nbsp;h<br>Samedi matin sur rendez-vous</p>
+      </div>
+      <div>
+        <p class="footer-title">Communes desservies</p>
+        <p>Andilly, Montmorency, Saint-Prix, Montlignon, Soisy-sous-Montmorency, Eaubonne, Domont, Enghien-les-Bains, et Paris sur projet</p>
+        <p><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+      </div>
     </div>
+    <p class="wrap footer-demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
 
   <script src="../_lib/gsap.min.js"></script>

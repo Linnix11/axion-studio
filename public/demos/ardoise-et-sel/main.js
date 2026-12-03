@@ -4,6 +4,7 @@ const wide = window.matchMedia('(min-width: 900px)');
 // État partagé entre le défilement et la scène 3D (chargée plus tard).
 const sceneState = { scrollTarget: 0, visible: true };
 
+initMenu();
 initForm();
 
 if (!reduce && gsap && ScrollTrigger && SplitText) initMotion();
@@ -25,51 +26,121 @@ function afterLoad(cb) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Menu mobile                                                          */
+/* ------------------------------------------------------------------ */
+function initMenu() {
+  const btn = document.querySelector('.top__menu');
+  const header = document.querySelector('.top');
+  const nav = document.getElementById('menu');
+  if (!btn || !header || !nav) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+}
+
+/* ------------------------------------------------------------------ */
 /* Formulaire de réservation (démo : n'envoie rien)                     */
+/* Fermé dimanche et lundi, et le samedi midi.                          */
 /* ------------------------------------------------------------------ */
 function initForm() {
   const form = document.getElementById('resa-form');
   if (!form) return;
   const date = form.elements.date;
+  const heure = form.elements.heure;
+  const aide = document.getElementById('f-date-aide');
+  const midi = heure.querySelector('optgroup[data-service="midi"]');
   const status = form.querySelector('.resa__statut');
   const btn = form.querySelector('button[type="submit"]');
   const pad = (n) => String(n).padStart(2, '0');
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const now = new Date();
-  date.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const max = new Date(now);
+  max.setDate(max.getDate() + 60);
+  date.min = iso(now);
+  date.max = iso(max);
   btn.disabled = false;
 
-  const labels = { date: 'la date', heure: 'l’heure', couverts: 'le nombre de couverts', nom: 'votre nom', email: 'votre e-mail' };
+  const AIDE = 'Du mardi au samedi';
+  const labels = { date: 'la date', heure: 'l’heure', couverts: 'le nombre de couverts', nom: 'votre nom', tel: 'votre téléphone', email: 'votre e-mail' };
+  const parse = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+
+  // Renvoie un message d'erreur pour la date, ou une chaîne vide.
+  const dateError = () => {
+    if (!date.value) return '';
+    const d = parse(date.value);
+    const jour = d.getDay();
+    if (jour === 0 || jour === 1) return 'Le restaurant est fermé le dimanche et le lundi.';
+    if (date.value < date.min) return 'Cette date est passée.';
+    if (date.value > date.max) return 'Les réservations sont ouvertes à 60 jours.';
+    return '';
+  };
+  const slotPassed = () => {
+    if (!date.value || !heure.value || date.value !== iso(new Date())) return false;
+    const [h, m] = heure.value.match(/\d+/g).map(Number);
+    const slot = new Date();
+    slot.setHours(h, m, 0, 0);
+    return slot.getTime() - Date.now() < 60 * 60 * 1000;
+  };
+  const syncDate = () => {
+    const err = dateError();
+    aide.textContent = err || AIDE;
+    aide.classList.toggle('is-erreur', Boolean(err));
+    if (err) date.setAttribute('aria-invalid', 'true');
+    else date.removeAttribute('aria-invalid');
+    // Samedi : service du soir seulement.
+    const samedi = date.value && parse(date.value).getDay() === 6;
+    midi.disabled = Boolean(samedi);
+    if (samedi && heure.selectedOptions[0] && heure.selectedOptions[0].parentElement === midi) heure.value = '';
+  };
+  date.addEventListener('change', syncDate);
 
   form.addEventListener('input', (e) => {
-    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
+    if (e.target !== date && e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
   });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    syncDate();
     const invalid = [];
     for (const name of Object.keys(labels)) {
       const field = form.elements[name];
-      const ok = field.checkValidity() && field.value.trim() !== '';
-      if (ok) field.removeAttribute('aria-invalid');
+      let ok = field.checkValidity() && field.value.trim() !== '';
+      if (name === 'date') ok = ok && !dateError();
+      if (name === 'tel') ok = ok && field.value.replace(/\D/g, '').length >= 10;
+      if (ok) { if (name !== 'date') field.removeAttribute('aria-invalid'); }
       else { field.setAttribute('aria-invalid', 'true'); invalid.push(field); }
     }
     status.textContent = '';
     if (invalid.length) {
-      status.textContent = `À compléter ou corriger : ${invalid.map((f) => labels[f.name]).join(', ')}.`;
+      const err = dateError();
+      status.textContent = `À compléter ou corriger : ${invalid.map((f) => labels[f.name]).join(', ')}.${err ? ` ${err}` : ''}`;
       invalid[0].focus();
       return;
     }
-    const [y, m, d] = date.value.split('-').map(Number);
-    const jour = new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    if (slotPassed()) {
+      heure.setAttribute('aria-invalid', 'true');
+      status.textContent = 'Ce créneau est trop proche pour une réservation en ligne : appelez-nous au 01 99 00 87 90.';
+      heure.focus();
+      return;
+    }
+    const jour = parse(date.value).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
     const n = Number(form.elements.couverts.value);
 
     const strong = document.createElement('strong');
-    strong.textContent = 'Démo : rien n’a été envoyé.';
+    strong.textContent = `Merci ${form.elements.nom.value.trim()}, votre demande est bien notée.`;
     const recap = document.createElement('span');
-    recap.textContent = ` Demande notée pour ${form.elements.nom.value.trim()}, ${n} couvert${n > 1 ? 's' : ''}, le ${jour} à ${form.elements.heure.value}.`;
-    const real = document.createElement('span');
-    real.textContent = ' Chez un vrai restaurant, la table serait inscrite directement dans l’agenda de la salle, un e-mail de confirmation partirait aussitôt et un rappel serait envoyé la veille.';
-    status.append(strong, recap, document.createElement('br'), real);
+    recap.textContent = ` ${n} couvert${n > 1 ? 's' : ''}, le ${jour} à ${heure.value}. Nous vous confirmons la table par téléphone ou par e-mail dans la journée.`;
+    const demo = document.createElement('span');
+    demo.className = 'resa__demo';
+    demo.textContent = 'Démo : rien n’a été envoyé.';
+    status.append(strong, recap, demo);
   });
 }
 
@@ -255,7 +326,7 @@ function initMotion() {
       const target = document.querySelector(a.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { duration: 1 });
+      if (lenis) lenis.scrollTo(target, { duration: 1, offset: -70 });
       else target.scrollIntoView();
       const focusable = target.matches('main') ? target : (target.querySelector('h1, h2') || target);
       if (!focusable.hasAttribute('tabindex')) focusable.setAttribute('tabindex', '-1');
@@ -363,7 +434,7 @@ function initMotion() {
 
   /* --- La maison : la phrase s'allume mot à mot --- */
   const maisonSplit = SplitText.create('.maison__titre', { type: 'words' });
-  gsap.fromTo(maisonSplit.words, { opacity: 0.3 }, {
+  gsap.fromTo(maisonSplit.words, { opacity: 0.45 }, {
     opacity: 1,
     stagger: 0.1,
     ease: 'none',
@@ -391,7 +462,7 @@ function initMotion() {
   });
 
   /* --- Titres : révélation par lignes --- */
-  document.querySelectorAll('.carte__intro h2, .producteurs__tete h2, .reserver__texte h2').forEach((h) => {
+  document.querySelectorAll('.carte__intro h2, .producteurs__tete h2, .avis h2, .infos h2, .reserver__texte h2').forEach((h) => {
     SplitText.create(h, {
       type: 'lines',
       mask: 'lines',

@@ -23,6 +23,23 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  // Menu mobile
+  var top = document.querySelector('.top');
+  var menuBtn = document.querySelector('.top__menu');
+  var nav = document.getElementById('menu');
+  if (top && menuBtn && nav) {
+    var fermer = function () { top.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+    menuBtn.addEventListener('click', function () {
+      var ouvert = menuBtn.getAttribute('aria-expanded') === 'true';
+      top.classList.toggle('is-open', !ouvert);
+      menuBtn.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+    });
+    nav.addEventListener('click', function (ev) { if (ev.target.closest('a')) fermer(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && top.classList.contains('is-open')) { fermer(); menuBtn.focus(); }
+    });
+  }
+
   // Essai de teinte sur le dessin du séjour
   var choix = document.getElementById('choix');
   var piece = document.getElementById('piece');
@@ -56,9 +73,16 @@
     pieces.setAttribute('aria-invalid', aucunePiece ? 'true' : 'false');
     if (aucunePiece) invalides.push(pieces.querySelector('input'));
     invalides.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    var manquants = [];
+    invalides.forEach(function (el) {
+      var nom = el.type === 'checkbox' ? 'au moins une pièce'
+        : el.type === 'radio' ? 'logement occupé ou vide'
+        : (el.labels && el.labels[0] ? el.labels[0].firstChild.textContent.trim().toLowerCase() : el.name);
+      if (manquants.indexOf(nom) === -1) manquants.push(nom);
+    });
     if (invalides.length) {
       ok.hidden = true;
-      erreur.textContent = 'Merci de compléter les champs obligatoires (au moins une pièce, code postal à 5 chiffres).';
+      erreur.textContent = 'Merci de compléter : ' + manquants.join(', ') + '.';
       erreur.hidden = false;
       invalides[0].focus();
       return;
@@ -66,5 +90,6 @@
     erreur.hidden = true;
     ok.hidden = false;
     ok.focus();
+    form.reset();
   });
 })();

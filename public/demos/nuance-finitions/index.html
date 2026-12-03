@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Nuance · Concept de démonstration Axion Studio</title>
-  <meta name="description" content="Site vitrine de démonstration pour un peintre et plaquiste fictif, réalisé par Axion Studio.">
+  <title>Nuance Finitions · Peintre et plaquiste à Ermont (95)</title>
+  <meta name="description" content="Site de démonstration réalisé par Axion Studio pour une entreprise fictive de peinture et de plâtrerie.">
   <meta name="theme-color" content="#f6f3ee">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../_lib/fin-demo.css">
@@ -16,20 +17,22 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
+    <p class="demo-flag">Démo · entreprise fictive</p>
     <div class="wrap top__in">
-      <a class="top__brand" href="#accueil" aria-label="Nuance, retour à l’accueil">
+      <a class="top__brand" href="#accueil" aria-label="Nuance Finitions, retour à l’accueil">
         <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="4" width="9" height="20" rx="2.5" fill="#93aa8e"/><rect x="10" y="4" width="9" height="20" rx="2.5" fill="#d29a8f" transform="rotate(14 14 22)"/><rect x="16" y="4" width="9" height="20" rx="2.5" fill="#8aa8bf" transform="rotate(28 14 22)"/></svg>
-        Nuance
+        <span>Nuance <small>Finitions</small></span>
       </a>
-      <p class="demo-flag">Démo · entreprise fictive</p>
-      <nav class="top__nav" aria-label="Navigation principale">
+      <nav class="top__nav" id="menu" aria-label="Navigation principale">
         <a href="#prestations">Prestations</a>
-        <a href="#propre">Chantier propre</a>
-        <a href="#deroule">Déroulé</a>
+        <a href="#realisations">Réalisations</a>
         <a href="#teintes">Teintes</a>
+        <a href="#tarifs">Tarifs</a>
         <a href="#faq">Questions</a>
         <a class="btn btn--small" href="#devis">Demander un devis</a>
       </nav>
+      <a class="top__tel" href="tel:+33199006570"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="top__tel-num">01&nbsp;99&nbsp;00&nbsp;65&nbsp;70</span><span class="top__tel-court">Appeler</span></a>
+      <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="top__burger" aria-hidden="true"></span><span class="top__menu-txt">Menu</span></button>
     </div>
   </header>
 
@@ -39,11 +42,16 @@
         <div class="hero__texte">
           <p class="kicker">Peinture · plâtrerie · finitions</p>
           <h1 id="hero-titre">Des murs nets, des plafonds droits, et une maison rendue propre.</h1>
-          <p class="lead">Nuance peint, monte des cloisons, pose des faux plafonds et isole par l’intérieur. Pour un logement que vous habitez, que vous venez d’acheter ou que vous préparez à la vente&nbsp;: une visite, un devis pièce par pièce, et des pièces rendues propres chaque soir.</p>
+          <p class="lead">Nuance Finitions peint, monte des cloisons, pose des faux plafonds et isole par l’intérieur, à Ermont et dans la vallée de Montmorency. Pour un logement que vous habitez, que vous venez d’acheter ou que vous préparez à la vente&nbsp;: une visite, un devis pièce par pièce, et des pièces rendues propres chaque soir.</p>
           <div class="hero__actions">
             <a class="btn" href="#devis">Demander un devis</a>
-            <a class="btn btn--ghost" href="#deroule">Voir le déroulé d’un chantier</a>
+            <a class="btn btn--ghost" href="tel:+33199006570">01&nbsp;99&nbsp;00&nbsp;65&nbsp;70</a>
           </div>
+          <ul class="hero__faits">
+            <li>Visite et devis gratuits</li>
+            <li>Devis sous une semaine après la visite</li>
+            <li>Peintures classées A+ pour l’air intérieur</li>
+          </ul>
         </div>
         <svg class="nuancier" viewBox="0 0 520 350" aria-hidden="true" focusable="false">
           <g class="lame" style="--r:-48deg;--i:0"><rect x="236" y="30" width="48" height="300" rx="8" class="lame__fond"/><rect x="240" y="34" width="40" height="56" rx="4" fill="#6f8a6c"/><rect x="240" y="94" width="40" height="56" rx="4" fill="#93aa8e"/><rect x="240" y="154" width="40" height="56" rx="4" fill="#b9c8b4"/><rect x="240" y="214" width="40" height="56" rx="4" fill="#dde6da"/></g>
@@ -109,7 +117,6 @@
           <li class="reveal"><h3>Nettoyage final</h3><p>Protections retirées, traces de chantier nettoyées, gravats et pots vides emportés vers une filière de collecte. On fait le tour ensemble.</p></li>
           <li class="reveal"><h3>De quoi faire les retouches</h3><p>Un fond de pot de chaque teinte vous est laissé, étiqueté avec sa référence, pour les petites retouches des années suivantes.</p></li>
         </ul>
-        <p class="note">Engagements de l’entreprise fictive Nuance, présentés à titre d’exemple.</p>
       </div>
     </section>
 
@@ -167,73 +174,79 @@
               <button type="button" data-teinte="#cfc6de" aria-pressed="false" style="--c:#cfc6de">Lavande</button>
               <button type="button" data-teinte="#f0e9df" aria-pressed="false" style="--c:#f0e9df">Lin</button>
             </span>
-            <small>Noms de teintes inventés pour la démo. À l’écran, une couleur ne rend jamais exactement comme sur le mur.</small>
+            <small>À l’écran, une couleur ne rend jamais exactement comme sur le mur&nbsp;: à la visite, nous apportons le nuancier et des échantillons à poser sur vos murs.</small>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section" id="exemples" aria-labelledby="ex-titre">
+    <section class="section" id="realisations" aria-labelledby="real-titre">
       <div class="wrap">
-        <p class="kicker">Chantiers types</p>
-        <h2 id="ex-titre">Avant, après&nbsp;: trois exemples</h2>
-        <p>Dessins d’illustration&nbsp;: ce ne sont pas des chantiers réels.</p>
-        <div class="galerie">
-          <figure class="reveal">
-            <svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">
-              <rect width="198" height="230" fill="#e6dcc5"/>
-              <rect width="198" height="18" fill="#e2d8bf"/>
-              <path d="M60 30l8 16-7 12 9 18-6 14M120 18l-6 14 7 10" fill="none" stroke="#9b8f78" stroke-width="2"/>
-              <ellipse cx="150" cy="120" rx="26" ry="18" fill="#d3c39d"/>
-              <path d="M170 18h28v70z" fill="#d8ccb0"/><path d="M170 18l28 70h-14z" fill="#c5b893"/>
-              <rect y="180" width="198" height="50" fill="#c9b18d"/>
-              <path d="M0 176h60M90 176h108" stroke="#f3efe7" stroke-width="6"/>
-              <rect x="202" width="198" height="230" fill="#b9c8b4"/>
-              <rect x="202" width="198" height="18" fill="#fbfaf7"/>
-              <rect x="300" y="60" width="64" height="48" fill="#fbfaf7" stroke="#2f3a40" stroke-width="3"/>
-              <path d="M246 176v-40c0-14 18-14 18 0v40z" fill="#6f8a6c"/>
-              <rect x="202" y="180" width="198" height="50" fill="#d9c3a3"/>
-              <rect x="202" y="173" width="198" height="7" fill="#fbfaf7"/>
-              <rect x="198" width="4" height="230" fill="#fff"/>
-              <g class="ab"><rect x="8" y="26" width="52" height="22" rx="11"/><text x="34" y="41">Avant</text><rect x="210" y="26" width="52" height="22" rx="11"/><text x="236" y="41">Après</text></g>
-            </svg>
-            <figcaption><span class="tag">Exemple</span> Séjour&nbsp;: fissures reprises, papier peint retiré, murs enduits puis peints, plafond blanchi.</figcaption>
+        <p class="kicker">Réalisations</p>
+        <h2 id="real-titre">Quelques chantiers récents</h2>
+        <div class="real">
+          <figure class="real__grande reveal">
+            <img src="photo-1.webp" alt="Séjour fraîchement repeint en vert sauge mat, plinthes et porte blanches, parquet clair dans la lumière du matin" width="896" height="512" loading="lazy" decoding="async">
+            <figcaption>Séjour repeint en vert sauge mat, boiseries en blanc satiné.</figcaption>
           </figure>
-          <figure class="reveal">
-            <svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">
-              <rect width="400" height="230" fill="#f6f3ee"/>
-              <rect x="20" y="58" width="160" height="150" fill="#f0e9df" stroke="#3d454b" stroke-width="8"/>
-              <path d="M100 58v150" stroke="#8f979b" stroke-width="2" stroke-dasharray="6 6"/>
-              <rect x="222" y="58" width="160" height="150" fill="#f0e9df" stroke="#3d454b" stroke-width="8"/>
-              <rect x="226" y="62" width="74" height="142" fill="#ecd59f"/>
-              <path d="M302 58v80M302 176v32" stroke="#3d454b" stroke-width="6"/>
-              <path d="M302 138a38 38 0 0 1-38 38" fill="none" stroke="#8f979b" stroke-width="2"/>
-              <path d="M302 138l-38 0" stroke="#8f979b" stroke-width="2"/>
-              <text x="60" y="140" class="plan">Séjour</text><text x="263" y="110" class="plan">Bureau</text><text x="342" y="140" class="plan">Séjour</text>
-              <rect x="198" width="4" height="230" fill="#fff"/>
-              <g class="ab"><rect x="8" y="16" width="52" height="22" rx="11"/><text x="34" y="31">Avant</text><rect x="210" y="16" width="52" height="22" rx="11"/><text x="236" y="31">Après</text></g>
-            </svg>
-            <figcaption><span class="tag">Exemple</span> Vue de dessus&nbsp;: une cloison avec porte crée un bureau dans un grand séjour.</figcaption>
-          </figure>
-          <figure class="reveal">
-            <svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">
-              <rect width="198" height="230" fill="#e3ddd2"/>
-              <rect width="198" height="30" fill="#d6cfc2"/>
-              <path d="M30 30l14-10 10 6 16-12M120 30l10-8 12 4 10-10" fill="none" stroke="#9b8f78" stroke-width="2"/>
-              <path d="M100 30v52" stroke="#2f3a40" stroke-width="2"/>
-              <circle cx="100" cy="90" r="9" fill="#f7ecd1" stroke="#2f3a40" stroke-width="2"/>
-              <rect y="190" width="198" height="40" fill="#c9b18d"/>
-              <rect x="202" width="198" height="230" fill="#b8cbd9"/>
-              <rect x="202" width="198" height="48" fill="#fbfaf7"/>
-              <path d="M246 48l-22 142h64zM301 48l-22 142h64zM356 48l-22 142h64z" fill="#fff6d8" opacity=".45"/>
-              <g fill="#fff3c4" stroke="#c4b49b" stroke-width="1.5"><ellipse cx="256" cy="48" rx="9" ry="3"/><ellipse cx="311" cy="48" rx="9" ry="3"/><ellipse cx="366" cy="48" rx="9" ry="3"/></g>
-              <rect x="202" y="190" width="198" height="40" fill="#d9c3a3"/>
-              <rect x="198" width="4" height="230" fill="#fff"/>
-              <g class="ab"><rect x="8" y="150" width="52" height="22" rx="11"/><text x="34" y="165">Avant</text><rect x="210" y="150" width="52" height="22" rx="11"/><text x="236" y="165">Après</text></g>
-            </svg>
-            <figcaption><span class="tag">Exemple</span> Chambre&nbsp;: plafond fissuré remplacé par un faux plafond avec spots encastrés.</figcaption>
+          <figure class="real__carree reveal">
+            <img src="photo-2.webp" alt="Pièce en cours de peinture : murs préparés, rouleau, pinceaux et pots sur le sol protégé" width="512" height="512" loading="lazy" decoding="async">
+            <figcaption>Préparation&nbsp;: murs repris et sols protégés avant la peinture.</figcaption>
           </figure>
         </div>
+        <ul class="refs">
+          <li class="reveal">
+            <h3>Séjour et couloir repeints, fissures reprises</h3>
+            <p class="refs__meta">Eaubonne · 2025 · 6&nbsp;jours</p>
+            <p>Papier peint retiré, murs enduits et poncés, deux couches de mat velouté, plafond blanchi.</p>
+          </li>
+          <li class="reveal">
+            <h3>Cloison avec porte pour créer un bureau</h3>
+            <p class="refs__meta">Saint-Prix · 2025 · 4&nbsp;jours</p>
+            <p>Cloison isolée phoniquement, bloc-porte, bandes et peinture assortie au séjour.</p>
+          </li>
+          <li class="reveal">
+            <h3>Faux plafond et spots dans une chambre</h3>
+            <p class="refs__meta">Ermont · 2024 · 3&nbsp;jours</p>
+            <p>Plafond fissuré remplacé par un plafond sur ossature métallique, six spots encastrés, finition mate.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--avis" id="avis" aria-labelledby="avis-titre">
+      <div class="wrap">
+        <p class="kicker">Avis clients</p>
+        <h2 id="avis-titre">Ils nous ont ouvert leur porte</h2>
+        <ul class="avis">
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Nous vivions sur place&nbsp;: chaque soir, les pièces étaient rangées et aspirées. Les fissures du plafond ne sont jamais revenues.&nbsp;»</p></blockquote>
+            <p class="avis__qui"><strong>Claire D.</strong>, Eaubonne · séjour et couloir · avril 2025</p>
+          </li>
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Hélène nous a aidés à choisir les teintes avec de grands échantillons sur les murs. Le bureau est calme et la cloison ne se voit pas.&nbsp;»</p></blockquote>
+            <p class="avis__qui"><strong>Thomas R.</strong>, Saint-Prix · cloison et peinture · septembre 2025</p>
+          </li>
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Devis pièce par pièce, délai tenu, et un fond de pot étiqueté pour les retouches. Rien à redire.&nbsp;»</p></blockquote>
+            <p class="avis__qui"><strong>Martine L.</strong>, Ermont · faux plafond · novembre 2024</p>
+          </li>
+        </ul>
+        <p class="avis__note">Avis d’exemple.</p>
+      </div>
+    </section>
+
+    <section class="section" id="tarifs" aria-labelledby="tarifs-titre">
+      <div class="wrap tarifs-wrap">
+        <p class="kicker">Tarifs indicatifs</p>
+        <h2 id="tarifs-titre">Des repères avant la visite</h2>
+        <ul class="tarifs">
+          <li><span>Peinture des murs et plafonds, préparation courante, deux couches</span><strong>à partir de 28&nbsp;€ le m²</strong></li>
+          <li><span>Rafraîchissement complet d’une chambre de 12&nbsp;m²</span><strong>à partir de 1&nbsp;300&nbsp;€</strong></li>
+          <li><span>Cloison en plaques de plâtre, bandes comprises</span><strong>à partir de 55&nbsp;€ le m²</strong></li>
+          <li><span>Faux plafond sur ossature métallique</span><strong>à partir de 65&nbsp;€ le m²</strong></li>
+        </ul>
+        <p class="note">Tarifs indicatifs, fournitures et main-d’œuvre comprises&nbsp;: le prix exact dépend de l’état des supports. Visite et devis gratuits.</p>
       </div>
     </section>
 
@@ -259,7 +272,7 @@
         </details>
         <details>
           <summary>Existe-t-il des aides pour isoler par l’intérieur&#8239;?</summary>
-          <p>Des aides publiques existent pour certains travaux d’isolation, selon vos revenus, votre logement et les travaux prévus. Elles demandent en général de passer par une entreprise qui détient une qualification reconnue (souvent appelée RGE) et de faire les démarches avant de commencer les travaux. Ces aides (MaPrimeRénov’, primes CEE, éco-prêt à taux zéro) changent souvent et ne financent pas tous les travaux, en particulier l’isolation d’une seule pièce : vérifiez votre cas avant de signer. Nuance est une entreprise fictive&nbsp;: elle n’affiche aucun label. Pour connaître les aides et trouver un professionnel qualifié, le service public <a href="https://france-renov.gouv.fr/">France Rénov’</a> est le bon point de départ.</p>
+          <p>Des aides publiques existent pour certains travaux d’isolation, selon vos revenus, votre logement et les travaux prévus. Elles demandent en général de passer par une entreprise qui détient une qualification reconnue (souvent appelée RGE) et de faire les démarches avant de commencer les travaux. Ces aides (MaPrimeRénov’, primes CEE, éco-prêt à taux zéro) changent souvent et ne financent pas tous les travaux, en particulier l’isolation d’une seule pièce : vérifiez votre cas avant de signer. Avant de signer, demandez à l’entreprise son attestation RGE en cours de validité pour le type de travaux prévu. Pour connaître les aides et trouver un professionnel qualifié, le service public <a href="https://france-renov.gouv.fr/">France Rénov’</a> est le bon point de départ.</p>
         </details>
         <details>
           <summary>Mon logement est ancien&nbsp;: faut-il des précautions avec les vieilles peintures&#8239;?</summary>
@@ -275,7 +288,12 @@
           <h2 id="devis-titre">Demander un devis</h2>
           <p>Dites-nous quelles pièces et quels travaux. Quelques photos prises au téléphone, en plein jour, aident beaucoup&nbsp;: un mur entier, puis les fissures ou taches de près.</p>
           <p>Le code postal nous sert à vérifier que votre logement est dans notre zone d’intervention.</p>
-          <p class="note">Assurance décennale&nbsp;: attestation jointe à chaque devis et à chaque facture <em>(exemple de mention, entreprise fictive)</em>.</p>
+          <p>Vous préférez appeler&#8239;? <a href="tel:+33199006570">01&nbsp;99&nbsp;00&nbsp;65&nbsp;70</a>, du lundi au vendredi de 8&nbsp;h à 18&nbsp;h.</p>
+          <ul class="garanties">
+            <li>Assurance responsabilité civile décennale et RC professionnelle&nbsp;: attestation jointe à chaque devis</li>
+            <li>Qualification Qualibat en peinture et revêtements</li>
+            <li>Hélène Brunelière, peintre-plaquiste, dirige les chantiers</li>
+          </ul>
         </div>
         <form class="form" id="form-devis" novalidate>
           <div class="champ">
@@ -346,9 +364,10 @@
           </div>
           <p class="form__erreur" id="form-erreur" role="alert" hidden></p>
           <button class="btn" type="submit">Envoyer ma demande</button>
-          <div class="form__ok" id="form-ok" tabindex="-1" hidden>
-            <p><strong>Démo&nbsp;: rien n’a été envoyé.</strong></p>
-            <p>Chez un vrai client, votre demande serait classée automatiquement avec ses photos, une visite vous serait proposée dans l’agenda de l’entreprise, le devis serait préparé à partir de vos réponses, et une relance partirait si vous n’aviez pas répondu.</p>
+          <p class="form__rgpd">Vos informations servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni cédées ni revendues. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
+          <div class="form__ok" id="form-ok" tabindex="-1" role="status" hidden>
+            <p><strong>Merci, votre demande est bien arrivée.</strong> Nous vous rappelons sous 24&nbsp;h ouvrées pour convenir d’une visite.</p>
+            <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
           </div>
         </form>
       </div>
@@ -356,14 +375,44 @@
   </main>
 
   <footer class="pied">
-    <div class="wrap pied__grid">
-      <p class="pied__nom">Nuance</p>
-      <p>Concept de démonstration réalisé par Axion Studio, entreprise fictive. Les prestations, engagements, mentions et chantiers présentés sont des exemples.</p>
-      <p><a href="https://axionstudio.fr/realisations/">Voir les réalisations d’Axion Studio</a></p>
+    <div class="wrap">
+      <div class="pied__cols">
+        <div>
+          <p class="pied__nom">Nuance <small>Finitions</small></p>
+          <p>Peinture, plâtrerie et finitions intérieures et extérieures.<br>Ermont (95120), Val-d’Oise</p>
+        </div>
+        <div>
+          <h2 class="pied__titre">Contact</h2>
+          <p><a href="tel:+33199006570">01&nbsp;99&nbsp;00&nbsp;65&nbsp;70</a><br><a href="tel:+33639986570">06&nbsp;39&nbsp;98&nbsp;65&nbsp;70</a><br><a href="mailto:contact@nuance-finitions.example">contact@nuance-finitions.example</a></p>
+        </div>
+        <div>
+          <h2 class="pied__titre">Horaires</h2>
+          <p>Du lundi au vendredi, 8&nbsp;h – 18&nbsp;h<br>Visites possibles le samedi matin</p>
+        </div>
+        <div>
+          <h2 class="pied__titre">Communes desservies</h2>
+          <p>Ermont, Eaubonne, Saint-Prix, Montlignon, Saint-Leu-la-Forêt, Taverny, Franconville, Montmorency, Soisy-sous-Montmorency, Andilly, Domont et alentours.</p>
+        </div>
+      </div>
+
+      <div class="legal">
+        <section id="mentions" aria-labelledby="mentions-titre">
+          <h2 id="mentions-titre" class="pied__titre">Mentions légales</h2>
+          <p>Nuance Finitions est une entreprise fictive, créée pour une démonstration&nbsp;: sa dirigeante, ses coordonnées, ses qualifications et assurances, ses tarifs, ses réalisations et ses avis sont inventés. Les numéros de téléphone font partie des numéros réservés par l’Arcep aux œuvres de fiction.</p>
+          <p>Site édité par Axion Studio (<a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>). Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
+        </section>
+        <section id="confidentialite" aria-labelledby="confidentialite-titre">
+          <h2 id="confidentialite-titre" class="pied__titre">Confidentialité</h2>
+          <p>Ce site de démonstration n’envoie et n’enregistre aucune donnée&nbsp;: ce que vous saisissez dans le formulaire reste dans votre navigateur. Aucun cookie, aucun outil de mesure d’audience.</p>
+        </section>
+      </div>
+
+      <p class="pied__bas"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+      <p class="pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
     </div>
   </footer>
 
-  <a class="cta-mobile" href="#devis">Demander un devis</a>
+  <a class="cta-mobile" href="#devis">Devis gratuit</a>
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>
 </body>
 </html>

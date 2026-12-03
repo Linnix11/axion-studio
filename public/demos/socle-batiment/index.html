@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Socle Bâtiment · Concept de démonstration Axion Studio</title>
-  <meta name="description" content="Site vitrine de démonstration pour une entreprise de maçonnerie et de rénovation fictive, réalisé par Axion Studio.">
+  <title>Socle Bâtiment · Maçonnerie et rénovation à Domont (95)</title>
+  <meta name="description" content="Site de démonstration réalisé par Axion Studio pour une entreprise fictive de maçonnerie et de rénovation.">
   <meta name="theme-color" content="#24262a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../_lib/fin-demo.css">
@@ -16,15 +17,18 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
+    <p class="demo-flag">Démo · entreprise fictive</p>
     <div class="wrap top__in">
       <a class="top__brand" href="#accueil"><svg class="top__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v2H2zM4 14h16v4H4zM7 8h10v4H7z"/></svg>Socle <span>Bâtiment</span></a>
-      <p class="demo-flag">Démo, entreprise fictive</p>
-      <nav class="top__nav" aria-label="Navigation principale">
+      <nav class="top__nav" id="menu" aria-label="Navigation principale">
         <a href="#metiers">Travaux</a>
-        <a href="#deroule">Déroulé</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#tarifs">Tarifs</a>
         <a href="#faq">Questions</a>
         <a class="btn btn--small" href="#projet">Parler de mon projet</a>
       </nav>
+      <a class="top__tel" href="tel:+33199005460"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="top__tel-num">01&nbsp;99&nbsp;00&nbsp;54&nbsp;60</span><span class="top__tel-court">Appeler</span></a>
+      <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="top__burger" aria-hidden="true"></span>Menu</button>
     </div>
   </header>
 
@@ -34,31 +38,19 @@
         <div class="hero__text">
           <p class="kicker">Maçonnerie · rénovation · entreprise générale du bâtiment</p>
           <h1 id="hero-titre">Des fondations à la remise des clés, un seul chantier, un seul responsable.</h1>
-          <p class="hero__lead">Socle Bâtiment construit, agrandit et rénove les maisons et petits immeubles : gros œuvre, extensions, ouvertures de murs porteurs, ravalements, dalles et terrasses. Pour une rénovation complète, nous coordonnons nos partenaires plombiers, électriciens, menuisiers et plaquistes.</p>
+          <p class="hero__lead">Socle Bâtiment construit, agrandit et rénove les maisons et petits immeubles du Val-d’Oise&nbsp;: gros œuvre, extensions, ouvertures de murs porteurs, ravalements, dalles et terrasses. Pour une rénovation complète, nous coordonnons nos partenaires plombiers, électriciens, menuisiers et plaquistes.</p>
           <div class="hero__actions">
             <a class="btn" href="#projet">Parler de mon projet</a>
-            <a class="btn btn--ghost" href="#deroule">Voir comment se passe un chantier</a>
+            <a class="btn btn--ghost" href="tel:+33199005460">01&nbsp;99&nbsp;00&nbsp;54&nbsp;60</a>
           </div>
           <ul class="hero__facts">
-            <li><strong>Zone d’intervention</strong> exemple : 40 km autour de notre dépôt</li>
+            <li><strong>Zone d’intervention</strong> Domont et 25&nbsp;km alentour</li>
             <li><strong>Visite</strong> gratuite et sans engagement</li>
-            <li><strong>Devis</strong> détaillé poste par poste</li>
+            <li><strong>Devis</strong> détaillé poste par poste, sous 10&nbsp;jours ouvrés</li>
           </ul>
         </div>
-        <figure class="hero__fig" aria-hidden="true">
-          <svg viewBox="0 0 400 320" class="draw">
-            <path class="g" d="M0 270h400"/>
-            <path class="hatch" d="M20 270l-12 14M44 270l-12 14M68 270l-12 14M92 270l-12 14M116 270l-12 14M140 270l-12 14M164 270l-12 14M188 270l-12 14M212 270l-12 14M236 270l-12 14M260 270l-12 14M284 270l-12 14M308 270l-12 14M332 270l-12 14M356 270l-12 14M380 270l-12 14"/>
-            <rect class="fill-stone" x="60" y="252" width="200" height="18"/>
-            <path class="s" d="M70 252V140h180v112M60 140l100-70 100 70"/>
-            <path class="t" d="M100 252v-60h36v60M178 176h44v36h-44z"/>
-            <rect class="fill-orange" x="250" y="170" width="100" height="82"/>
-            <path class="s" d="M250 170h108v-8H244v8"/>
-            <path class="t" d="M276 196h48v56"/>
-            <path class="dim" d="M250 296h100M250 290v12M350 290v12"/>
-            <text x="300" y="314" class="lbl">extension</text>
-            <text x="160" y="314" class="lbl">existant</text>
-          </svg>
+        <figure class="hero__fig">
+          <img src="photo-1.webp" alt="Extension contemporaine à toit plat avec grande baie vitrée, accolée à une maison en pierre" width="896" height="512" decoding="async" fetchpriority="high">
         </figure>
       </div>
     </section>
@@ -86,7 +78,7 @@
           </li>
           <li class="card reveal">
             <h3>Ravalement</h3>
-            <p>Nettoyage, reprise des fissures et des enduits, finition adaptée au support et au secteur.</p>
+            <p>Nettoyage, reprise des fissures et des enduits, finition adaptée au support, de la meulière à l’enduit gratté.</p>
           </li>
           <li class="card reveal">
             <h3>Dalles et terrasses</h3>
@@ -101,13 +93,19 @@
         <div>
           <p class="kicker">Un seul interlocuteur</p>
           <h2 id="inter-titre">Vous parlez à une personne. Elle parle à tous les corps de métier.</h2>
+          <p class="signature"><strong>Rodolphe Vasquel</strong><br>Gérant et conducteur de travaux</p>
         </div>
         <div>
-          <p>Sur une rénovation, ce qui fait perdre du temps, ce sont les trous entre deux entreprises : le plombier attend la dalle, l’électricien attend les cloisons, personne ne prévient le client. Chez Socle Bâtiment, un conducteur de travaux tient le planning de tous les intervenants.</p>
+          <p>Sur une rénovation, ce qui fait perdre du temps, ce sont les trous entre deux entreprises&nbsp;: le plombier attend la dalle, l’électricien attend les cloisons, personne ne prévient le client. Chez Socle Bâtiment, Rodolphe Vasquel tient le planning de tous les intervenants, de la visite à la réception.</p>
           <ul class="ticks">
             <li>Un seul devis qui regroupe tous les lots, avec le détail de chacun.</li>
             <li>Un seul planning, mis à jour quand un intervenant prend du retard.</li>
-            <li>Un seul numéro à appeler, du premier coup de pioche à la réception.</li>
+            <li>Un seul numéro à appeler, du premier coup de pioche à la réception&nbsp;: <a href="tel:+33639985460">06&nbsp;39&nbsp;98&nbsp;54&nbsp;60</a>.</li>
+          </ul>
+          <ul class="garanties">
+            <li>Assurance responsabilité civile décennale, attestation jointe à chaque devis</li>
+            <li>Qualification Qualibat maçonnerie et béton armé</li>
+            <li>Garantie de parfait achèvement d’un an après la réception</li>
           </ul>
         </div>
       </div>
@@ -137,13 +135,12 @@
         <div>
           <p class="kicker">Suivi de chantier</p>
           <h2 id="suivi-titre">Chaque vendredi, vous savez où en est votre chantier.</h2>
-          <p>Chez un vrai client d’Axion Studio, le point d’avancement part tout seul chaque semaine : le chef d’équipe prend ses photos sur le téléphone, coche les tâches faites, et le client reçoit un e-mail avec les photos, ce qui a été fait, ce qui vient la semaine suivante et les décisions à prendre. Personne n’a à rédiger de compte rendu le soir.</p>
-          <p class="note">Sur cette démo, le point d’avancement présenté est fictif et aucun e-mail n’est envoyé.</p>
+          <p>Le chef d’équipe prend ses photos dans la journée et coche les tâches terminées. Le vendredi, vous recevez un e-mail avec les photos, ce qui a été fait, ce qui vient la semaine suivante et les décisions à prendre. Vous suivez votre chantier même quand vous ne pouvez pas passer le voir.</p>
         </div>
         <article class="report reveal" aria-labelledby="report-titre">
-          <p class="report__tag">Exemple</p>
-          <h3 id="report-titre">Point d’avancement, semaine 3</h3>
-          <p class="report__sub">Extension de 20 m², maison fictive</p>
+          <p class="report__tag">E-mail du vendredi</p>
+          <h3 id="report-titre">Point d’avancement, semaine&nbsp;3</h3>
+          <p class="report__sub">Extension de 22&nbsp;m², Ézanville</p>
           <div class="report__photos" aria-hidden="true">
             <svg viewBox="0 0 120 80"><rect width="120" height="80" class="ph"/><path class="s" d="M10 66h100M20 66V34h80v32M20 50h80M20 42h80M20 58h80"/></svg>
             <svg viewBox="0 0 120 80"><rect width="120" height="80" class="ph"/><path class="s" d="M10 66h100M30 66V22M90 66V22M24 22h72"/><rect x="24" y="16" width="72" height="6" class="fill-orange"/></svg>
@@ -152,64 +149,76 @@
           <ul class="report__list">
             <li class="ok">Murs montés jusqu’au chaînage haut</li>
             <li class="ok">Linteaux des deux fenêtres posés</li>
-            <li class="next">Semaine prochaine : dalle de plancher et réservations du plombier</li>
-            <li class="ask">À décider avant jeudi : couleur de l’enduit de façade</li>
+            <li class="next">Semaine prochaine&nbsp;: dalle de plancher et réservations du plombier</li>
+            <li class="ask">À décider avant jeudi&nbsp;: couleur de l’enduit de façade</li>
           </ul>
         </article>
       </div>
     </section>
 
-    <section class="band" id="chantiers" aria-labelledby="chantiers-titre">
+    <section class="band" id="realisations" aria-labelledby="realisations-titre">
       <div class="wrap">
-        <p class="kicker">Chantiers types</p>
-        <h2 id="chantiers-titre">Ce que nous faisons le plus souvent, en dessin.</h2>
-        <p class="intro">Ces dessins sont des exemples : sur le site d’une vraie entreprise, ils seraient remplacés par des photos de ses chantiers, avec l’accord de ses clients.</p>
-        <div class="gallery">
-          <figure class="reveal">
-            <svg viewBox="0 0 240 160" class="draw" role="img" aria-labelledby="g1">
-              <title id="g1">Coupe d’une ouverture de mur porteur avec poutre métallique et poteaux d’appui</title>
-              <path class="g" d="M10 140h220"/>
-              <rect class="fill-stone" x="20" y="20" width="200" height="120"/>
-              <rect class="fill-bg" x="60" y="62" width="120" height="78"/>
-              <rect class="fill-orange" x="50" y="50" width="140" height="12"/>
-              <path class="s" d="M60 62v78M180 62v78M20 20h200"/>
-              <path class="dim" d="M60 152h120"/>
-            </svg>
-            <figcaption><span class="ex">Exemple</span> Ouverture de mur porteur entre cuisine et séjour</figcaption>
+        <p class="kicker">Réalisations</p>
+        <h2 id="realisations-titre">Quelques chantiers récents.</h2>
+        <div class="refs">
+          <figure class="refs__photo reveal">
+            <img src="photo-2.webp" alt="Grand volume intérieur en rénovation, charpente apparente et sol nettoyé" width="704" height="512" loading="lazy" decoding="async">
+            <figcaption>Rénovation d’un grand volume&nbsp;: charpente conservée, sol repris.</figcaption>
           </figure>
-          <figure class="reveal">
-            <svg viewBox="0 0 240 160" class="draw" role="img" aria-labelledby="g2">
-              <title id="g2">Maison existante avec une extension de plain-pied à toit plat</title>
-              <path class="g" d="M10 140h220"/>
-              <path class="s" d="M24 140V70h100v70M14 70l60-40 60 40"/>
-              <rect class="fill-orange" x="124" y="90" width="90" height="50"/>
-              <path class="s" d="M124 90h96M150 140v-32h36v32"/>
-            </svg>
-            <figcaption><span class="ex">Exemple</span> Extension de plain-pied reliée au séjour</figcaption>
-          </figure>
-          <figure class="reveal">
-            <svg viewBox="0 0 240 160" class="draw" role="img" aria-labelledby="g3">
-              <title id="g3">Façade sous échafaudage pendant un ravalement</title>
-              <path class="g" d="M10 140h220"/>
-              <rect class="fill-stone" x="50" y="30" width="140" height="110"/>
-              <path class="t" d="M70 50h30v28H70zM140 50h30v28h-30zM70 96h30v28H70zM140 96h30v44h-30z"/>
-              <path class="sc" d="M40 140V20M200 140V20M40 60h160M40 100h160M40 20h160M40 60l40 40M160 60l40 40"/>
-            </svg>
-            <figcaption><span class="ex">Exemple</span> Ravalement de façade sous échafaudage</figcaption>
-          </figure>
-          <figure class="reveal">
-            <svg viewBox="0 0 240 160" class="draw" role="img" aria-labelledby="g4">
-              <title id="g4">Terrasse sur dalle béton avec pente d’écoulement et muret</title>
-              <path class="g" d="M10 120h220"/>
-              <rect class="fill-stone" x="30" y="104" width="180" height="16"/>
-              <path class="fill-orange" d="M30 96l180 4v4H30z"/>
-              <path class="s" d="M210 120V70h14v50M66 96v8M102 97v7M138 98v6M174 99v5"/>
-              <path class="dim" d="M40 80l60 2"/>
-              <text x="40" y="74" class="lbl lbl--l">pente</text>
-            </svg>
-            <figcaption><span class="ex">Exemple</span> Terrasse sur dalle avec pente d’écoulement</figcaption>
-          </figure>
+          <ul class="refs__list">
+            <li class="reveal">
+              <h3>Ouverture de mur porteur entre cuisine et séjour</h3>
+              <p class="refs__meta">Montmorency · 2025 · 3&nbsp;semaines</p>
+              <p>Étude de structure, étaiement, poutre métallique de 4,20&nbsp;m, reprise des sols et des enduits.</p>
+            </li>
+            <li class="reveal">
+              <h3>Extension de plain-pied de 22&nbsp;m²</h3>
+              <p class="refs__meta">Ézanville · 2025 · 4&nbsp;mois</p>
+              <p>Fondations, murs, toit plat, baie vitrée, raccordement au séjour existant, électricité et chauffage par nos partenaires.</p>
+            </li>
+            <li class="reveal">
+              <h3>Ravalement d’une maison en meulière</h3>
+              <p class="refs__meta">Bouffémont · 2024 · 5&nbsp;semaines</p>
+              <p>Nettoyage, rejointoiement à la chaux, reprise des encadrements de fenêtres et des fissures.</p>
+            </li>
+          </ul>
         </div>
+      </div>
+    </section>
+
+    <section class="band band--stone" id="avis" aria-labelledby="avis-titre">
+      <div class="wrap">
+        <p class="kicker">Ils nous ont confié leur chantier</p>
+        <h2 id="avis-titre">Ce qu’en disent nos clients.</h2>
+        <ul class="avis">
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Le mur entre la cuisine et le séjour a été ouvert en trois semaines, comme annoncé. Le point du vendredi nous a évité bien des allers-retours.&nbsp;»</p></blockquote>
+            <p class="avis__qui"><strong>Nathalie G.</strong>, Montmorency · ouverture de mur porteur · mars 2025</p>
+          </li>
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Rodolphe a coordonné le plombier et l’électricien sans que nous ayons à nous en occuper. Chantier propre, réserves levées à la date prévue.&nbsp;»</p></blockquote>
+            <p class="avis__qui"><strong>Karim B.</strong>, Ézanville · extension de 22&nbsp;m² · octobre 2025</p>
+          </li>
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Devis clair, poste par poste, et aucun supplément à la fin. La façade a retrouvé son aspect d’origine.&nbsp;»</p></blockquote>
+            <p class="avis__qui"><strong>Sylvie M.</strong>, Bouffémont · ravalement · juin 2024</p>
+          </li>
+        </ul>
+        <p class="avis__note">Avis d’exemple.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tarifs" aria-labelledby="tarifs-titre">
+      <div class="wrap">
+        <p class="kicker">Tarifs indicatifs</p>
+        <h2 id="tarifs-titre">Des repères de prix avant la visite.</h2>
+        <ul class="tarifs">
+          <li><span>Ouverture de mur porteur (étude, étaiement, poutre, reprises)</span><strong>à partir de 4&nbsp;500&nbsp;€</strong></li>
+          <li><span>Extension de plain-pied, clos et couvert</span><strong>à partir de 2&nbsp;200&nbsp;€ le m²</strong></li>
+          <li><span>Ravalement de façade enduite</span><strong>à partir de 55&nbsp;€ le m²</strong></li>
+          <li><span>Dalle béton pour terrasse</span><strong>à partir de 85&nbsp;€ le m²</strong></li>
+        </ul>
+        <p class="intro">Tarifs indicatifs, fournitures et main-d’œuvre comprises&nbsp;: le prix exact dépend de l’accès, du sol et des finitions. Visite et devis gratuits.</p>
       </div>
     </section>
 
@@ -218,28 +227,28 @@
         <p class="kicker">Questions fréquentes</p>
         <h2 id="faq-titre">Avant de nous appeler, vous vous demandez peut-être…</h2>
         <details>
-          <summary>Faut-il un permis de construire pour une extension ?</summary>
-          <p>Cela dépend de la surface créée, de l’emplacement du terrain et des règles d’urbanisme de la commune : selon les cas, une déclaration préalable de travaux suffit ou un permis de construire est nécessaire, et le recours à un architecte peut être obligatoire. Le service urbanisme de votre mairie vous dit quelle démarche s’applique à votre projet. Nous préparons avec vous les plans et éléments techniques à joindre.</p>
+          <summary>Faut-il un permis de construire pour une extension&#8239;?</summary>
+          <p>Cela dépend de la surface créée, de l’emplacement du terrain et des règles d’urbanisme de la commune&nbsp;: selon les cas, une déclaration préalable de travaux suffit ou un permis de construire est nécessaire, et le recours à un architecte peut être obligatoire. Le service urbanisme de votre mairie vous dit quelle démarche s’applique à votre projet. Nous préparons avec vous les plans et éléments techniques à joindre.</p>
         </details>
         <details>
-          <summary>Ouvrir un mur porteur, est-ce risqué ?</summary>
-          <p>Pas si c’est préparé. Un bureau d’études calcule la poutre et les appuis, le mur est étayé avant d’être ouvert, et la poutre est posée avant de retirer les étais. En copropriété, il faut en principe l’autorisation de l’assemblée générale avant de commencer : renseignez-vous auprès de votre syndic.</p>
+          <summary>Ouvrir un mur porteur, est-ce risqué&#8239;?</summary>
+          <p>Pas si c’est préparé. Un bureau d’études calcule la poutre et les appuis, le mur est étayé avant d’être ouvert, et la poutre est posée avant de retirer les étais. En copropriété, il faut en principe l’autorisation de l’assemblée générale avant de commencer&nbsp;: renseignez-vous auprès de votre syndic.</p>
         </details>
         <details>
-          <summary>Vous occupez-vous aussi de la plomberie et de l’électricité ?</summary>
+          <summary>Vous occupez-vous aussi de la plomberie et de l’électricité&#8239;?</summary>
           <p>Ces lots sont réalisés par nos partenaires habituels, chacun dans son métier. Nous les intégrons à un devis unique, nous tenons leur planning et nous restons votre seul interlocuteur jusqu’à la réception.</p>
         </details>
         <details>
-          <summary>Combien de temps entre la visite et le devis ?</summary>
-          <p>Le devis part dès que les relevés, et si besoin l’étude de structure, sont terminés. Sur le site d’une vraie entreprise, ce serait l’endroit pour indiquer son délai habituel, que nous n’inventons pas ici.</p>
+          <summary>Combien de temps entre la visite et le devis&#8239;?</summary>
+          <p>Comptez en général 10&nbsp;jours ouvrés après la visite. Si une étude de structure est nécessaire, comme pour un mur porteur, le devis part dès que le bureau d’études a rendu ses calculs, le plus souvent sous trois semaines.</p>
         </details>
         <details>
-          <summary>Peut-on rester dans la maison pendant les travaux ?</summary>
+          <summary>Peut-on rester dans la maison pendant les travaux&#8239;?</summary>
           <p>Souvent oui, pour une extension ou un ravalement. Pour une rénovation complète, nous regardons ensemble les périodes sans eau, sans courant ou avec beaucoup de poussière, et nous les plaçons au planning pour que vous puissiez vous organiser.</p>
         </details>
         <details>
-          <summary>Êtes-vous assurés ?</summary>
-          <p>Mention donnée à titre d’exemple : « Assurance décennale : attestation fournie avec chaque devis. » Socle Bâtiment étant fictive, elle n’a ni assurance, ni label, ni qualification réels.</p>
+          <summary>Êtes-vous assurés&#8239;?</summary>
+          <p>Oui. Nous sommes couverts par une assurance responsabilité civile décennale, obligatoire pour les travaux de construction, et par une responsabilité civile professionnelle. L’attestation, avec le nom de l’assureur et les activités couvertes, est jointe à chaque devis. Demandez-la toujours avant de signer, à nous comme à toute entreprise.</p>
         </details>
       </div>
     </section>
@@ -248,8 +257,8 @@
       <div class="wrap narrow">
         <p class="kicker">Votre projet</p>
         <h2 id="projet-titre">Décrivez votre projet, nous vous proposons une visite.</h2>
-        <p>Quelques informations suffisent. Des photos ou des plans nous aident à préparer la visite.</p>
-        <form class="form" id="form-projet">
+        <p>Quelques informations suffisent. Des photos ou des plans nous aident à préparer la visite. Vous préférez appeler&#8239;? <a href="tel:+33199005460">01&nbsp;99&nbsp;00&nbsp;54&nbsp;60</a>, du lundi au vendredi.</p>
+        <form class="form" id="form-projet" novalidate>
           <div class="row">
             <div class="field">
               <label for="f-type">Type de travaux</label>
@@ -266,7 +275,7 @@
             </div>
             <div class="field">
               <label for="f-surface">Surface approximative (m²)</label>
-              <input id="f-surface" name="surface" type="number" min="1" max="5000" inputmode="numeric" placeholder="par exemple 25">
+              <input id="f-surface" name="surface" type="number" min="1" max="5000" inputmode="numeric" placeholder="Ex.&nbsp;: 25">
             </div>
           </div>
           <div class="row">
@@ -292,7 +301,7 @@
           <div class="field">
             <label for="f-files">Photos ou plans (facultatif)</label>
             <input id="f-files" name="fichiers" type="file" multiple accept="image/*,.pdf" aria-describedby="f-files-aide">
-            <small id="f-files-aide">Images ou PDF. Sur cette démo, aucun fichier ne quitte votre appareil.</small>
+            <small id="f-files-aide">Images ou PDF.</small>
           </div>
           <div class="row">
             <div class="field">
@@ -308,10 +317,12 @@
             <label for="f-tel">Téléphone (facultatif)</label>
             <input id="f-tel" name="tel" type="tel" autocomplete="tel">
           </div>
+          <p class="form__erreur" id="form-erreur" role="alert" hidden></p>
           <button class="btn" type="submit">Envoyer mon projet</button>
+          <p class="form__rgpd">Vos informations servent uniquement à étudier votre projet et à vous recontacter. Elles ne sont ni cédées ni revendues. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
           <div class="form__done" id="form-done" tabindex="-1" role="status" hidden>
-            <p><strong>Démo : rien n’a été envoyé.</strong></p>
-            <p>Chez un vrai client, le projet serait classé automatiquement par type de travaux et par secteur, une visite vous serait proposée directement dans l’agenda de l’entreprise, le devis serait préparé à partir de vos informations et de vos photos, et une relance partirait toute seule si vous ne répondiez pas.</p>
+            <p><strong>Merci, votre projet est bien arrivé.</strong> Rodolphe Vasquel vous rappelle sous 24&nbsp;h ouvrées pour convenir d’une visite.</p>
+            <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
           </div>
         </form>
       </div>
@@ -319,14 +330,44 @@
   </main>
 
   <footer class="pied">
-    <div class="wrap pied__grid">
-      <p class="pied__nom">Socle <span>Bâtiment</span></p>
-      <p>Concept de démonstration réalisé par Axion Studio, entreprise fictive. Les travaux, délais, exemples et dessins présentés ne correspondent à aucune entreprise ni à aucun chantier réels.</p>
-      <p><a href="https://axionstudio.fr/realisations/">Voir les réalisations d’Axion Studio</a></p>
+    <div class="wrap">
+      <div class="pied__cols">
+        <div>
+          <p class="pied__nom"><svg class="top__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v2H2zM4 14h16v4H4zM7 8h10v4H7z"/></svg>Socle <span>Bâtiment</span></p>
+          <p>Maçonnerie, rénovation et entreprise générale du bâtiment.<br>Domont (95330), Val-d’Oise</p>
+        </div>
+        <div>
+          <h2 class="pied__titre">Contact</h2>
+          <p>Bureau&nbsp;: <a href="tel:+33199005460">01&nbsp;99&nbsp;00&nbsp;54&nbsp;60</a><br>Conducteur de travaux&nbsp;: <a href="tel:+33639985460">06&nbsp;39&nbsp;98&nbsp;54&nbsp;60</a><br><a href="mailto:contact@socle-batiment.example">contact@socle-batiment.example</a></p>
+        </div>
+        <div>
+          <h2 class="pied__titre">Horaires</h2>
+          <p>Du lundi au vendredi, 7&nbsp;h&nbsp;30 – 18&nbsp;h<br>Visites le samedi matin sur rendez-vous</p>
+        </div>
+        <div>
+          <h2 class="pied__titre">Communes desservies</h2>
+          <p>Domont, Ézanville, Bouffémont, Moisselles, Attainville, Piscop, Saint-Brice-sous-Forêt, Montmorency, Montlignon, Eaubonne et alentours.</p>
+        </div>
+      </div>
+
+      <div class="legal">
+        <section id="mentions" aria-labelledby="mentions-titre">
+          <h2 id="mentions-titre" class="pied__titre">Mentions légales</h2>
+          <p>Socle Bâtiment est une entreprise fictive, créée pour une démonstration&nbsp;: son dirigeant, ses coordonnées, ses qualifications et assurances, ses tarifs, ses réalisations et ses avis sont inventés. Les numéros de téléphone font partie des numéros réservés par l’Arcep aux œuvres de fiction.</p>
+          <p>Site édité par Axion Studio (<a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>). Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
+        </section>
+        <section id="confidentialite" aria-labelledby="confidentialite-titre">
+          <h2 id="confidentialite-titre" class="pied__titre">Confidentialité</h2>
+          <p>Ce site de démonstration n’envoie et n’enregistre aucune donnée&nbsp;: ce que vous saisissez dans le formulaire reste dans votre navigateur. Aucun cookie, aucun outil de mesure d’audience.</p>
+        </section>
+      </div>
+
+      <p class="pied__bas"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+      <p class="pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
     </div>
   </footer>
 
-  <a class="sticky-cta btn" href="#projet">Parler de mon projet</a>
+  <a class="sticky-cta btn" href="#projet">Devis gratuit</a>
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>
 </body>
 </html>

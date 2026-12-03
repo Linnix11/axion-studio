@@ -453,8 +453,8 @@ export const realisations = [
     apercu: { fond: '#062f48', accent: '#c2410c', texte: '#e9f5fc', mot: 'Flux' },
   },
   {
-    dossier: 'ampere-et-fils', groupe: 'batiment',
-    nom: 'Ampère & Fils',
+    dossier: 'calibre-electricite', groupe: 'batiment',
+    nom: 'Calibre Électricité',
     type: 'Électricien',
     metier: 'artisans-batiment',
     texte: 'Net et contrasté, il aide à repérer une installation à risque avant le devis.',
@@ -463,9 +463,9 @@ export const realisations = [
       'Devis avec photos du tableau : chez un vrai client, la visite arrive dans l’agenda',
       'Bouton de devis toujours visible, page très légère',
     ],
-    lien: '/demos/ampere-et-fils/',
+    lien: '/demos/calibre-electricite/',
     demo: true,
-    apercu: { fond: '#0b0e13', accent: '#ffd60a', texte: '#e9edf3', mot: 'Ampère' },
+    apercu: { fond: '#0b0e13', accent: '#ffd60a', texte: '#e9edf3', mot: 'Calibre' },
   },
   {
     dossier: 'socle-batiment', groupe: 'batiment',

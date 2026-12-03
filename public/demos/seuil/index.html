@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Seuil, maisons de caractère (concept de démonstration)</title>
-  <meta name="description" content="Concept de démonstration réalisé par Axion Studio : Seuil, agence immobilière fictive spécialisée dans les maisons de caractère.">
+  <title>Seuil · Agence immobilière à Soisy-sous-Montmorency · Démo Axion Studio</title>
+  <meta name="description" content="Seuil, agence immobilière indépendante à Soisy-sous-Montmorency, spécialisée dans les maisons de caractère du Val-d’Oise. Site de démonstration réalisé par Axion Studio.">
   <meta name="theme-color" content="#ece6db">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
     (function () {
       var d = document.documentElement;
@@ -27,21 +28,29 @@
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <p class="demo-ribbon">Concept de démonstration&nbsp;: Seuil est une entreprise fictive.</p>
-
   <header class="top">
     <a class="top__logo" href="#accueil" aria-label="Seuil, retour en haut de page">
       <svg viewBox="0 0 28 32" width="22" height="25" aria-hidden="true"><path d="M3 31V13a11 11 0 0 1 22 0v18" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M0 31h28" stroke="currentColor" stroke-width="2.4"/></svg>
       <span>Seuil</span>
     </a>
+    <p class="demo-flag">Démo · entreprise fictive</p>
     <nav aria-label="Navigation principale">
-      <ul class="top__nav">
+      <ul class="top__nav" id="menu">
         <li><a href="#approche">Approche</a></li>
         <li><a href="#biens">Biens</a></li>
         <li><a href="#vendre">Vendre</a></li>
+        <li><a href="#honoraires">Honoraires</a></li>
+        <li class="top__tel-li"><a class="top__tel" href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a></li>
         <li><a class="top__cta" href="#demande">Demander une visite</a></li>
       </ul>
     </nav>
+    <a class="top__call" href="tel:+33199002930" aria-label="Appeler l’agence au 01 99 00 29 30">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span>Appeler</span>
+    </a>
+    <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="top__menu-ico" aria-hidden="true"></span><span class="top__menu-txt">Menu</span>
+    </button>
   </header>
 
   <main id="contenu">
@@ -50,7 +59,7 @@
       <div class="hero__light" aria-hidden="true"></div>
       <div class="hero__portal" aria-hidden="true"><span class="hero__glow"></span></div>
       <div class="hero__stage">
-        <p class="hero__kicker">Agence indépendante &middot; maisons de caractère</p>
+        <p class="hero__kicker">Agence indépendante &middot; maisons de caractère &middot; Val-d’Oise</p>
         <h1 id="hero-titre" class="hero__title">
           <span class="hw hw--1"><span class="hw__in">Passer</span></span>
           <span class="hw hw--2"><span class="hw__in">le</span></span>
@@ -79,7 +88,10 @@
           <span class="pledge__label">après chaque visite, transmis sans attendre la semaine suivante.</span>
         </li>
       </ul>
-      <p class="note">Engagements de l’agence fictive, donnés pour illustrer la démonstration.</p>
+      <div class="agent">
+        <p class="agent__nom">Hélène Vardaillon</p>
+        <p class="agent__texte">Fondatrice de l’agence, à Soisy-sous-Montmorency depuis 2012. Ancienne négociatrice en Vexin, elle ne suit pas plus de quinze mandats à la fois et fait elle-même chaque visite.</p>
+      </div>
     </section>
 
     <!-- Scène 3D -->
@@ -115,82 +127,52 @@
       <div class="homes__head">
         <p class="eyebrow">03 &middot; En ce moment</p>
         <h2 id="biens-titre" class="h2">Trois maisons, trois histoires</h2>
-        <p class="homes__intro">Les biens ci-dessous sont inventés pour la démonstration. Aucun n’est à vendre.</p>
+        <p class="homes__intro">Prix honoraires inclus, à la charge du vendeur. Visites sur rendez-vous, y compris le samedi.</p>
       </div>
       <ul class="cards">
         <li class="card">
           <article>
             <div class="card__visual">
-              <span class="badge">Bien fictif</span>
-              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7cc"/><stop offset="1" stop-color="#e9e3d6"/></linearGradient>
-                </defs>
-                <rect width="400" height="300" fill="url(#sky1)"/>
-                <g class="px" data-depth="-0.6"><circle cx="318" cy="78" r="30" fill="#f5d59e"/></g>
-                <g class="px" data-depth="0.3"><path d="M0 214q60-26 130-12t150-6 120 4v100H0z" fill="#c9cfbb"/></g>
-                <g class="px" data-depth="0.8">
-                  <path d="M40 236V170h300v66z" fill="#ddd2bf"/>
-                  <path d="M28 172 80 112h220l52 60z" fill="#5f6b60"/>
-                  <path d="M120 136h28v-16l14-10 14 10v16z" fill="#e8dfcf"/><rect x="150" y="124" width="12" height="14" fill="#f2cf93"/>
-                  <path d="M228 136h28v-16l14-10 14 10v16z" fill="#e8dfcf"/><rect x="258" y="124" width="12" height="14" fill="#f2cf93"/>
-                  <rect x="70" y="190" width="24" height="28" fill="#f2cf93"/><rect x="176" y="186" width="30" height="50" fill="#4f5b45"/>
-                  <rect x="280" y="190" width="24" height="28" fill="#f2cf93"/>
-                  <path d="M40 236h300" stroke="#a89d8a" stroke-width="2"/>
-                  <path d="M0 236h400v64H0z" fill="#b8bfa6"/>
-                </g>
-              </svg>
+              <span class="badge">Exclusivité</span>
+              <img src="photo-1.webp" alt="La longère des Aulnes : façade en pierre et lucarnes, jardin clos, lumière du matin" width="896" height="512" loading="lazy" decoding="async" style="object-position: 42% 50%">
             </div>
             <div class="card__body">
               <h3 class="card__title">La longère des Aulnes</h3>
-              <p class="card__meta">Longère en pierre &middot; 6 pièces &middot; jardin clos</p>
-              <p>Un corps de ferme allongé, orienté plein sud, avec deux lucarnes à la capucine et une grange attenante restée brute.</p>
+              <p class="card__lieu">Chauvry (95)</p>
+              <p class="card__prix">645&#8239;000&nbsp;€</p>
+              <p class="card__meta">Longère en pierre &middot; 165&nbsp;m² &middot; 6 pièces &middot; 4 chambres &middot; terrain de 2&#8239;100&nbsp;m²</p>
+              <p class="card__desc">Un corps de ferme allongé, orienté plein sud, avec deux lucarnes à la capucine et une grange attenante restée brute.</p>
+              <p class="dpe"><span class="dpe__lettre dpe--d" aria-hidden="true">D</span><span class="dpe__lettre dpe--b" aria-hidden="true">B</span><span>Classe énergie D, classe climat B. Dépenses d’énergie estimées pour un usage standard&nbsp;: entre 2&#8239;040 et 2&#8239;800&nbsp;€ par an.</span></p>
             </div>
           </article>
         </li>
         <li class="card">
           <article>
             <div class="card__visual">
-              <span class="badge">Bien fictif</span>
-              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5e9dc"/><stop offset="1" stop-color="#efe8da"/></linearGradient>
-                </defs>
-                <rect width="400" height="300" fill="url(#sky2)"/>
-                <g class="px" data-depth="-0.6"><circle cx="84" cy="70" r="24" fill="#f3d8a8"/></g>
-                <g class="px" data-depth="0.3"><ellipse cx="342" cy="200" rx="46" ry="60" fill="#8e9a80"/><ellipse cx="60" cy="210" rx="40" ry="50" fill="#a3ad93"/></g>
-                <g class="px" data-depth="0.8">
-                  <rect x="110" y="120" width="180" height="120" fill="#ece3d3"/>
-                  <path d="M100 122 140 84h120l40 38z" fill="#646d68"/>
-                  <rect x="186" y="64" width="12" height="26" fill="#bfb3a0"/>
-                  <g fill="#f2cf93">
-                    <rect x="128" y="138" width="20" height="30"/><rect x="164" y="138" width="20" height="30"/><rect x="216" y="138" width="20" height="30"/><rect x="252" y="138" width="20" height="30"/>
-                    <rect x="128" y="186" width="20" height="30"/><rect x="252" y="186" width="20" height="30"/>
-                  </g>
-                  <path d="M186 240v-46a14 14 0 0 1 28 0v46z" fill="#4f5b45"/>
-                  <path d="M0 240h400v60H0z" fill="#c4c9b4"/>
-                  <path d="M172 240h56l10 60h-76z" fill="#ddd4c2"/>
-                </g>
-              </svg>
+              <span class="badge">Nouveauté</span>
+              <img src="photo-2.webp" alt="La maison de l’Écluse : escalier en pierre d’origine, parquet en point de Hongrie et lumière d’une fenêtre haute" width="704" height="512" loading="lazy" decoding="async">
             </div>
             <div class="card__body">
               <h3 class="card__title">La maison de l’Écluse</h3>
-              <p class="card__meta">Maison de maître &middot; 8 pièces &middot; parc arboré</p>
-              <p>Une façade symétrique en pierre de taille, un escalier d’origine et des pièces de réception qui reçoivent le soleil dès le matin.</p>
+              <p class="card__lieu">L’Isle-Adam (95)</p>
+              <p class="card__prix">1&#8239;180&#8239;000&nbsp;€</p>
+              <p class="card__meta">Maison de maître &middot; 240&nbsp;m² &middot; 8 pièces &middot; 5 chambres &middot; parc de 3&#8239;200&nbsp;m²</p>
+              <p class="card__desc">Une façade symétrique en pierre de taille, un escalier d’origine et des pièces de réception qui reçoivent le soleil dès le matin.</p>
+              <p class="dpe"><span class="dpe__lettre dpe--e" aria-hidden="true">E</span><span class="dpe__lettre dpe--e" aria-hidden="true">E</span><span>Classe énergie E, classe climat E. Dépenses d’énergie estimées pour un usage standard&nbsp;: entre 4&#8239;300 et 5&#8239;860&nbsp;€ par an.</span></p>
             </div>
           </article>
         </li>
         <li class="card">
           <article>
             <div class="card__visual">
-              <span class="badge">Bien fictif</span>
+              <span class="badge">Photos à venir</span>
               <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                 <defs>
                   <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e2cf"/><stop offset="1" stop-color="#e6e1d6"/></linearGradient>
                 </defs>
                 <rect width="400" height="300" fill="url(#sky3)"/>
-                <g class="px" data-depth="-0.6"><circle cx="300" cy="64" r="22" fill="#f4d29a"/></g>
-                <g class="px" data-depth="0.8">
+                <circle cx="300" cy="64" r="22" fill="#f4d29a"/>
+                <g>
                   <path d="M60 236V130l50-40v40l50-40v40l50-40v40l50-40v40l50-40v146z" fill="#d9cfbd"/>
                   <g fill="#cfdccc" opacity=".9"><path d="M110 90v40l-50 0z"/><path d="M160 90v40l-50 0z"/><path d="M210 90v40l-50 0z"/><path d="M260 90v40l-50 0z"/><path d="M310 90v40l-50 0z"/></g>
                   <rect x="90" y="150" width="200" height="70" fill="#f2cf93"/>
@@ -202,12 +184,16 @@
             </div>
             <div class="card__body">
               <h3 class="card__title">L’atelier sous verrière</h3>
-              <p class="card__meta">Ancien atelier &middot; 4 pièces &middot; cour intérieure</p>
-              <p>Une toiture en sheds, une grande verrière d’angle et un volume ouvert de plus de cinq mètres sous plafond.</p>
+              <p class="card__lieu">Eaubonne (95)</p>
+              <p class="card__prix">695&#8239;000&nbsp;€</p>
+              <p class="card__meta">Ancien atelier &middot; 150&nbsp;m² &middot; 4 pièces &middot; 2 chambres &middot; cour de 60&nbsp;m²</p>
+              <p class="card__desc">Une toiture en sheds, une grande verrière d’angle et un volume ouvert de plus de cinq mètres sous plafond.</p>
+              <p class="dpe"><span class="dpe__lettre dpe--c" aria-hidden="true">C</span><span class="dpe__lettre dpe--a" aria-hidden="true">A</span><span>Classe énergie C, classe climat A. Dépenses d’énergie estimées pour un usage standard&nbsp;: entre 1&#8239;250 et 1&#8239;720&nbsp;€ par an.</span></p>
             </div>
           </article>
         </li>
       </ul>
+      <p class="homes__risques">Les informations sur les risques auxquels ces biens sont exposés sont disponibles sur le site Géorisques&nbsp;: georisques.gouv.fr.</p>
     </section>
 
     <!-- Mots qui glissent -->
@@ -240,17 +226,66 @@
           <p>Après chaque visite, un compte rendu clair&nbsp;: ce qui a plu, ce qui a freiné, la suite. Jusqu’à la signature chez le notaire.</p>
         </li>
       </ol>
+
+      <div class="sold">
+        <h3 class="sold__titre">Vendus récemment</h3>
+        <ul class="sold__liste">
+          <li><strong>Maison meulière, 7 pièces</strong><span>Saint-Prix · vendue en avril 2026, en 6 semaines</span></li>
+          <li><strong>Maison de bourg, 5 pièces</strong><span>Montmorency · vendue en novembre 2025, en 9 semaines</span></li>
+          <li><strong>Corps de ferme à rénover</strong><span>Andilly · vendu en juin 2025, en 11 semaines</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Honoraires -->
+    <section class="fees" id="honoraires" aria-labelledby="honoraires-titre">
+      <div class="fees__head">
+        <p class="eyebrow">05 &middot; Honoraires</p>
+        <h2 id="honoraires-titre" class="h2">Barème d’honoraires</h2>
+        <p>Barème applicable aux mandats signés à partir du 1<sup>er</sup>&nbsp;janvier 2026. Honoraires à la charge du vendeur, inclus dans les prix affichés.</p>
+      </div>
+      <table class="fees__table">
+        <caption class="sr-only">Honoraires de transaction selon le prix de vente</caption>
+        <thead><tr><th scope="col">Prix de vente</th><th scope="col">Honoraires TTC</th></tr></thead>
+        <tbody>
+          <tr><td>Jusqu’à 300&#8239;000&nbsp;€</td><td>6&nbsp;% du prix de vente</td></tr>
+          <tr><td>De 300&#8239;001 à 600&#8239;000&nbsp;€</td><td>5&nbsp;% du prix de vente</td></tr>
+          <tr><td>Au-delà de 600&#8239;000&nbsp;€</td><td>4,5&nbsp;% du prix de vente</td></tr>
+          <tr><td>Avis de valeur</td><td>Gratuit, sans engagement</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Avis -->
+    <section class="reviews" aria-labelledby="avis-titre">
+      <p class="eyebrow">06 &middot; Ils ont passé le seuil</p>
+      <h2 id="avis-titre" class="h2">Ce qu’en disent nos clients</h2>
+      <ul class="reviews__list">
+        <li>
+          <blockquote><p>«&nbsp;Hélène a pris le temps de comprendre la maison avant de la mettre en vente. Elle a fait visiter à l’heure où le salon est le plus beau, et la vente s’est faite en six semaines.&nbsp;»</p></blockquote>
+          <p class="reviews__who">Isabelle&nbsp;G., Saint-Prix · vente d’une maison meulière · avril 2026</p>
+        </li>
+        <li>
+          <blockquote><p>«&nbsp;Un compte rendu après chaque visite, des acheteurs vraiment intéressés et aucune visite inutile. Nous avons été tenus au courant jusqu’à la signature.&nbsp;»</p></blockquote>
+          <p class="reviews__who">Pierre et Marion&nbsp;T., Montmorency · vente · novembre 2025</p>
+        </li>
+        <li>
+          <blockquote><p>«&nbsp;Nous cherchions une maison ancienne sans mauvaise surprise. Toutes les questions sur la toiture et l’humidité avaient été posées avant notre visite.&nbsp;»</p></blockquote>
+          <p class="reviews__who">Nicolas&nbsp;F., Andilly · achat d’un corps de ferme · juin 2025</p>
+        </li>
+      </ul>
+      <p class="reviews__note">Avis d’exemple.</p>
     </section>
 
     <!-- Demande -->
     <section class="ask" id="demande" aria-labelledby="demande-titre">
       <div class="ask__intro">
-        <p class="eyebrow">05 &middot; Prendre rendez-vous</p>
+        <p class="eyebrow">07 &middot; Prendre rendez-vous</p>
         <h2 id="demande-titre" class="h2">Demander une visite ou une estimation</h2>
-        <p>Dites-nous ce que vous cherchez et quand vous êtes disponible. Nous revenons vers vous avec un créneau précis.</p>
-        <p class="ask__demo">Démonstration&nbsp;: ce formulaire n’envoie rien.</p>
+        <p>Dites-nous ce que vous cherchez et quand vous êtes disponible. Nous revenons vers vous avec un créneau précis, dans la journée ouvrée.</p>
+        <p class="ask__tel">Ou appelez l’agence au <a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a>, du mardi au samedi.</p>
       </div>
-      <form class="form" id="form" method="dialog" novalidate>
+      <form class="form" id="form" novalidate>
         <fieldset class="field field--choice">
           <legend>Je souhaite</legend>
           <label class="pill"><input type="radio" name="motif" value="visiter" checked> <span>visiter un bien</span></label>
@@ -260,9 +295,9 @@
         <div class="field">
           <label for="bien">Bien concerné</label>
           <select id="bien" name="bien">
-            <option value="aulnes">La longère des Aulnes (bien fictif)</option>
-            <option value="ecluse">La maison de l’Écluse (bien fictif)</option>
-            <option value="atelier">L’atelier sous verrière (bien fictif)</option>
+            <option value="aulnes">La longère des Aulnes, Chauvry</option>
+            <option value="ecluse">La maison de l’Écluse, L’Isle-Adam</option>
+            <option value="atelier">L’atelier sous verrière, Eaubonne</option>
             <option value="mien">Ma propre maison, à estimer</option>
           </select>
         </div>
@@ -275,30 +310,76 @@
           <label class="pill"><input type="checkbox" name="creneau" value="samedi"> <span>le samedi matin</span></label>
         </fieldset>
 
+        <div class="field field--estim">
+          <label for="adresse">Adresse ou commune de votre maison <span class="hint">(pour une estimation)</span></label>
+          <input id="adresse" name="adresse" type="text" autocomplete="street-address">
+        </div>
+
         <div class="field-row">
           <div class="field">
             <label for="nom">Nom</label>
             <input id="nom" name="nom" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="tel">Téléphone</label>
+            <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required>
           </div>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="message">Message <span class="hint">(facultatif)</span></label>
+          <textarea id="message" name="message" rows="4"></textarea>
         </div>
 
         <button class="btn" type="submit"><span>Envoyer ma demande</span></button>
         <div class="form__result" role="status" aria-live="polite"></div>
-        <noscript><p class="form__result is-on">Démonstration&nbsp;: ce formulaire n’envoie rien. Chez un vrai client, la demande serait classée dans ses contacts, un créneau serait proposé depuis son agenda et une relance partirait en l’absence de réponse.</p></noscript>
+        <p class="form__rgpd">Vos coordonnées servent uniquement à répondre à votre demande et à organiser la visite ou l’estimation&nbsp;; elles ne sont ni cédées ni utilisées pour de la prospection. <a href="#confidentialite">Confidentialité</a></p>
       </form>
+    </section>
+
+    <!-- Mentions légales -->
+    <section class="legal" id="mentions" aria-labelledby="mentions-titre">
+      <div>
+        <h2 id="mentions-titre">Mentions légales</h2>
+        <p>Seuil est une entreprise fictive, créée pour une démonstration&nbsp;: l’agence, Hélène Vardaillon, les biens à vendre, les ventes réalisées, les prix, les diagnostics énergétiques et les avis présentés sont des exemples. Aucun de ces biens n’est à vendre.</p>
+        <p>Les mentions propres aux agents immobiliers sont fictives, comme l’agence, et ne renvoient à aucun numéro réel&nbsp;: carte professionnelle «&nbsp;Transactions sur immeubles et fonds de commerce&nbsp;» (fictive, non attribuée), garantie financière (fictive), assurance responsabilité civile professionnelle (fictive), médiateur de la consommation (fictif). Le barème d’honoraires affiché est lui aussi fictif.</p>
+        <p>Le numéro de téléphone appartient à une plage réservée par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
+        <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
+        <p>Photos et dessins&nbsp;: images d’illustration.</p>
+      </div>
+      <div id="confidentialite">
+        <h2>Confidentialité</h2>
+        <p>Aucune donnée n’est envoyée ni enregistrée par le formulaire de ce site&nbsp;: ce que vous saisissez reste dans votre navigateur et disparaît quand vous fermez la page. Le site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</p>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
     <p class="foot__word" aria-hidden="true">Seuil</p>
-    <div class="foot__row">
-      <p>Concept de démonstration réalisé par Axion Studio, entreprise fictive.</p>
-      <p><a href="https://axionstudio.fr/realisations/">Voir les autres réalisations d’Axion Studio</a></p>
+    <div class="foot__grid">
+      <div>
+        <p class="foot__titre">Seuil</p>
+        <p>Agence immobilière indépendante, maisons de caractère.</p>
+        <p>95230 Soisy-sous-Montmorency<br>Visites et estimations sur rendez-vous</p>
+      </div>
+      <div>
+        <p class="foot__titre">Contact</p>
+        <p><a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a><br><a href="mailto:contact@seuil.example">contact@seuil.example</a></p>
+      </div>
+      <div>
+        <p class="foot__titre">Horaires</p>
+        <p>Du mardi au samedi<br>9&nbsp;h&nbsp;30 – 12&nbsp;h&nbsp;30 et 14&nbsp;h – 19&nbsp;h</p>
+      </div>
+      <div>
+        <p class="foot__titre">Secteur</p>
+        <p>Soisy-sous-Montmorency, Montmorency, Andilly, Saint-Prix, Montlignon, Eaubonne, Chauvry, L’Isle-Adam et la vallée de l’Oise</p>
+        <p><a href="#mentions">Mentions légales</a> · <a href="#honoraires">Honoraires</a> · <a href="#confidentialite">Confidentialité</a></p>
+      </div>
     </div>
+    <p class="foot__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>
 </body>

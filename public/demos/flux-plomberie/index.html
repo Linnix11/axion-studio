@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Flux, plombier-chauffagiste · Concept de démonstration Axion Studio</title>
-  <meta name="description" content="Site vitrine de démonstration pour un plombier-chauffagiste fictif, réalisé par Axion Studio.">
+  <title>Flux Plomberie · Plombier-chauffagiste à Eaubonne (95)</title>
+  <meta name="description" content="Flux Plomberie, plombier-chauffagiste à Eaubonne : dépannage, chauffe-eau, salle de bains, entretien de chaudière. Site de démonstration Axion Studio, entreprise fictive.">
   <meta name="theme-color" content="#0a4f78">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.className = 'js';</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../_lib/fin-demo.css">
   <script defer src="main.js"></script>
@@ -16,35 +17,46 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
+    <p class="demo-flag">Démo · entreprise fictive</p>
     <div class="wrap top__in">
-      <a class="top__brand" href="#accueil" aria-label="Flux, retour à l’accueil">
-        <img src="logo.svg" alt="" width="28" height="28"> Flux
+      <a class="top__brand" href="#accueil">
+        <img src="logo.svg" alt="" width="32" height="32">
+        <span class="top__nom">Flux Plomberie <small>Plombier-chauffagiste · Eaubonne</small></span>
       </a>
-      <nav class="top__nav" aria-label="Navigation principale">
+      <nav class="top__nav" id="menu" aria-label="Navigation principale">
         <a href="#depannage">Dépannage</a>
+        <a href="#tarifs">Tarifs</a>
         <a href="#installation">Installation</a>
         <a href="#entretien">Entretien</a>
+        <a href="#realisations">Réalisations</a>
         <a href="#faq">Questions</a>
-        <a class="top__cta" href="#demande">Faire une demande</a>
+        <a class="top__cta" href="#demande" data-mode="projet">Demander un devis</a>
       </nav>
+      <a class="top__tel" href="tel:+33639983240"><span>Dépannage</span> 06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a>
+      <div class="top__mobile">
+        <a class="top__appel" href="tel:+33639983240"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a12 12 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 1.6-2z"/></svg>Appeler</a>
+        <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
     </div>
   </header>
-
-  <p class="demo-flag">Démo · entreprise fictive</p>
 
   <main id="contenu">
     <section class="hero" id="accueil" aria-labelledby="hero-titre">
       <div class="wrap hero__in">
-        <p class="kicker">Plombier-chauffagiste · dépannage et installation</p>
-        <h1 id="hero-titre">Une fuite, un chauffe-eau froid, un projet de salle de bains ? <span>Flux s’en occupe.</span></h1>
-        <p class="lead">Dépannage de fuites et débouchage, remplacement de chauffe-eau, entretien de chaudière, rénovation de salle de bains et pompe à chaleur. Une demande claire, un créneau proposé, un prix annoncé avant de commencer.</p>
+        <p class="kicker">Plombier-chauffagiste à Eaubonne · dépannage et installation</p>
+        <h1 id="hero-titre">Une fuite, un chauffe-eau froid, un projet de salle de bains&#8239;? <span>On s’en occupe.</span></h1>
+        <p class="lead">Dépannage de fuites et débouchage, remplacement de chauffe-eau, entretien de chaudière, rénovation de salle de bains et pompe à chaleur. Un créneau proposé rapidement, un prix annoncé avant de commencer.</p>
         <div class="hero__actions">
-          <a class="btn btn--urgent" href="#depannage">Dépannage</a>
+          <a class="btn btn--urgent" href="tel:+33639983240">Appeler le 06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a>
           <a class="btn btn--line" href="#demande" data-mode="projet">Devis pour un projet</a>
         </div>
         <ul class="hero__points">
-          <li>Zone d’intervention : exemple, une vingtaine de communes autour de l’atelier</li>
-          <li>Créneau proposé par message après chaque demande</li>
+          <li>Dépannage du lundi au samedi, de 7&nbsp;h&nbsp;30 à 20&nbsp;h</li>
+          <li>Eaubonne et une quinzaine de communes voisines, souvent sur place dans la journée</li>
+          <li>Julien Ravelli, plombier-chauffagiste depuis 2011</li>
         </ul>
       </div>
       <svg class="hero__eau" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -56,40 +68,62 @@
     <section class="section section--urgent" id="depannage" aria-labelledby="dep-titre">
       <div class="wrap">
         <p class="kicker">Dépannage</p>
-        <h2 id="dep-titre">Une fuite ou un bouchon : voici ce qui se passe</h2>
+        <h2 id="dep-titre">Une fuite ou un bouchon&nbsp;: voici ce qui se passe</h2>
         <div class="grid grid--2">
           <div class="reveal">
-            <h3>Ce que fait Flux tout de suite</h3>
+            <h3>Ce que nous faisons tout de suite</h3>
             <ol class="steps">
-              <li><strong>Lecture de votre demande</strong> : type de panne, photo, code postal. Si c’est urgent, vous êtes rappelé pour préciser.</li>
+              <li><strong>Vous appelez le <a href="tel:+33639983240">06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a></strong> ou vous laissez une demande avec une photo. Si c’est urgent, nous vous rappelons pour préciser.</li>
               <li><strong>Un créneau vous est proposé</strong>, avec l’heure d’arrivée estimée.</li>
-              <li><strong>Sur place</strong> : recherche de la fuite ou du bouchon, mise en sécurité, puis réparation. Le prix est annoncé avant les travaux.</li>
-              <li><strong>Après</strong> : facture et, si besoin, compte rendu pour votre assurance.</li>
+              <li><strong>Sur place</strong>&nbsp;: recherche de la fuite ou du bouchon, mise en sécurité, puis réparation. Le prix est annoncé avant les travaux.</li>
+              <li><strong>Après</strong>&nbsp;: facture et, si besoin, compte rendu pour votre assurance.</li>
             </ol>
           </div>
           <div class="card card--alerte reveal">
             <h3>En attendant, les bons gestes</h3>
             <ul class="gestes">
-              <li><strong>Coupez l’eau</strong> au robinet d’arrêt général : souvent près du compteur, sous l’évier, dans un placard technique ou dans la gaine palière en appartement. Un robinet d’arrêt sous l’appareil qui fuit suffit parfois.</li>
+              <li><strong>Coupez l’eau</strong> au robinet d’arrêt général&nbsp;: souvent près du compteur, sous l’évier, dans un placard technique ou dans la gaine palière en appartement. Un robinet d’arrêt sous l’appareil qui fuit suffit parfois.</li>
               <li><strong>Si l’eau approche d’une prise, d’un appareil ou du tableau électrique</strong>, coupez le courant au disjoncteur général, à condition de pouvoir l’atteindre sans marcher dans l’eau. Sinon, n’y touchez pas.</li>
-              <li><strong>Chauffe-eau qui fuit</strong> : coupez son disjoncteur au tableau, puis fermez l’arrivée d’eau froide.</li>
-              <li><strong>Limitez les dégâts</strong> : serpillières, seaux, meubles et objets surélevés.</li>
+              <li><strong>Chauffe-eau qui fuit</strong>&nbsp;: coupez son disjoncteur au tableau, puis fermez l’arrivée d’eau froide.</li>
+              <li><strong>Limitez les dégâts</strong>&nbsp;: serpillières, seaux, meubles et objets surélevés.</li>
               <li><strong>Prenez des photos</strong> avant de ranger, et prévenez les voisins du dessous ou le syndic si l’eau a pu passer.</li>
               <li><strong>Déclarez le dégât des eaux</strong> à votre assureur dans le délai prévu par votre contrat, au minimum cinq jours ouvrés après la découverte du dégât.</li>
             </ul>
-            <p class="note"><strong>Évier ou WC bouché</strong> : arrêtez de tirer la chasse et de faire couler l’eau. Essayez la ventouse. Ne mélangez jamais plusieurs produits déboucheurs.</p>
-            <p class="note note--gaz"><strong>Odeur de gaz</strong> : ce n’est pas un plombier qu’il faut appeler en premier. N’actionnez aucun interrupteur, ne faites pas de flamme, ouvrez les fenêtres, fermez le robinet de gaz si vous le pouvez, sortez et appelez le numéro d’urgence gaz ou le 112 depuis l’extérieur.</p>
+            <p class="note"><strong>Évier ou WC bouché</strong>&nbsp;: arrêtez de tirer la chasse et de faire couler l’eau. Essayez la ventouse. Ne mélangez jamais plusieurs produits déboucheurs.</p>
+            <p class="note note--gaz"><strong>Odeur de gaz</strong>&nbsp;: ce n’est pas un plombier qu’il faut appeler en premier. N’actionnez aucun interrupteur, ne faites pas de flamme, ouvrez les fenêtres, fermez le robinet de gaz si vous le pouvez, sortez et appelez le numéro d’urgence gaz ou le 112 depuis l’extérieur.</p>
           </div>
         </div>
-        <p class="center"><a class="btn btn--urgent" href="#demande" data-mode="depannage">Demander un dépannage</a></p>
+        <p class="center">
+          <a class="btn btn--urgent" href="tel:+33639983240">Appeler le 06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a>
+          <a class="btn btn--blanc" href="#demande" data-mode="depannage">Laisser une demande</a>
+        </p>
       </div>
     </section>
 
-    <section class="section" id="installation" aria-labelledby="inst-titre">
+    <section class="section" id="tarifs" aria-labelledby="tarifs-titre">
+      <div class="wrap">
+        <p class="kicker">Tarifs</p>
+        <h2 id="tarifs-titre">Le prix annoncé avant de commencer</h2>
+        <ul class="tarifs">
+          <li class="reveal"><span>Déplacement et diagnostic</span><strong>à partir de 79&nbsp;€</strong></li>
+          <li class="reveal"><span>Débouchage d’évier, de lavabo ou de WC</span><strong>à partir de 120&nbsp;€</strong></li>
+          <li class="reveal"><span>Recherche et réparation d’une fuite accessible</span><strong>à partir de 140&nbsp;€</strong></li>
+          <li class="reveal"><span>Entretien annuel d’une chaudière gaz</span><strong>à partir de 135&nbsp;€</strong></li>
+          <li class="reveal"><span>Chauffe-eau électrique 200&nbsp;L remplacé et posé</span><strong>à partir de 1&#8239;150&nbsp;€</strong></li>
+          <li class="reveal"><span>Baignoire remplacée par une douche de plain-pied</span><strong>à partir de 6&#8239;900&nbsp;€</strong></li>
+        </ul>
+        <p class="intro">Tarifs indicatifs TTC, pièces courantes comprises. Sur place, le prix vous est confirmé avant toute intervention. Pour un projet, la visite et le devis sont gratuits.</p>
+      </div>
+    </section>
+
+    <section class="section section--urgent" id="installation" aria-labelledby="inst-titre">
       <div class="wrap">
         <p class="kicker">Installation et rénovation</p>
         <h2 id="inst-titre">Changer d’équipement sans y passer des semaines</h2>
-        <p class="intro">Une visite pour mesurer, un devis détaillé poste par poste, une date de chantier tenue. Les textes ci-dessous décrivent la façon de travailler, pas des chantiers réels.</p>
+        <p class="intro">Une visite pour mesurer, un devis détaillé poste par poste, une date de chantier tenue.</p>
+        <figure class="photo photo--169">
+          <img src="photo-1.webp" alt="Salle de bains rénovée aux tons gris, douche de plain-pied derrière des parois vitrées, robinetterie noire" width="896" height="512" loading="lazy" decoding="async">
+        </figure>
         <div class="grid grid--3">
           <article class="card reveal">
             <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="13" y="5" width="22" height="34" rx="11"/><path d="M19 39v5M29 39v5M24 14v10"/></svg>
@@ -104,10 +138,17 @@
           <article class="card reveal">
             <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="12" width="38" height="26" rx="3"/><circle cx="18" cy="25" r="8"/><path d="M18 17v16M10 25h16M32 19h6M32 25h6M32 31h6"/></svg>
             <h3>Pompe à chaleur</h3>
-            <p>Étude du logement et des radiateurs existants, choix d’un modèle adapté, pose et mise en service. Les aides publiques possibles sont signalées, avec les conditions à vérifier sur les sites officiels.</p>
+            <p>Étude du logement et des radiateurs existants, choix d’un modèle adapté, pose et mise en service. Pour les aides possibles, nous vous orientons vers un conseiller France Rénov’ avant de signer.</p>
           </article>
         </div>
-        <p class="note note--exemple">Exemple de mention : assurance décennale, attestation fournie avec chaque devis. Sur cette démo, aucun label ni aucune assurance n’est réel.</p>
+        <div class="qualifs">
+          <h3>Qualifications et assurances</h3>
+          <ul>
+            <li>Qualification RGE QualiPAC pour les pompes à chaleur</li>
+            <li>Habilitation gaz pour la pose et l’entretien des chaudières</li>
+            <li>Garantie décennale et responsabilité civile professionnelle&nbsp;: attestations jointes à chaque devis</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -117,13 +158,12 @@
           <p class="kicker">Entretien</p>
           <h2 id="ent-titre">La visite annuelle de la chaudière, sans avoir à y penser</h2>
           <p>Nettoyage, contrôle des réglages et de la combustion, vérification des organes de sécurité, conseils pour consommer moins. Une attestation d’entretien vous est remise après la visite.</p>
-          <p>Contrats possibles pour les chaudières gaz et fioul et pour les pompes à chaleur.</p>
+          <p>Contrats pour les chaudières gaz et fioul et pour les pompes à chaleur, à partir de 150&nbsp;€ par an.</p>
         </div>
         <div class="card card--rappel reveal">
           <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M6 18h36M15 5v8M33 5v8M17 29l5 5 9-10"/></svg>
-          <h3>Le rappel automatique</h3>
-          <p>Chez un vrai client, chaque visite enregistrée déclenche un rappel l’année suivante : un e-mail ou un SMS avec deux ou trois créneaux à choisir, sans que le plombier ait à tenir un fichier à jour.</p>
-          <p class="note note--exemple">Sur cette démo, aucun rappel n’est programmé.</p>
+          <h3>Nous vous rappelons chaque année</h3>
+          <p>Un mois avant la date anniversaire de votre visite, vous recevez un e-mail ou un SMS avec deux ou trois créneaux à choisir. Vous n’avez rien à noter, et vous restez libre de décaler.</p>
         </div>
       </div>
     </section>
@@ -133,7 +173,7 @@
         <p class="kicker">Comment ça se passe</p>
         <h2 id="int-titre">Une intervention en quatre étapes</h2>
         <ol class="timeline">
-          <li class="reveal"><span class="timeline__n" aria-hidden="true">1</span><h3>Votre demande</h3><p>Par le formulaire, avec une photo si possible. Elle arrive directement sur le téléphone du plombier.</p></li>
+          <li class="reveal"><span class="timeline__n" aria-hidden="true">1</span><h3>Votre demande</h3><p>Par téléphone ou par le formulaire, avec une photo si possible. Julien la reçoit directement sur son téléphone.</p></li>
           <li class="reveal"><span class="timeline__n" aria-hidden="true">2</span><h3>Le créneau</h3><p>Un créneau vous est proposé et confirmé par e-mail. Pour un projet, c’est d’abord une visite.</p></li>
           <li class="reveal"><span class="timeline__n" aria-hidden="true">3</span><h3>Le prix avant les travaux</h3><p>Diagnostic sur place, puis un prix ou un devis écrit. Rien ne commence sans votre accord.</p></li>
           <li class="reveal"><span class="timeline__n" aria-hidden="true">4</span><h3>Le suivi</h3><p>Facture, photos avant et après, et rappel d’entretien si l’équipement en demande un.</p></li>
@@ -141,32 +181,83 @@
       </div>
     </section>
 
+    <section class="section section--clair" id="realisations" aria-labelledby="real-titre">
+      <div class="wrap">
+        <p class="kicker">Réalisations</p>
+        <h2 id="real-titre">Quelques chantiers récents</h2>
+        <div class="real">
+          <figure class="photo photo--43">
+            <img src="photo-2.webp" alt="Chauffe-eau neuf dans une buanderie, raccordé par des tuyaux en cuivre" width="664" height="456" loading="lazy" decoding="async">
+          </figure>
+          <ul class="refs">
+            <li class="reveal">
+              <p class="refs__type">Chauffe-eau thermodynamique</p>
+              <h3>Ballon électrique de 1998 remplacé par un modèle de 200&nbsp;L</h3>
+              <p class="refs__meta">Ermont · janvier 2026 · 1 jour</p>
+            </li>
+            <li class="reveal">
+              <p class="refs__type">Salle de bains</p>
+              <h3>Baignoire remplacée par une douche de plain-pied, WC suspendu</h3>
+              <p class="refs__meta">Eaubonne · avril 2026 · 6 jours</p>
+            </li>
+            <li class="reveal">
+              <p class="refs__type">Pompe à chaleur</p>
+              <h3>Chaudière fioul remplacée par une pompe à chaleur air-eau</h3>
+              <p class="refs__meta">Montmorency · octobre 2025 · 4 jours</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis" aria-labelledby="avis-titre">
+      <div class="wrap">
+        <p class="kicker">Avis clients</p>
+        <h2 id="avis-titre">Ce que disent nos clients</h2>
+        <ul class="avis">
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Fuite sous l’évier un samedi matin. Rappelée en dix minutes, Julien était là avant midi, avec le prix annoncé avant de démonter quoi que ce soit.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Claire&nbsp;D., Eaubonne · dépannage, mars&nbsp;2026</p>
+          </li>
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Douche à l’italienne à la place de la baignoire&nbsp;: six jours comme prévu, chantier protégé et nettoyé chaque soir.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Bernard&nbsp;M., Soisy-sous-Montmorency · salle de bains, mai&nbsp;2026</p>
+          </li>
+          <li class="reveal">
+            <blockquote><p>«&nbsp;Contrat d’entretien depuis trois ans. Le message de rappel arrive chaque automne, on choisit le créneau, et c’est réglé.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Karim&nbsp;B., Sannois · entretien de chaudière, octobre&nbsp;2025</p>
+          </li>
+        </ul>
+        <p class="avis__note">Avis d’exemple.</p>
+      </div>
+    </section>
+
     <section class="section section--clair" id="faq" aria-labelledby="faq-titre">
       <div class="wrap faq">
         <p class="kicker">Questions fréquentes</p>
-        <h2 id="faq-titre">Ce qu’on demande souvent</h2>
+        <h2 id="faq-titre">Ce qu’on nous demande souvent</h2>
         <details>
-          <summary>L’entretien de la chaudière est-il obligatoire ?</summary>
+          <summary>L’entretien de la chaudière est-il obligatoire&#8239;?</summary>
           <p>Oui, pour la plupart des chaudières d’un logement (gaz, fioul, bois), un entretien annuel par un professionnel est obligatoire. Il est en général à la charge de l’occupant, donc du locataire en location. Les pompes à chaleur de 4 à 70&nbsp;kW doivent, elles, être entretenues par un professionnel au moins tous les deux ans.</p>
         </details>
         <details>
-          <summary>Où se trouve mon robinet d’arrêt général ?</summary>
-          <p>Le plus souvent près du compteur d’eau : dans un regard extérieur, au sous-sol, dans le garage, sous l’évier ou, en appartement, dans la gaine technique du palier. Repérez-le avant d’en avoir besoin et vérifiez qu’il tourne encore.</p>
+          <summary>Où se trouve mon robinet d’arrêt général&#8239;?</summary>
+          <p>Le plus souvent près du compteur d’eau&nbsp;: dans un regard extérieur, au sous-sol, dans le garage, sous l’évier ou, en appartement, dans la gaine technique du palier. Repérez-le avant d’en avoir besoin et vérifiez qu’il tourne encore.</p>
         </details>
         <details>
-          <summary>Mon chauffe-eau électrique ne chauffe plus, que vérifier ?</summary>
-          <p>Regardez d’abord au tableau électrique si son disjoncteur n’a pas sauté, et si le chauffe-eau est réglé pour chauffer en heures creuses. Si tout est normal, ne démontez pas le capot vous-même : la résistance ou le thermostat sont à contrôler par un professionnel.</p>
+          <summary>Mon chauffe-eau électrique ne chauffe plus, que vérifier&#8239;?</summary>
+          <p>Regardez d’abord au tableau électrique si son disjoncteur n’a pas sauté, et si le chauffe-eau est réglé pour chauffer en heures creuses. Si tout est normal, ne démontez pas le capot vous-même&nbsp;: la résistance ou le thermostat sont à contrôler par un professionnel.</p>
         </details>
         <details>
-          <summary>Le groupe de sécurité de mon chauffe-eau goutte, est-ce grave ?</summary>
-          <p>Quelques gouttes pendant la chauffe sont normales : l’eau se dilate et le groupe de sécurité évacue le surplus. Un écoulement continu, en revanche, demande une vérification.</p>
+          <summary>Le groupe de sécurité de mon chauffe-eau goutte, est-ce grave&#8239;?</summary>
+          <p>Quelques gouttes pendant la chauffe sont normales&nbsp;: l’eau se dilate et le groupe de sécurité évacue le surplus. Un écoulement continu, en revanche, demande une vérification.</p>
         </details>
         <details>
-          <summary>Les produits déboucheurs, c’est une bonne idée ?</summary>
+          <summary>Les produits déboucheurs, c’est une bonne idée&#8239;?</summary>
           <p>Mieux vaut commencer par la ventouse et le nettoyage du siphon. Les produits chimiques puissants abîment certaines canalisations et sont dangereux s’ils sont mélangés. Si le bouchon revient souvent, il est plus loin dans l’évacuation et un débouchage professionnel est plus efficace.</p>
         </details>
         <details>
-          <summary>Pourquoi envoyer une photo avec la demande ?</summary>
+          <summary>Pourquoi envoyer une photo avec la demande&#8239;?</summary>
           <p>Elle permet de savoir quelle pièce prévoir et d’arriver avec le bon matériel, ce qui évite souvent un second passage.</p>
         </details>
       </div>
@@ -175,8 +266,8 @@
     <section class="section" id="demande" aria-labelledby="form-titre">
       <div class="wrap form-wrap">
         <p class="kicker">Demande</p>
-        <h2 id="form-titre">Dépannage ou devis : décrivez votre besoin</h2>
-        <p class="intro">Les champs marqués d’un astérisque (*) sont obligatoires.</p>
+        <h2 id="form-titre">Dépannage ou devis&nbsp;: décrivez votre besoin</h2>
+        <p class="intro">Pour une fuite en cours, le plus rapide reste de nous appeler au <a href="tel:+33639983240">06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a>. Les champs marqués d’un astérisque (*) sont obligatoires.</p>
         <form class="form" id="form" novalidate>
           <fieldset class="choix">
             <legend>Votre demande *</legend>
@@ -204,7 +295,7 @@
               <label for="urgence">Urgence *</label>
               <select id="urgence" name="urgence" required>
                 <option value="">Choisir</option>
-                <option>Urgent : l’eau coule encore ou plus d’eau chaude</option>
+                <option>Urgent&nbsp;: l’eau coule encore ou plus d’eau chaude</option>
                 <option>Dans la semaine</option>
                 <option>Pas pressé, simple devis</option>
               </select>
@@ -219,13 +310,13 @@
 
           <div class="field">
             <label for="desc">Description *</label>
-            <textarea id="desc" name="desc" rows="4" required placeholder="Ex. : fuite sous l’évier de la cuisine, l’eau est coupée"></textarea>
+            <textarea id="desc" name="desc" rows="4" required placeholder="Ex.&nbsp;: fuite sous l’évier de la cuisine, l’eau est coupée"></textarea>
           </div>
 
           <div class="field">
             <label for="photo">Photo (facultatif)</label>
             <input id="photo" name="photo" type="file" accept="image/*" multiple aria-describedby="photo-aide">
-            <p class="aide" id="photo-aide">Sur la démo, aucune photo n’est envoyée.</p>
+            <p class="aide" id="photo-aide">La fuite, l’appareil ou sa plaque signalétique&nbsp;: de quoi prévoir la bonne pièce.</p>
           </div>
 
           <fieldset class="choix choix--multi">
@@ -253,10 +344,12 @@
 
           <p class="form__erreur" id="erreur" role="alert" hidden></p>
           <button class="btn btn--urgent btn--plein" type="submit">Envoyer la demande</button>
+          <p class="rgpd">Vos informations servent uniquement à traiter votre demande et ne sont transmises à personne. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
 
           <div class="form__ok" id="ok" tabindex="-1" hidden>
-            <p class="form__ok-titre">Démo : rien n’a été envoyé.</p>
-            <p>Chez un vrai client, cette demande arriverait aussitôt sur le téléphone du plombier, avec la photo et le code postal. Un créneau vous serait proposé, puis confirmé par e-mail, et un rappel d’entretien partirait automatiquement l’année suivante si l’équipement en demande un.</p>
+            <p class="form__ok-titre">Merci, votre demande est bien arrivée.</p>
+            <p>Nous vous rappelons sous 24&nbsp;h ouvrées pour vous proposer un créneau. Si l’eau coule encore, appelez directement le 06&nbsp;39&nbsp;98&nbsp;32&nbsp;40.</p>
+            <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
           </div>
         </form>
       </div>
@@ -265,14 +358,42 @@
 
   <footer class="pied">
     <div class="wrap pied__grid">
-      <p class="pied__nom"><img src="logo.svg" alt="" width="24" height="24"> Flux</p>
-      <p>Concept de démonstration réalisé par Axion Studio, entreprise fictive. Les services, la zone d’intervention et les mentions présentés sont des exemples : pas d’adresse, de téléphone, de tarif ni de label réels.</p>
-      <p><a href="https://axionstudio.fr/realisations/">Voir les réalisations d’Axion Studio</a></p>
+      <div>
+        <p class="pied__nom"><img src="logo.svg" alt="" width="28" height="28"> Flux Plomberie</p>
+        <p>Plombier-chauffagiste à Eaubonne (95600). Dépannage, chauffe-eau, salle de bains, chaudière et pompe à chaleur.</p>
+      </div>
+      <div>
+        <h2 class="pied__titre">Contact</h2>
+        <p>Dépannage&nbsp;: <a href="tel:+33639983240">06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a><br>Bureau&nbsp;: <a href="tel:+33199003240">01&nbsp;99&nbsp;00&nbsp;32&nbsp;40</a><br><a href="mailto:contact@flux-plomberie.example">contact@flux-plomberie.example</a></p>
+        <p>Lundi au vendredi, 7&nbsp;h&nbsp;30&nbsp;–&nbsp;19&nbsp;h<br>Samedi, 8&nbsp;h&nbsp;–&nbsp;13&nbsp;h<br>Dépannage jusqu’à 20&nbsp;h, samedi compris</p>
+      </div>
+      <div>
+        <h2 class="pied__titre">Communes desservies</h2>
+        <p>Eaubonne, Ermont, Sannois, Franconville, Saint-Gratien, Soisy-sous-Montmorency, Montmorency, Margency, Andilly, Montlignon, Saint-Prix, Le Plessis-Bouchard.</p>
+      </div>
+      <div>
+        <h2 class="pied__titre">Informations</h2>
+        <p><a href="#mentions">Mentions légales</a><br><a href="#confidentialite">Confidentialité</a></p>
+      </div>
     </div>
+
+    <div class="wrap legal">
+      <section id="mentions" aria-labelledby="mentions-titre">
+        <h2 id="mentions-titre">Mentions légales</h2>
+        <p>Flux Plomberie est une entreprise fictive, créée pour une démonstration. Son dirigeant, ses coordonnées (numéros réservés par l’Arcep aux œuvres de fiction, adresse e-mail en .example), ses tarifs, ses avis, ses réalisations et ses qualifications (RGE QualiPAC, habilitation gaz, garantie décennale) sont fictifs.</p>
+        <p>Site édité par Axion Studio&nbsp;: voir les <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>. Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
+      </section>
+      <section id="confidentialite" aria-labelledby="confidentialite-titre">
+        <h2 id="confidentialite-titre">Confidentialité</h2>
+        <p>Aucune donnée n’est envoyée ni enregistrée par les formulaires de ce site&nbsp;: ce que vous saisissez, photos comprises, reste sur votre appareil. La page n’utilise ni cookie ni outil de mesure d’audience.</p>
+      </section>
+    </div>
+
+    <p class="wrap pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
 
   <nav class="barre" aria-label="Actions rapides">
-    <a class="btn btn--urgent" href="#depannage">Dépannage</a>
+    <a class="btn btn--urgent" href="tel:+33639983240">Appeler</a>
     <a class="btn btn--blanc" href="#demande" data-mode="projet">Devis</a>
   </nav>
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>

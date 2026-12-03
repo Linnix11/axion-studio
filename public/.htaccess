@@ -9,6 +9,9 @@ ErrorDocument 404 /404.html
   # Agents d'IA : l'accueil en Markdown quand ils le demandent (Accept: text/markdown)
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^$ /index.md [L]
+
+  # Démo d'électricien renommée (Ampère & Fils → Calibre Électricité) : les anciens liens envoyés aux prospects restent valables
+  RewriteRule ^demos/ampere-et-fils(/.*)?$ /demos/calibre-electricite/ [R=301,L]
 </IfModule>
 AddType text/markdown .md
 

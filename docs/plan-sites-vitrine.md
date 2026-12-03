@@ -61,7 +61,7 @@ galerie de chantiers (dessins SVG légendés « exemple »), questions fréquent
 |---|---|---|
 | `toits-martel` | Toits Martel | Couvreur-zingueur |
 | `flux-plomberie` | Flux | Plombier-chauffagiste (dépannage et installation) |
-| `ampere-et-fils` | Ampère & Fils | Électricien |
+| `calibre-electricite` | Calibre Électricité | Électricien |
 | `socle-batiment` | Socle Bâtiment | Maçonnerie et rénovation (entreprise générale) |
 | `verdure-paysage` | Verdure | Paysagiste (autre métier de service) |
 

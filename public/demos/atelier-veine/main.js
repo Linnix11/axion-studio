@@ -7,6 +7,7 @@ const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 // État partagé entre le défilement et la scène 3D (chargée plus tard).
 const sceneState = { progress: 0, velocity: 0 };
 
+setupMenu();
 setupForm();
 
 if (!reduceMotion && gsap && ScrollTrigger && SplitText) init();
@@ -23,14 +24,62 @@ function afterLoad(cb) {
   else window.addEventListener('load', idle, { once: true });
 }
 
+/* ---------------- Menu mobile ---------------- */
+function setupMenu() {
+  const header = document.querySelector('.site-header');
+  const btn = document.querySelector('.hdr-menu');
+  const list = document.getElementById('menu');
+  if (!header || !btn || !list) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+}
+
 /* ---------------- Formulaire (démo : rien n'est envoyé) ---------------- */
 function setupForm() {
   const form = document.querySelector('.devis-form');
-  const status = document.getElementById('devis-demo');
+  const status = document.getElementById('devis-statut');
   if (!form || !status) return;
+  const labels = { type: 'le type de projet', nom: 'votre nom', commune: 'votre commune', tel: 'votre téléphone', email: 'votre e-mail' };
+  form.addEventListener('input', (e) => {
+    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const invalid = [];
+    for (const name of Object.keys(labels)) {
+      const field = form.elements[name];
+      let ok = field.checkValidity() && field.value.trim() !== '';
+      if (name === 'tel') ok = ok && field.value.replace(/\D/g, '').length >= 10;
+      if (ok) field.removeAttribute('aria-invalid');
+      else { field.setAttribute('aria-invalid', 'true'); invalid.push(field); }
+    }
+    status.textContent = '';
     status.classList.add('is-visible');
+    status.classList.toggle('is-error', invalid.length > 0);
+    if (invalid.length) {
+      const p = document.createElement('p');
+      p.textContent = `À compléter ou corriger : ${invalid.map((f) => labels[f.name]).join(', ')}.`;
+      status.append(p);
+      invalid[0].focus();
+      return;
+    }
+    const p1 = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = `Merci ${form.elements.nom.value.trim()}, votre demande est bien arrivée à l’atelier.`;
+    p1.append(strong);
+    const p2 = document.createElement('p');
+    p2.textContent = 'Mathis vous rappelle sous 48 h ouvrées pour en parler et fixer la visite.';
+    const p3 = document.createElement('p');
+    p3.textContent = 'Démo : rien n’a été envoyé.';
+    status.append(p1, p2, p3);
     status.focus({ preventScroll: true });
     status.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
   });
@@ -58,7 +107,7 @@ function init() {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: id === '#accueil' ? 0 : -60 });
+      if (lenis) lenis.scrollTo(target, { offset: id === '#accueil' ? 0 : -80 });
       else target.scrollIntoView();
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
@@ -106,7 +155,7 @@ function buildScroll() {
   SplitText.create('.geste-lead', {
     type: 'words',
     autoSplit: true,
-    onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.3 }, {
+    onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.45 }, {
       opacity: 1,
       stagger: 0.1,
       ease: 'none',
@@ -183,7 +232,7 @@ function buildScroll() {
 
   // Petit écran : flux normal, simples apparitions.
   mm.add('(max-width: 899px), (max-height: 649px)', () => {
-    gsap.utils.toArray('.step, .piece').forEach((el) => {
+    gsap.utils.toArray('.step, .piece, .avis-liste li').forEach((el) => {
       gsap.from(el, { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
   });

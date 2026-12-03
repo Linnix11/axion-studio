@@ -1,10 +1,11 @@
 // Seuil : démo Axion Studio (entreprise fictive).
-const NBSP = ' ';
+const NBSP = '\u00a0';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 // Progression de la section « maison », partagée avec la scène 3D (chargée plus tard).
 const buildState = { target: 0 };
 
+setupMenu();
 setupForm();
 
 if (!reduced && gsap && ScrollTrigger && SplitText) init();
@@ -45,7 +46,7 @@ function init() {
 function setupLenis() {
   const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   if (!Lenis || touch) return null;
-  const lenis = new Lenis({ autoRaf: false, lerp: 0.13, syncTouch: false, anchors: { offset: -64 } });
+  const lenis = new Lenis({ autoRaf: false, lerp: 0.13, syncTouch: false, anchors: { offset: -90 } });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -84,7 +85,7 @@ function setupApproach() {
   SplitText.create(statement, {
     type: 'words',
     autoSplit: true,
-    onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.3 }, {
+    onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.45 }, {
       opacity: 1, ease: 'none', stagger: 0.1,
       scrollTrigger: { trigger: statement, start: 'top 85%', end: 'bottom 55%', scrub: true },
     }),
@@ -348,43 +349,84 @@ function setupHouse(THREE) {
   frame(0);
 }
 
-/* ---------- Formulaire : n'envoie rien, explique ce qui se passerait ---------- */
+/* ---------- Menu mobile ---------- */
+function setupMenu() {
+  const header = document.querySelector('.top');
+  const btn = document.querySelector('.top__menu');
+  const list = document.getElementById('menu');
+  if (!header || !btn || !list) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+}
+
+/* ---------- Formulaire : rien n'est envoyé (démo) ---------- */
 function setupForm() {
   const form = document.getElementById('form');
   if (!form) return;
   const out = form.querySelector('.form__result');
-  const nom = form.elements.nom;
-  const email = form.elements.email;
+  const { nom, tel, email, bien, adresse } = form.elements;
+  const estim = form.querySelector('.field--estim');
+
+  // Estimation : l'adresse devient utile et le bien concerné est « ma maison ».
+  const syncMotif = () => {
+    const estimer = form.elements.motif.value === 'estimer';
+    estim.hidden = !estimer;
+    if (estimer) bien.value = 'mien';
+    else if (bien.value === 'mien') bien.value = 'aulnes';
+  };
+  form.querySelectorAll('input[name="motif"]').forEach((r) => r.addEventListener('change', syncMotif));
+  bien.addEventListener('change', () => {
+    const estimer = bien.value === 'mien';
+    form.querySelector(`input[name="motif"][value="${estimer ? 'estimer' : 'visiter'}"]`).checked = true;
+    estim.hidden = !estimer;
+  });
+  syncMotif();
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     out.textContent = '';
+    const estimer = form.elements.motif.value === 'estimer';
+    const checks = [
+      [nom, Boolean(nom.value.trim()), 'votre nom'],
+      [tel, tel.value.replace(/\D/g, '').length >= 10, 'un numéro de téléphone'],
+      [email, email.validity.valid && Boolean(email.value.trim()), 'une adresse e-mail valide'],
+      [adresse, !estimer || Boolean(adresse.value.trim()), 'l’adresse ou la commune de votre maison'],
+    ];
     const bad = [];
-    nom.setAttribute('aria-invalid', String(!nom.value.trim()));
-    email.setAttribute('aria-invalid', String(!email.validity.valid || !email.value.trim()));
-    if (!nom.value.trim()) bad.push(nom);
-    if (!email.validity.valid || !email.value.trim()) bad.push(email);
+    for (const [field, ok, label] of checks) {
+      field.setAttribute('aria-invalid', String(!ok));
+      if (!ok) bad.push([field, label]);
+    }
     if (bad.length) {
       const p = document.createElement('p');
-      p.textContent = `Merci d’indiquer ${bad.length === 2 ? 'votre nom et une adresse e-mail valide' : bad[0] === nom ? 'votre nom' : 'une adresse e-mail valide'}.`;
+      p.textContent = `Merci d’indiquer ${bad.map(([, l]) => l).join(', ')}.`;
       out.append(p);
-      bad[0].focus();
+      bad[0][0].focus();
       return;
     }
 
-    const motif = form.elements.motif.value === 'estimer' ? 'd’estimation' : 'de visite';
-    const bien = form.elements.bien.selectedOptions[0].textContent.replace(/\s*\(bien fictif\)/, '');
     const creneaux = [...form.querySelectorAll('input[name="creneau"]:checked')]
       .map((c) => c.nextElementSibling.textContent.trim());
+    const objet = estimer
+      ? `l’estimation de votre maison (${adresse.value.trim()})`
+      : `la visite de «${NBSP}${bien.selectedOptions[0].textContent}${NBSP}»`;
 
     const p1 = document.createElement('p');
     const strong = document.createElement('strong');
-    strong.textContent = `Merci, ${nom.value.trim()}. C’est une démonstration${NBSP}: rien n’a été envoyé.`;
+    strong.textContent = `Merci, ${nom.value.trim()}. Votre demande est bien arrivée.`;
     p1.append(strong);
     const p2 = document.createElement('p');
-    p2.textContent = `Votre demande ${motif} pour «${NBSP}${bien}${NBSP}»${creneaux.length ? ` (${creneaux.join(', ')})` : ''} resterait sur cette page.`;
+    p2.textContent = `Hélène vous rappelle dans la journée ouvrée pour fixer ${objet}${creneaux.length ? `, de préférence ${creneaux.join(', ')}` : ''}.`;
     const p3 = document.createElement('p');
-    p3.textContent = `Chez un vrai client, le contact serait classé automatiquement avec le bien concerné, un créneau vous serait proposé depuis son agenda, et une relance partirait si vous ne répondiez pas sous quelques jours.`;
+    p3.textContent = `Démo${NBSP}: rien n’a été envoyé.`;
     out.append(p1, p2, p3);
   });
 }

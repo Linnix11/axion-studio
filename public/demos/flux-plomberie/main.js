@@ -1,3 +1,4 @@
+// Flux Plomberie : démo Axion Studio. Apparitions discrètes, menu mobile, formulaire qui n'envoie rien.
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -13,12 +14,27 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   }
 
+  // Menu mobile
+  var top = document.querySelector('.top');
+  var menuBtn = document.querySelector('.top__menu');
+  if (top && menuBtn) {
+    var setMenu = function (open) {
+      top.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.getElementById('menu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && top.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+    });
+  }
+
   var form = document.getElementById('form');
   if (!form) return;
   var erreur = document.getElementById('erreur');
   var ok = document.getElementById('ok');
 
-  // Les liens « Devis » ou « Demander un dépannage » présélectionnent le type de demande
+  // Les liens « Devis » ou « Laisser une demande » présélectionnent le type de demande
   document.querySelectorAll('a[data-mode]').forEach(function (a) {
     a.addEventListener('click', function () {
       var r = form.querySelector('input[name="mode"][value="' + a.dataset.mode + '"]');
@@ -32,26 +48,26 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var champs = form.querySelectorAll('input, select, textarea');
     var premier = null;
-    champs.forEach(function (c) {
+    var noms = [];
+    form.querySelectorAll('input, select, textarea').forEach(function (c) {
       if (c.willValidate && !c.checkValidity()) {
         c.setAttribute('aria-invalid', 'true');
         if (!premier) premier = c;
+        var label = form.querySelector('label[for="' + c.id + '"]');
+        if (label) noms.push('« ' + label.textContent.replace(' *', '') + ' »');
       } else {
         c.removeAttribute('aria-invalid');
       }
     });
     if (premier) {
-      var label = form.querySelector('label[for="' + premier.id + '"]');
-      erreur.textContent = 'Vérifiez le champ « ' + (label ? label.textContent.replace(' *', '') : 'obligatoire') + ' ».';
+      erreur.textContent = (noms.length > 1 ? 'Vérifiez les champs ' : 'Vérifiez le champ ') + noms.join(', ') + '.';
       erreur.hidden = false;
       ok.hidden = true;
       premier.focus();
       return;
     }
     erreur.hidden = true;
-    form.reset();
     ok.hidden = false;
     ok.focus();
   });
