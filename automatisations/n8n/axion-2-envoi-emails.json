@@ -12,7 +12,7 @@
           ]
         }
       },
-      "id": "a01b1e75-a22e-40db-bf9b-8c4f185b2b52",
+      "id": "472b8090-4378-40e0-980b-d3782e919850",
       "name": "Chaque jour ouvré à 9 h 40",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -23,7 +23,7 @@
     },
     {
       "parameters": {},
-      "id": "d63a7fe6-5933-4a90-9234-d866b0cb5fe2",
+      "id": "55b7954e-5074-4dc3-8ff5-a118181fe332",
       "name": "Tester maintenant",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -45,7 +45,7 @@
           "timeout": 120000
         }
       },
-      "id": "c22051a0-ce49-4e42-8342-21e080788708",
+      "id": "4136fba4-59c7-4292-984c-9211f2230450",
       "name": "Créer les brouillons (site Axion)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -53,7 +53,7 @@
         260,
         300
       ],
-      "notes": "Rien n'est envoyé : 20 e-mails au plus arrivent dans Brouillons de contact@axionstudio.fr, les prospects les mieux notés d'abord. Réponse : crees, erreurs.",
+      "notes": "Rien n'est envoyé : 20 e-mails au plus arrivent dans Brouillons de arthur.champagne@axionstudio.fr, les prospects les mieux notés d'abord. Réponse : crees, erreurs.",
       "notesInFlow": true
     }
   ],

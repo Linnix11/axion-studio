@@ -36,7 +36,7 @@ class FauxImap(socketserver.StreamRequestHandler):
             cmd = reste.split(' ')[0].upper()
             if cmd == 'LOGIN':
                 IMAP['logins'] += 1
-                w(f'{tag} OK connecte' if litteral == IMAP['mot_de_passe'] and '"contact@axionstudio.fr"' in reste else f'{tag} NO [AUTHENTICATIONFAILED] Invalid credentials')
+                w(f'{tag} OK connecte' if litteral == IMAP['mot_de_passe'] and '"arthur.champagne@axionstudio.fr"' in reste else f'{tag} NO [AUTHENTICATIONFAILED] Invalid credentials')
             elif cmd == 'LIST':
                 w('* LIST (\\HasNoChildren) "." "INBOX"'); w('* LIST (\\HasNoChildren \\Drafts) "." "INBOX.Drafts"')
                 w('* LIST (\\HasNoChildren \\Sent) "." "INBOX.Sent"'); w(f'{tag} OK LIST fini')
@@ -185,7 +185,7 @@ try:
     import email, email.policy
     msg = email.message_from_string(d['message'], policy=email.policy.default)
     check('destinataire = adresse du CRM', str(msg['To']).strip('<>') == 'moins@exemple.fr', msg['To'])
-    check('expéditeur = contact@axionstudio.fr', 'contact@axionstudio.fr' in str(msg['From']) and 'Arthur' in str(msg['From']), msg['From'])
+    check('expéditeur = arthur.champagne@axionstudio.fr', 'arthur.champagne@axionstudio.fr' in str(msg['From']) and 'Arthur' in str(msg['From']), msg['From'])
     check('objet en clair (accents compris)', str(msg['Subject']) == 'Un exemple de site pour plombier', msg['Subject'])
     corps = msg.get_content()
     check('texte complet, accents et STOP compris', corps.startswith('Bonjour,') and 'STOP' in corps and 'répondez' in corps, corps)

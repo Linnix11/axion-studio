@@ -13,8 +13,8 @@ Deux workflows de prospection :
 2. **Brouillons des e-mails** (`axion-2-envoi-emails.json`), chaque jour ouvré à 9 h 40. **Rien n'est envoyé.**
    n8n appelle le site (`n8n.php`, action `brouillons`), qui fait tout : il prend dans le **CRM d'axionstudio.fr** jusqu'à 20 prospects
    « à contacter » qui ont une adresse e-mail publiée et l'e-mail déjà rédigé par les agents de prospection (`docs/prospection-sans-site.md`),
-   les range dans le dossier **Brouillons** de contact@axionstudio.fr (IMAP Hostinger, avec le mot de passe `crm_smtp_password`
-   déjà présent dans `axion-config.php`), puis les note dans la fiche du CRM (historique « Brouillon e-mail créé » et tâche
+   les range dans le dossier **Brouillons** de arthur.champagne@axionstudio.fr (IMAP Hostinger, avec le mot de passe de cette boîte
+   dans `axion-config.php`, ligne `crm_imap_password`), puis les note dans la fiche du CRM (historique « Brouillon e-mail créé » et tâche
    « Relire et envoyer le brouillon e-mail »). Un prospect n'est mis en brouillon qu'une fois.
    Vous relisez et envoyez chaque brouillon vous-même depuis votre messagerie, puis notez la suite dans le CRM.
    Seul accès n8n : « Espace client Axion (X-Axion-Token) » (Header Auth), le même que le workflow 3. Aucun module à installer.

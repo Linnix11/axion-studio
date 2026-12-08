@@ -160,8 +160,8 @@ wf1 = {"name": "Axion – 1. Collecte de prospects", "nodes": n, "connections": 
 
 # ───────────────────────── Workflow 2 : brouillons depuis le CRM ─────────────────────────
 # Tout se passe sur le site (n8n.php, action « brouillons ») : il prend dans le CRM les prospects « à contacter » qui ont une
-# adresse e-mail publiée et un e-mail rédigé par les agents, range chaque e-mail dans les Brouillons de contact@axionstudio.fr
-# (IMAP Hostinger, avec le mot de passe déjà utilisé pour l'envoi des e-mails du site), puis le note dans le CRM
+# adresse e-mail publiée et un e-mail rédigé par les agents, range chaque e-mail dans les Brouillons de arthur.champagne@axionstudio.fr
+# (IMAP Hostinger, mot de passe crm_imap_password dans axion-config.php), puis le note dans le CRM
 # (historique + tâche « Relire et envoyer »). n8n ne fait que lancer l'opération : ni module à installer, ni mot de passe.
 CRM_URL = "https://axionstudio.fr/api/crm/n8n.php"
 API_CRM = {"authentication": "genericCredentialType", "genericAuthType": "httpHeaderAuth"}   # accès « Espace client Axion (X-Axion-Token) »
@@ -172,7 +172,7 @@ n.append(node("Créer les brouillons (site Axion)", "n8n-nodes-base.httpRequest"
     "method": "POST", "url": CRM_URL, **API_CRM,
     "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"brouillons","limite":20}',
     "options": {"timeout": 120000}}, [260, 300],
-    notes="Rien n'est envoyé : 20 e-mails au plus arrivent dans Brouillons de contact@axionstudio.fr, les prospects les mieux notés d'abord. Réponse : crees, erreurs.", notesInFlow=True))
+    notes="Rien n'est envoyé : 20 e-mails au plus arrivent dans Brouillons de arthur.champagne@axionstudio.fr, les prospects les mieux notés d'abord. Réponse : crees, erreurs.", notesInFlow=True))
 for a_, b_ in [("Chaque jour ouvré à 9 h 40","Créer les brouillons (site Axion)"),("Tester maintenant","Créer les brouillons (site Axion)")]:
     link(c, a_, b_)
 wf2 = {"name": "Axion – 2. Brouillons des e-mails de prospection", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}

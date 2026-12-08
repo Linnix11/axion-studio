@@ -20,7 +20,7 @@
 // POST {"action":"brouillon-cree","id":12,"objet":"…"}
 //   → note dans le CRM que le brouillon est dans la boîte mail, et ajoute la tâche « Relire et envoyer le brouillon e-mail ».
 // POST {"action":"brouillons","limite":20}
-//   → le site range lui-même ces e-mails dans les Brouillons de contact@axionstudio.fr (IMAP Hostinger) et les note dans le CRM.
+//   → le site range lui-même ces e-mails dans les Brouillons de arthur.champagne@axionstudio.fr (IMAP Hostinger, mot de passe crm_imap_password) et les note dans le CRM.
 //     Rien n'est envoyé. Réponse : { crees, erreurs: [{id, nom, erreur}], sans_texte, adresse_differente, dossier, erreur? }
 
 require __DIR__ . '/_crm.php';

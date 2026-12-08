@@ -71,15 +71,23 @@ function crm_br_cree(int $id, string $objet): array {
 }
 
 // ───────────── Dépôt des brouillons par le site lui-même (IMAP, sans module n8n) ─────────────
-// n8n.php, action « brouillons » : le site se connecte à la boîte contact@axionstudio.fr (imap.hostinger.com:993, TLS),
-// avec le mot de passe déjà utilisé pour l'envoi des e-mails (crm_smtp_password, ou crm_imap_password s'il est différent),
-// et range chaque e-mail dans le dossier Brouillons (commande IMAP APPEND, drapeau \Draft). Rien n'est envoyé.
+// n8n.php, action « brouillons » : le site se connecte à la boîte d'Arthur (imap.hostinger.com:993, TLS) et range chaque e-mail
+// dans son dossier Brouillons (commande IMAP APPEND, drapeau \Draft). Rien n'est envoyé.
+// Réglages dans axion-config.php : 'crm_imap_password' => mot de passe de la boîte (hPanel → E-mails),
+// et, seulement si la boîte change, 'crm_imap_user' => adresse complète (par défaut arthur.champagne@axionstudio.fr).
+const CRM_BR_BOITE = 'arthur.champagne@axionstudio.fr';
+
+/** Adresse de la boîte où ranger les brouillons (et expéditeur des e-mails). */
+function crm_br_boite(): string {
+  $u = trim((string) (crm_config()['crm_imap_user'] ?? getenv('CRM_IMAP_USER') ?: ''));
+  return filter_var($u, FILTER_VALIDATE_EMAIL) ? $u : CRM_BR_BOITE;
+}
 
 /** Message au format e-mail (texte simple, UTF-8), prêt à être rangé dans les brouillons. */
 function crm_br_message(string $a, string $objet, string $texte): string {
   $entetes = [
     'Date: ' . date('r'),
-    'From: =?UTF-8?B?' . base64_encode('Arthur Champagne-Forterre') . '?= <' . CRM_CONTACT . '>',
+    'From: =?UTF-8?B?' . base64_encode('Arthur Champagne-Forterre') . '?= <' . crm_br_boite() . '>',
     "To: <$a>",
     'Subject: =?UTF-8?B?' . base64_encode($objet) . '?=',
     'Message-ID: <' . bin2hex(random_bytes(12)) . '@axionstudio.fr>',
@@ -96,9 +104,9 @@ function crm_br_message(string $a, string $objet, string $texte): string {
  * Les erreurs ne recopient jamais les commandes envoyées (l'identifiant et le mot de passe y passent).
  */
 function crm_br_imap_ouvrir(): array {
-  $conf = crm_config();
-  $pass = (string) ($conf['crm_imap_password'] ?? $conf['crm_smtp_password'] ?? getenv('CRM_IMAP_PASSWORD') ?: getenv('CRM_SMTP_PASSWORD') ?: '');
-  if ($pass === '') return ['erreur' => 'mot de passe de la boîte mail absent (crm_smtp_password dans axion-config.php)'];
+  $boite = crm_br_boite();
+  $pass = (string) (crm_config()['crm_imap_password'] ?? getenv('CRM_IMAP_PASSWORD') ?: '');
+  if ($pass === '') return ['erreur' => "mot de passe de la boîte $boite absent : ajoutez la ligne 'crm_imap_password' dans axion-config.php"];
   $hote = getenv('CRM_IMAP_HOST') ?: 'imap.hostinger.com';
   $port = (int) (getenv('CRM_IMAP_PORT') ?: 993);
   $schema = getenv('CRM_IMAP_SANS_TLS') ? 'tcp' : 'ssl';   // CRM_IMAP_SANS_TLS : uniquement pour les tests locaux
@@ -132,8 +140,8 @@ function crm_br_imap_ouvrir(): array {
   $accueil = fgets($fp, 8192);
   if ($accueil === false || !preg_match('/^\* OK/i', $accueil)) { @fclose($fp); return ['erreur' => 'accueil inattendu du serveur mail']; }
   $guillemets = fn(string $s) => '"' . addcslashes($s, '"\\') . '"';
-  [$ok, , $fin] = $cmd('LOGIN ' . $guillemets(CRM_CONTACT), $pass);
-  if (!$ok) { $fermer(); return ['erreur' => 'connexion refusée (vérifiez le mot de passe de ' . CRM_CONTACT . ') : ' . substr(preg_replace('/^\S+\s*/', '', $fin), 0, 160)]; }
+  [$ok, , $fin] = $cmd('LOGIN ' . $guillemets($boite), $pass);
+  if (!$ok) { $fermer(); return ['erreur' => "connexion refusée (vérifiez crm_imap_password, le mot de passe de $boite) : " . substr(preg_replace('/^\S+\s*/', '', $fin), 0, 160)]; }
   // Dossier des brouillons : celui marqué \Drafts par le serveur, sinon un nom évident, sinon « Drafts »
   [, $liste] = $cmd('LIST "" "*"');
   $dossiers = [];
