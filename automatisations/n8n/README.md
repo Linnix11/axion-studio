@@ -13,10 +13,10 @@ Deux workflows de prospection :
 2. **Brouillons des e-mails** (`axion-2-envoi-emails.json`), chaque jour ouvré à 9 h 40. **Rien n'est envoyé.**
    Les prospects viennent du **CRM d'axionstudio.fr** (administration, onglet Entreprises) : 20 au maximum, statut « à contacter »,
    avec une adresse e-mail publiée par l'entreprise et l'e-mail déjà rédigé par les agents de prospection (`docs/prospection-sans-site.md`).
-   Chaque e-mail est déposé dans le dossier **Brouillons** de votre boîte iCloud, puis noté dans la fiche du CRM
+   Chaque e-mail est déposé dans le dossier **Brouillons** de votre boîte Hostinger (contact@axionstudio.fr), puis noté dans la fiche du CRM
    (historique « Brouillon e-mail créé » et tâche « Relire et envoyer le brouillon e-mail »). Un prospect n'est mis en brouillon qu'une fois.
    Vous relisez et envoyez chaque brouillon vous-même depuis Mail, puis notez la suite dans le CRM.
-   Accès : le même que le workflow 3, « Espace client Axion (X-Axion-Token) » (Header Auth), et l'accès iCloud (IMAP) ci-dessous.
+   Accès : le même que le workflow 3, « Espace client Axion (X-Axion-Token) » (Header Auth), et l'accès « Hostinger (IMAP) » ci-dessous.
    Côté site : `public/api/crm/_crm_brouillons.php`, testé par `python3 scripts/test-crm-brouillons.py`.
 
 La feuille Google Sheets ne sert plus qu'au workflow 1 (collecte).
@@ -68,7 +68,7 @@ choisissez vos accès et collez l'adresse de la feuille, puis supprimez les anci
 | Google Sheets | Google Sheets OAuth2 API, **ou** Google Service Account | Connexion avec votre compte Google, ou un compte de service (`…iam.gserviceaccount.com`). Avec un compte de service, mettez **Authentication = Service Account** dans chaque nœud Google Sheets et partagez la feuille en Éditeur avec son adresse |
 | Google Places (clé d'API) | Header Auth | Nom : `X-Goog-Api-Key`, valeur : une clé Google Cloud avec « Places API (New) » activée |
 | Google Gemini (clé d'API) | Google Gemini (PaLM) API | La même clé Gemini que le chatbot du site convient |
-| iCloud (IMAP) | IMAP (accès standard de n8n) | Hôte `imap.mail.me.com`, port `993`, SSL activé, utilisateur `arthur.champagne@icloud.com`, mot de passe : un **mot de passe pour app** créé sur account.apple.com. Le nœud « Créer le brouillon (iCloud) » vient du module communautaire **`n8n-nodes-imap`** : à installer une fois dans n8n (Settings → Community nodes → Install → `n8n-nodes-imap`) |
+| Hostinger (IMAP) | IMAP (accès standard de n8n) | Hôte `imap.hostinger.com`, port `993`, SSL activé, utilisateur `contact@axionstudio.fr` (l'adresse complète), mot de passe de cette boîte mail (hPanel → Emails). Le nœud « Créer le brouillon (Hostinger) » vient du module communautaire **`n8n-nodes-imap`** : à installer une fois dans n8n (Settings → Community nodes → Install → `n8n-nodes-imap`) |
 
 Après l'import, ouvrez chaque nœud marqué d'un triangle et choisissez l'accès correspondant.
 

@@ -161,7 +161,7 @@ wf1 = {"name": "Axion – 1. Collecte de prospects", "nodes": n, "connections": 
 # ───────────────────────── Workflow 2 : brouillons depuis le CRM ─────────────────────────
 # Les prospects viennent du CRM d'axionstudio.fr (n8n.php, action « brouillons-a-faire ») : ceux « à contacter » qui ont une adresse
 # e-mail publiée et un e-mail déjà rédigé par les agents de prospection (texte relu, source de l'adresse et « STOP » compris).
-# Chaque brouillon déposé dans iCloud est noté dans le CRM (action « brouillon-cree ») : historique + tâche « Relire et envoyer ».
+# Chaque brouillon déposé dans la boîte Hostinger est noté dans le CRM (action « brouillon-cree ») : historique + tâche « Relire et envoyer ».
 CRM_URL = "https://axionstudio.fr/api/crm/n8n.php"
 API_CRM = {"authentication": "genericCredentialType", "genericAuthType": "httpHeaderAuth"}   # accès « Espace client Axion (X-Axion-Token) »
 n, c = [], {}
@@ -174,14 +174,14 @@ n.append(node("Lire les prospects du CRM", "n8n-nodes-base.httpRequest", 4.2, {
     notes="20 brouillons par jour au plus, les prospects les mieux notés d'abord. Un prospect déjà mis en brouillon ne revient jamais.", notesInFlow=True))
 n.append(node("Un élément par prospect", "n8n-nodes-base.splitOut", 1, {"fieldToSplitOut": "prospects", "options": {}}, [440, 300]))
 n.append(node("Un prospect à la fois", "n8n-nodes-base.splitInBatches", 3, {"options": {}}, [660, 300]))
-# Brouillon iCloud plutôt qu'envoi : nœud communautaire n8n-nodes-imap (à installer : Settings → Community nodes),
+# Brouillon dans la boîte Hostinger (contact@axionstudio.fr) plutôt qu'envoi : nœud communautaire n8n-nodes-imap (à installer : Settings → Community nodes),
 # opération « Create Draft » (IMAP APPEND dans le dossier Drafts, drapeau \\Draft). Accès : l'accès IMAP standard de n8n.
-n.append(node("Créer le brouillon (iCloud)", "n8n-nodes-imap.imap", 1, {
+n.append(node("Créer le brouillon (Hostinger)", "n8n-nodes-imap.imap", 1, {
     "authentication": "coreImapAccount", "resource": "email", "operation": "createDraft",
     "destinationMailbox": {"__rl": True, "mode": "path", "value": "Drafts"},
-    "inputFormat": "fields", "subject": "={{ $json.objet }}", "from": "Arthur Champagne-Forterre <arthur.champagne@icloud.com>",
+    "inputFormat": "fields", "subject": "={{ $json.objet }}", "from": "Arthur Champagne-Forterre <contact@axionstudio.fr>",
     "to": "={{ $json.email }}", "text": "={{ $json.message }}"}, [880, 380], onError="continueErrorOutput",
-    notes="Rien n'est envoyé : l'e-mail arrive dans Brouillons (Mail, iCloud). À relire puis envoyer à la main.", notesInFlow=True))
+    notes="Rien n'est envoyé : l'e-mail arrive dans Brouillons de contact@axionstudio.fr (Hostinger). À relire puis envoyer à la main.", notesInFlow=True))
 n.append(node("Noter le brouillon dans le CRM", "n8n-nodes-base.httpRequest", 4.2, {
     "method": "POST", "url": CRM_URL, **API_CRM,
     "sendBody": True, "specifyBody": "json",
@@ -191,9 +191,9 @@ for a, b in [("Chaque jour ouvré à 9 h 40","Lire les prospects du CRM"),("Test
              ("Lire les prospects du CRM","Un élément par prospect"),("Un élément par prospect","Un prospect à la fois"),
              ("Noter le brouillon dans le CRM","Un prospect à la fois")]:
     link(c, a, b)
-link(c, "Un prospect à la fois", "Créer le brouillon (iCloud)", 1)        # sortie 1 = « loop » (sortie 0 = terminé)
-link(c, "Créer le brouillon (iCloud)", "Noter le brouillon dans le CRM", 0)
-link(c, "Créer le brouillon (iCloud)", "Un prospect à la fois", 1)       # échec : on passe au suivant, le prospect reviendra demain
+link(c, "Un prospect à la fois", "Créer le brouillon (Hostinger)", 1)        # sortie 1 = « loop » (sortie 0 = terminé)
+link(c, "Créer le brouillon (Hostinger)", "Noter le brouillon dans le CRM", 0)
+link(c, "Créer le brouillon (Hostinger)", "Un prospect à la fois", 1)       # échec : on passe au suivant, le prospect reviendra demain
 wf2 = {"name": "Axion – 2. Brouillons des e-mails de prospection", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
 
 for f, wf in [("axion-1-collecte-prospects.json", wf1), ("axion-2-envoi-emails.json", wf2)]:

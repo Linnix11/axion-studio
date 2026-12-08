@@ -12,7 +12,7 @@
           ]
         }
       },
-      "id": "572b2f55-b8dd-459d-a5d3-3cc87b6646a4",
+      "id": "2679a9ef-1eca-4ea5-b6bb-f7f8c26db632",
       "name": "Chaque jour ouvré à 9 h 40",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -23,7 +23,7 @@
     },
     {
       "parameters": {},
-      "id": "4a239620-3e79-4718-aa4e-7cf41a2a8ecd",
+      "id": "a9f4d40e-d85f-46a6-8fdd-0e8fa422bf9f",
       "name": "Tester maintenant",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -45,7 +45,7 @@
           "timeout": 30000
         }
       },
-      "id": "d8fff104-aba5-4e00-a917-fdd33ef0f8db",
+      "id": "dfc6bf78-d990-4845-a87f-8ea7f0e78568",
       "name": "Lire les prospects du CRM",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -61,7 +61,7 @@
         "fieldToSplitOut": "prospects",
         "options": {}
       },
-      "id": "c16ca422-0ab7-4465-9cb6-035b8d578738",
+      "id": "567f4f97-d10a-4830-aab7-42c9b119a2fe",
       "name": "Un élément par prospect",
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
@@ -74,7 +74,7 @@
       "parameters": {
         "options": {}
       },
-      "id": "e035f7f8-00c0-4c37-b26e-f57e43daf7fb",
+      "id": "0fff372c-34d5-4e87-b9f1-a8bfbf00ceb4",
       "name": "Un prospect à la fois",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
@@ -95,12 +95,12 @@
         },
         "inputFormat": "fields",
         "subject": "={{ $json.objet }}",
-        "from": "Arthur Champagne-Forterre <arthur.champagne@icloud.com>",
+        "from": "Arthur Champagne-Forterre <contact@axionstudio.fr>",
         "to": "={{ $json.email }}",
         "text": "={{ $json.message }}"
       },
-      "id": "7e6d52ee-8de5-46b2-80cb-99b599ccf129",
-      "name": "Créer le brouillon (iCloud)",
+      "id": "0b47f539-f878-4d64-8f82-08f614b7ec0c",
+      "name": "Créer le brouillon (Hostinger)",
       "type": "n8n-nodes-imap.imap",
       "typeVersion": 1,
       "position": [
@@ -108,7 +108,7 @@
         380
       ],
       "onError": "continueErrorOutput",
-      "notes": "Rien n'est envoyé : l'e-mail arrive dans Brouillons (Mail, iCloud). À relire puis envoyer à la main.",
+      "notes": "Rien n'est envoyé : l'e-mail arrive dans Brouillons de contact@axionstudio.fr (Hostinger). À relire puis envoyer à la main.",
       "notesInFlow": true
     },
     {
@@ -124,7 +124,7 @@
           "timeout": 30000
         }
       },
-      "id": "d5a4f0d5-232a-44f8-86c5-8bab231ffe48",
+      "id": "eb49efa8-1ea0-4f12-bf7e-b10260d5c8e8",
       "name": "Noter le brouillon dans le CRM",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -196,14 +196,14 @@
         [],
         [
           {
-            "node": "Créer le brouillon (iCloud)",
+            "node": "Créer le brouillon (Hostinger)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Créer le brouillon (iCloud)": {
+    "Créer le brouillon (Hostinger)": {
       "main": [
         [
           {
