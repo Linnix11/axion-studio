@@ -23,7 +23,26 @@ function Branchement({ boite, message }) {
   )
 }
 
-function Relecture({ prospect: p, pret, onFermer, onEnvoye }) {
+/** Aperçu de la signature ajoutée par le site à chaque e-mail (logo + coordonnées), et place de la phrase « STOP ». */
+function ApercuSignature({ signature, logo }) {
+  if (!signature) return null
+  const [nom, ...lignes] = signature.split('\n')
+  return (
+    <div className="mb-5 rounded-md border border-rule bg-paper-2 p-4">
+      <p className="mb-3 text-sm text-muted">Ajouté automatiquement sous votre message{'\u00a0'}:</p>
+      <div className="flex items-start gap-3">
+        {logo && <img src={logo} alt="Logo Axion Studio" width="48" height="48" className="shrink-0 rounded-lg" />}
+        <p className="min-w-0 text-sm leading-relaxed break-words">
+          <strong>{nom}</strong>
+          {lignes.map(l => <span key={l} className="block">{l}</span>)}
+        </p>
+      </div>
+      <p className="mt-3 text-xs text-muted">La phrase « répondez STOP » est placée en petit sous la signature.</p>
+    </div>
+  )
+}
+
+function Relecture({ prospect: p, pret, signature, logo, onFermer, onEnvoye }) {
   const [objet, setObjet] = useState(p.objet)
   const [message, setMessage] = useState(p.message)
   const [confirmer, setConfirmer] = useState(false)
@@ -48,6 +67,7 @@ function Relecture({ prospect: p, pret, onFermer, onEnvoye }) {
           <textarea id="em-message" className={`${input} min-h-72 font-[inherit] leading-relaxed`} value={message}
             onChange={e => { setMessage(e.target.value); setConfirmer(false) }} required />
         </Field>
+        <ApercuSignature signature={signature} logo={logo} />
         {confirmer && (
           <Alert tone="info">Envoyer maintenant cet e-mail à <strong>{p.email}</strong>{' '}? Un e-mail envoyé ne peut pas être rappelé.</Alert>
         )}
@@ -101,7 +121,7 @@ export default function EmailsProspection() {
         </p>
       )}
 
-      {ouvert && <Relecture prospect={ouvert} pret={!!donnees?.pret} onFermer={() => setOuvert(null)}
+      {ouvert && <Relecture prospect={ouvert} pret={!!donnees?.pret} signature={donnees?.signature} logo={donnees?.logo} onFermer={() => setOuvert(null)}
         onEnvoye={p => { setOuvert(null); setEnvoye(p) }} />}
     </div>
   )

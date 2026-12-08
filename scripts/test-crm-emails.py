@@ -131,12 +131,23 @@ try:
     API['refus_envoi'] = False
 
     # Envoi (texte corrigé)
-    texte = p['message'].replace('Un exemple pour vous.', 'Un exemple pour vous, corrigé par Arthur.')
+    texte = p['message'].replace('Un exemple pour vous.', 'Un exemple pour vous, corrigé par Arthur <script>x</script>. Voir https://axionstudio.fr/demos/flux-plomberie/.')
     s, r = crm('POST', f"/emails-prospection/{p['id']}/envoyer", {'objet': 'Objet corrigé', 'message': texte})
     check('envoi accepté', s == 200 and r.get('envoye_a') == 'a@exemple.fr', (s, r))
     e = API['envois'][-1] if API['envois'] else {}
     check('envoyé depuis la boîte d\'Arthur, à l\'adresse de la fiche', e.get('boite') == 'ACtest123' and e.get('to') == ['a@exemple.fr'], e)
     check('texte et objet corrigés, nom affiché', e.get('subject') == 'Objet corrigé' and 'corrigé par Arthur' in e.get('text', '') and e.get('displayName') == 'Arthur Champagne-Forterre', e)
+    html = e.get('html', '')
+    check('version HTML : paragraphes, lien cliquable, signature et logo', '<p style=' in html and 'href="https://axionstudio.fr/' in html
+          and 'cid:logo-axion' in html and 'Arthur Champagne-Forterre' in html and 'arthur.champagne@axionstudio.fr' in html, html[:400])
+    check('STOP en petit sous la signature', html.index('Arthur Champagne-Forterre') < html.index('STOP') and 'font-size:12px' in html, html[-400:])
+    pj = (e.get('attachments') or [{}])[0]
+    check('logo joint (image PNG, cid logo-axion)', pj.get('cid') == 'logo-axion' and pj.get('contentType') == 'image/png' and len(pj.get('content', '')) > 1000, {k: (v if k != 'content' else len(v)) for k, v in pj.items()})
+    txt = e.get('text', '')
+    check('version texte : message, « -- », signature, puis STOP', '\n-- \nArthur Champagne-Forterre' in txt and txt.rstrip().endswith('répondez STOP.'), txt[-300:])
+    check('pas d\'HTML injecté depuis le texte', '<script' not in html, html)
+    s, r = crm('GET', '/emails-prospection')
+    check('liste : aperçu de la signature et logo', 'Axion Studio' in r.get('signature', '') and r.get('logo') == '/img/logo-email.png', r.get('signature'))
     act = sql("SELECT resultat FROM crm_activites WHERE entreprise_id = ? AND type = 'email' AND resume = 'E-mail de prospection envoyé'", (p['id'],))
     check('noté sur la fiche avec le texte envoyé', len(act) == 1 and 'corrigé par Arthur' in act[0][0], act)
     tache = sql("SELECT titre, echeance, fait FROM crm_taches WHERE entreprise_id = ?", (p['id'],))

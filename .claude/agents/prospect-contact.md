@@ -19,8 +19,33 @@ Pour chaque ligne `à contacter` de `~/Documents/Axion-prospection/prospects.csv
 2. **Message de répondeur** (20 secondes au plus), avec le numéro d'Arthur.
 3. **Courrier** d'une demi-page à l'adresse de l'établissement : qui écrit, ce qui est proposé, le lien de la démo,
    comment répondre, et comment ne plus être contacté.
-4. **E-mail**, uniquement si `email_public` est rempli : objet court, 5 à 7 lignes, lien de la démo, la phrase
-   « J'ai trouvé votre adresse sur <source>. Si vous ne souhaitez plus recevoir de message, répondez STOP. »
+4. **E-mail**, uniquement si `email_public` est rempli. Il est relu puis envoyé par Arthur depuis l'onglet « E-mails » du CRM, qui
+   ajoute tout seul sa signature (nom, Axion Studio, téléphone, e-mail, site, logo) : **ne signe pas**. Format exact, lu par le site :
+   ```
+   ## 4. E-mail
+
+   À : <adresse> (source : <où elle est publiée, avec le lien>). Non envoyé : c'est Arthur qui envoie, un seul message et une relance au plus.
+
+   Objet : <5 à 8 mots, concret, avec le nom de l'entreprise ou son métier et sa commune ; ni point d'exclamation ni majuscules partout>
+
+   Bonjour,
+
+   <Paragraphe 1, 2 phrases : qui écrit (Arthur Champagne-Forterre, Axion Studio, à Montlignon, à côté de chez eux) et pourquoi
+   (en cherchant l'entreprise, aucun site à son nom).>
+
+   <Paragraphe 2, 2 phrases : ce qu'un site simple changerait pour CE métier dans CETTE commune, concrètement (demandes avec photos,
+   urgences séparées des projets, horaires, zone desservie…). Rien d'inventé sur l'entreprise, aucun chiffre.>
+
+   <Paragraphe 3, 1 phrase : l'exemple, présenté comme fictif, avec le lien de la démo du métier.>
+
+   <Paragraphe 4, 1 ou 2 phrases : une seule demande simple (« Est-ce que je peux vous appeler dix minutes cette semaine pour en parler ? »
+   ou répondre à cet e-mail). Prix seulement s'il aide, exactement celui de src/data.js (« à partir de 150 € au forfait »).>
+
+   J'ai trouvé votre adresse sur <source en mots>. Si vous ne souhaitez plus recevoir de message de ma part, répondez simplement STOP.
+   ```
+   Un paragraphe = une ligne, séparé du suivant par une ligne vide. 90 à 140 mots en tout, vouvoiement, phrases courtes, ton d'un
+   artisan qui écrit à un voisin : pas de « je me permets », pas de « n'hésitez pas », pas de jargon (SEO, digital, visibilité en ligne,
+   solution), pas de tiret cadratin, pas d'emoji. Espace insécable avant « : ; ? ! ».
    Sinon, écris « Pas d'e-mail : aucune adresse publiée par l'entreprise. »
 
 Puis écris `~/Documents/Axion-prospection/a-appeler.md` : la liste des lignes `à contacter`, triées par score, avec nom,

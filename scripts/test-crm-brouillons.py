@@ -154,7 +154,7 @@ try:
     check('adresse différente du CRM écartée', r.get('adresse_differente') == 1, r.get('adresse_differente'))
     p = r['prospects'][0]
     check('objet extrait', p['objet'] == 'Un exemple de site pour plombier', p['objet'])
-    check('message : du « Bonjour » à la signature', p['message'].startswith('Bonjour,') and p['message'].endswith('Arthur Champagne-Forterre') and 'STOP' in p['message'], p['message'])
+    check('message : paragraphes séparés, ancienne signature retirée', p['message'].startswith('Bonjour,\n\n') and p['message'].endswith('répondez STOP.') and 'Arthur Champagne-Forterre' not in p['message'], p['message'])
     check('message sans la ligne « À : »', 'annuaire RGE' not in p['message'], p['message'])
     check('adresse = celle du CRM', p['email'] == 'bon@exemple.fr', p)
     s, r = n8n({'action': 'brouillons-a-faire', 'limite': 1}); check('limite respectée', len(r.get('prospects', [])) == 1, r)
@@ -188,7 +188,7 @@ try:
     check('expéditeur = arthur.champagne@axionstudio.fr', 'arthur.champagne@axionstudio.fr' in str(msg['From']) and 'Arthur' in str(msg['From']), msg['From'])
     check('objet en clair (accents compris)', str(msg['Subject']) == 'Un exemple de site pour plombier', msg['Subject'])
     corps = msg.get_content()
-    check('texte complet, accents et STOP compris', corps.startswith('Bonjour,') and 'STOP' in corps and 'répondez' in corps, corps)
+    check('texte complet : message, signature, puis STOP', corps.startswith('Bonjour,') and corps.index('Arthur Champagne-Forterre') < corps.index('STOP') and '06 48 61 23 50' in corps, corps)
     check('lignes terminées par CRLF', '\r\n' in d['message'] and '\n' not in d['message'].replace('\r\n', ''), repr(d['message'][:200]))
     id_moins = sql("SELECT id FROM crm_entreprises WHERE siren = '888888888'")[0][0]
     check('noté dans le CRM avec sa tâche', sql("SELECT COUNT(*) FROM crm_taches WHERE entreprise_id = ?", (id_moins,))[0][0] == 1)

@@ -25,7 +25,9 @@ function crm_br_extraire(string $script): ?array {
     }
     $corps[] = rtrim($l);
   }
-  $message = trim(implode("\n", $corps));
+  // Un paragraphe par ligne non vide ; l'ancienne signature écrite à la main est retirée (le site ajoute la sienne à l'envoi)
+  $paras = array_values(array_filter(array_map('trim', $corps), fn($l) => $l !== '' && !preg_match('/^Arthur Champagne-Forterre\b/u', $l)));
+  $message = implode("\n\n", $paras);
   if ($objet === '' || $message === '' || stripos($message, 'STOP') === false) return null;
   return ['a' => $a, 'objet' => mb_substr($objet, 0, 200), 'message' => mb_substr($message, 0, 8000)];
 }
@@ -84,6 +86,59 @@ function crm_br_boite(): string {
   return filter_var($u, FILTER_VALIDATE_EMAIL) ? $u : CRM_BR_BOITE;
 }
 
+// ───────────── Mise en forme : signature d'Arthur (avec le logo) ajoutée à chaque e-mail ─────────────
+const CRM_BR_TEL = '06 48 61 23 50';
+const CRM_BR_ADRESSE = '5 allée des Pommiers, 95680 Montlignon';
+
+/** Sépare le texte relu en [paragraphes du message, phrase de désinscription] : la phrase « STOP » va sous la signature. */
+function crm_br_parties(string $message): array {
+  $paras = array_values(array_filter(array_map('trim', preg_split('/\n\s*\n/', str_replace(["\r\n", "\r"], "\n", trim($message)))), fn($x) => $x !== ''));
+  $stop = '';
+  for ($i = count($paras) - 1; $i >= 0; $i--) if (stripos($paras[$i], 'STOP') !== false) { $stop = $paras[$i]; array_splice($paras, $i, 1); break; }
+  return [$paras, $stop];
+}
+
+/** Signature en texte simple (version sans images de l'e-mail). */
+function crm_br_signature_texte(): string {
+  return "Arthur Champagne-Forterre\nAxion Studio · Sites internet et automatisation\n" . CRM_BR_TEL . ' · ' . crm_br_boite() . "\nhttps://axionstudio.fr · " . CRM_BR_ADRESSE;
+}
+
+/** Version texte complète : message, signature, puis la phrase de désinscription. */
+function crm_br_texte_complet(string $message): string {
+  [$paras, $stop] = crm_br_parties($message);
+  return implode("\n\n", $paras) . "\n\n-- \n" . crm_br_signature_texte() . ($stop !== '' ? "\n\n" . $stop : '');
+}
+
+/** Version HTML : paragraphes, liens cliquables, signature avec le logo (image jointe cid:logo-axion), désinscription en petit. */
+function crm_br_html(string $message, bool $avecLogo): string {
+  [$paras, $stop] = crm_br_parties($message);
+  $h = fn(string $t) => htmlspecialchars($t, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+  $liens = fn(string $t) => preg_replace_callback('~https?://[^\s<]+?(?=[.,;:!?)»]*(?:\s|$))~u',
+    fn($m) => '<a href="' . $m[0] . '" style="color:#2b5ce6">' . $m[0] . '</a>', $h($t));
+  $corps = implode('', array_map(fn($p) => '<p style="margin:0 0 14px">' . nl2br($liens($p), false) . '</p>', $paras));
+  $boite = $h(crm_br_boite());
+  $logo = $avecLogo ? '<td style="padding:0 14px 0 0;vertical-align:top"><img src="cid:logo-axion" width="48" height="48" alt="Axion Studio" style="display:block;border:0;border-radius:8px"></td>' : '';
+  $signature = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;border-top:1px solid #e3e6ee;padding-top:16px"><tr>'
+    . $logo
+    . '<td style="vertical-align:top;font-size:14px;line-height:1.55;color:#1b2333">'
+    . '<strong style="font-size:15px">Arthur Champagne-Forterre</strong><br>'
+    . '<span style="color:#2b5ce6;font-weight:bold">Axion Studio</span> · Sites internet et automatisation<br>'
+    . '<a href="tel:+33648612350" style="color:#1b2333;text-decoration:none">' . CRM_BR_TEL . '</a> · '
+    . '<a href="mailto:' . $boite . '" style="color:#1b2333;text-decoration:none">' . $boite . '</a><br>'
+    . '<a href="https://axionstudio.fr" style="color:#2b5ce6">axionstudio.fr</a> · ' . $h(CRM_BR_ADRESSE)
+    . '</td></tr></table>';
+  $pied = $stop !== '' ? '<p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:#6b7280">' . $liens($stop) . '</p>' : '';
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;padding:0">'
+    . '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1b2333;max-width:600px">'
+    . $corps . $signature . $pied . '</div></body></html>';
+}
+
+/** Logo de la signature (public/img/logo-email.png), encodé pour être joint à l'e-mail ; '' s'il manque. */
+function crm_br_logo_base64(): string {
+  $f = dirname(__DIR__, 2) . '/img/logo-email.png';
+  return is_file($f) ? base64_encode((string) file_get_contents($f)) : '';
+}
+
 /** Message au format e-mail (texte simple, UTF-8), prêt à être rangé dans les brouillons. */
 function crm_br_message(string $a, string $objet, string $texte): string {
   $entetes = [
@@ -96,7 +151,7 @@ function crm_br_message(string $a, string $objet, string $texte): string {
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: quoted-printable',
   ];
-  $corps = str_replace("\n", "\r\n", str_replace(["\r\n", "\r"], "\n", quoted_printable_encode(str_replace(["\r\n", "\r"], "\n", $texte))));
+  $corps = str_replace("\n", "\r\n", str_replace(["\r\n", "\r"], "\n", quoted_printable_encode(str_replace(["\r\n", "\r"], "\n", crm_br_texte_complet($texte)))));
   return implode("\r\n", $entetes) . "\r\n\r\n" . $corps . "\r\n";
 }
 
@@ -228,7 +283,8 @@ function crm_br_api_boite(): array {
 /** Onglet E-mails : la boîte, si l'envoi est possible, et les e-mails prêts à relire. */
 function crm_br_liste(): array {
   $b = crm_br_api_boite();
-  return ['boite' => crm_br_boite(), 'pret' => isset($b['id']), 'message' => $b['erreur'] ?? ''] + crm_br_a_faire(50);
+  return ['boite' => crm_br_boite(), 'pret' => isset($b['id']), 'message' => $b['erreur'] ?? '',
+          'signature' => crm_br_signature_texte(), 'logo' => '/img/logo-email.png'] + crm_br_a_faire(50);
 }
 
 /** Envoie l'e-mail relu (objet et texte éventuellement corrigés) à l'adresse du CRM, puis le note. Un seul envoi par entreprise. */
@@ -254,12 +310,15 @@ function crm_br_envoyer(int $id, array $corps): array {
 
   $b = crm_br_api_boite();
   if (isset($b['erreur'])) crm_erreur(502, $b['erreur']);
-  [$code, $r] = crm_br_api('POST', '/api/v1/mailboxes/' . rawurlencode($b['id']) . '/send',
-    ['to' => [$e['email']], 'displayName' => 'Arthur Champagne-Forterre', 'subject' => $objet, 'text' => $message]);
+  $logo = crm_br_logo_base64();
+  $envoi = ['to' => [$e['email']], 'displayName' => 'Arthur Champagne-Forterre', 'subject' => $objet,
+            'text' => crm_br_texte_complet($message), 'html' => crm_br_html($message, $logo !== '')];
+  if ($logo !== '') $envoi['attachments'] = [['filename' => 'axion-studio.png', 'content' => $logo, 'contentType' => 'image/png', 'cid' => 'logo-axion', 'encoding' => 'base64']];
+  [$code, $r] = crm_br_api('POST', '/api/v1/mailboxes/' . rawurlencode($b['id']) . '/send', $envoi);
   if ($code !== 204 && $code !== 200)
     crm_erreur(502, 'Hostinger n’a pas accepté l’envoi' . ($code ? " (code $code" . (isset($r['error']) ? ' : ' . text((string) $r['error'], 160) : '') . ')' : ' (injoignable)') . '. Rien n’a été envoyé.');
 
-  crm_journaliser($id, CRM_BR_ENVOYE, 'email', null, "À\u{a0}: {$e['email']}\nObjet\u{a0}: $objet\n\n$message");
+  crm_journaliser($id, CRM_BR_ENVOYE, 'email', null, "À\u{a0}: {$e['email']}\nObjet\u{a0}: $objet\n\n" . crm_br_texte_complet($message));
   $pdo->prepare("UPDATE crm_taches SET fait = 1, fait_le = datetime('now','localtime') WHERE entreprise_id = ? AND fait = 0 AND titre = 'Relire et envoyer le brouillon e-mail'")->execute([$id]);
   $pdo->prepare("INSERT INTO crm_taches (titre, echeance, priorite, entreprise_id) VALUES (?, date('now','localtime','+7 day'), 2, ?)")
       ->execute(['Relancer par e-mail si pas de réponse (une seule relance)', $id]);
