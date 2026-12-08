@@ -76,6 +76,18 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 - Règles par défaut : relance devis 7 j, relance facture échue 1 j, rappel prospect 3 j, devis 3 j après audit, tâche quand une
   automatisation n8n d'un client passe en erreur, résumé quotidien par e-mail à 8 h.
 
+### E-mails de prospection (`_crm_emails.php`, fonctions dans `_crm_brouillons.php`) : onglet « E-mails »
+- `GET /emails-prospection` → `{ boite, pret, message, prospects: [{ id, nom, email, metier, commune, objet, message }], sans_texte, adresse_differente }` :
+  prospects « à contacter » avec une adresse publiée et l'e-mail rédigé par les agents (section « E-mail » du script de contact),
+  sans e-mail déjà envoyé, les mieux notés d'abord. `pret` : la clé d'API donne accès à la boîte (sinon `message` dit pourquoi).
+- `POST /emails-prospection/:id/envoyer { objet, message }` → `{ envoye_a }` : envoi par l'API Mail de Hostinger
+  (`POST https://api.mail.hostinger.com/api/v1/mailboxes/{resourceId}/send`), depuis `arthur.champagne@axionstudio.fr`, à l'adresse de la fiche
+  seulement. Refusé si « STOP » manque (422), si le prospect est désinscrit / pas intéressé ou déjà contacté par e-mail (409), si Hostinger
+  refuse (502, rien d'envoyé). Ensuite : activité « E-mail de prospection envoyé » (texte envoyé) et tâche de relance unique à J+7.
+- Réglage dans `axion-config.php` : `'hostinger_mail_token'` (hPanel → Agentic Mail → API access, boîte d'Arthur, actions SMTP/IMAP).
+  L'API Mail ne sait pas créer de brouillon (spec OpenAPI 1.4.0) : la relecture se fait dans l'onglet. Le dépôt de vrais brouillons par IMAP
+  (`n8n.php`, action `brouillons`, workflow n8n 2) reste possible avec `'crm_imap_password'`. Tests : `scripts/test-crm-emails.py`.
+
 ## Écrans (`src/pages/admin/`)
 Onglets de l'administration, dans cet ordre : **Accueil** (journée d'Arthur + l'actuel « À traiter »), **Entreprises** (prospects et clients ;
 la fiche d'un client regroupe la fiche CRM ET tout ce que montrait l'ancienne fiche client : compte de l'espace client, automatisations

@@ -30,6 +30,7 @@ function crm_route(string $methode, string $chemin, callable $fn): void {
 require __DIR__ . '/_crm_relation.php';
 require __DIR__ . '/_crm_ventes.php';
 require __DIR__ . '/_crm_auto.php';
+require __DIR__ . '/_crm_emails.php';
 
 $chemin = '/' . trim((string) ($_GET['p'] ?? ''), '/');
 $query = $_GET; unset($query['p']);

@@ -6,6 +6,7 @@ import { crm, Vide } from '../espace/crm'
 import { Alert, card, input, usePrivateTitle } from '../espace/ui'
 import Accueil from './admin/Accueil'
 import Automatisations from './admin/Automatisations'
+import EmailsProspection from './admin/EmailsProspection'
 import Devis from './admin/Devis'
 import EditionDevis from './admin/EditionDevis'
 import EditionFacture from './admin/EditionFacture'
@@ -21,7 +22,7 @@ import Taches, { NouvelleAffaire, NouvelleTache, lienFiche, nomEntreprise } from
 // Onglets, dans l'ordre de docs/crm-admin.md. La vue est dans l'adresse (?vue=entreprises&id=12) :
 // le bouton Retour du navigateur fonctionne et le site reste statique (une seule page pré-rendue).
 const ONGLETS = [
-  ['accueil', 'Accueil'], ['entreprises', 'Entreprises'], ['pipeline', 'Pipeline'], ['taches', 'Tâches'],
+  ['accueil', 'Accueil'], ['entreprises', 'Entreprises'], ['pipeline', 'Pipeline'], ['taches', 'Tâches'], ['emails', 'E-mails'],
   ['devis', 'Devis'], ['factures', 'Factures'], ['automatisations', 'Automatisations'], ['parametres', 'Paramètres'],
 ]
 
@@ -64,6 +65,7 @@ function Coquille() {
     entreprises: () => (id ? <FicheEntreprise key={id} id={id} tableau={data} /> : <Entreprises />),
     pipeline: () => <Pipeline />,
     taches: () => <Taches />,
+    emails: () => <EmailsProspection />,
     devis: () => (id ? <EditionDevis key={id} /> : <Devis />),
     factures: () => (id ? <EditionFacture key={id} /> : <Factures />),
     automatisations: () => <Automatisations />,

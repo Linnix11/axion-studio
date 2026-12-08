@@ -6,6 +6,7 @@
 
 const CRM_BR_NOTE = "Script d'appel";
 const CRM_BR_FAIT = 'Brouillon e-mail créé dans la boîte mail';
+const CRM_BR_ENVOYE = 'E-mail de prospection envoyé';
 
 /**
  * Extrait l'e-mail prêt à l'emploi d'un script de contact : section « ## … E-mail », ligne « À : adresse », ligne « Objet : … »,
@@ -36,9 +37,9 @@ function crm_br_a_faire(int $limite): array {
       (SELECT a.resultat FROM crm_activites a WHERE a.entreprise_id = e.id AND a.type = 'note' AND a.resume = ? ORDER BY a.id LIMIT 1) AS script
     FROM crm_entreprises e
     WHERE e.type = 'prospect' AND e.statut_prospection = 'à contacter' AND e.email <> ''
-      AND NOT EXISTS (SELECT 1 FROM crm_activites b WHERE b.entreprise_id = e.id AND b.type = 'email' AND b.resume = ?)
+      AND NOT EXISTS (SELECT 1 FROM crm_activites b WHERE b.entreprise_id = e.id AND b.type = 'email' AND b.resume IN (?, ?))
     ORDER BY COALESCE(e.score, 0) DESC, e.id");
-  $st->execute([CRM_BR_NOTE, CRM_BR_FAIT]);
+  $st->execute([CRM_BR_NOTE, CRM_BR_FAIT, CRM_BR_ENVOYE]);
   $prets = []; $sansTexte = 0; $adresseDifferente = 0;
   foreach ($st->fetchAll() as $e) {
     $br = crm_br_extraire((string) $e['script']);
@@ -180,4 +181,87 @@ function crm_br_faire(int $limite): array {
   }
   ($imap['fermer'])();
   return $bilan;
+}
+
+
+// ───────────── Envoi après relecture, par l'API Mail de Hostinger (sans mot de passe de boîte) ─────────────
+// L'API (https://api.mail.hostinger.com, spec OpenAPI 1.4.0) ne sait pas créer de brouillon : elle envoie. L'e-mail est donc relu
+// et, si besoin, corrigé dans l'administration (onglet E-mails), puis envoyé par Arthur d'un clic, un seul par entreprise.
+// Réglage dans axion-config.php : 'hostinger_mail_token' => jeton créé dans hPanel (Agentic Mail → API access), autorisé
+// pour la boîte arthur.champagne@axionstudio.fr. Le jeton n'est jamais renvoyé ni journalisé.
+const CRM_MAIL_API = 'https://api.mail.hostinger.com';
+
+function crm_br_api_jeton(): string {
+  return trim((string) (crm_config()['hostinger_mail_token'] ?? getenv('HOSTINGER_MAIL_TOKEN') ?: ''));
+}
+
+/** Appel à l'API Mail : [code HTTP, réponse JSON décodée]. Code 0 si Hostinger est injoignable. */
+function crm_br_api(string $methode, string $chemin, ?array $corps = null): array {
+  $base = rtrim(getenv('CRM_MAIL_API_URL') ?: CRM_MAIL_API, '/');   // CRM_MAIL_API_URL : uniquement pour les tests locaux
+  $ch = curl_init($base . $chemin);
+  curl_setopt_array($ch, [
+    CURLOPT_CUSTOMREQUEST => $methode, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_CONNECTTIMEOUT => 10,
+    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . crm_br_api_jeton(), 'Accept: application/json', 'Content-Type: application/json'],
+  ]);
+  if ($corps !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+  $brut = curl_exec($ch);
+  $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  if ($brut === false) return [0, []];
+  return [$code, json_decode((string) $brut, true) ?: []];
+}
+
+/** Identifiant Hostinger de la boîte d'Arthur : ['id' => …] ou ['erreur' => phrase pour l'administration]. */
+function crm_br_api_boite(): array {
+  $boite = crm_br_boite();
+  if (crm_br_api_jeton() === '') return ['erreur' => "La clé d'API Hostinger n'est pas encore enregistrée sur le site."];
+  [$code, $r] = crm_br_api('GET', '/api/v1/me');
+  if ($code === 401) return ['erreur' => "Hostinger refuse la clé d'API enregistrée sur le site (supprimée ou mal copiée)."];
+  if ($code !== 200) return ['erreur' => 'Hostinger ne répond pas pour le moment' . ($code ? " (code $code)" : '') . '. Réessayez dans quelques minutes.'];
+  $adresses = [];
+  foreach (($r['data']['mailboxes'] ?? []) as $m) {
+    $adresses[] = (string) ($m['address'] ?? '');
+    if (strcasecmp((string) ($m['address'] ?? ''), $boite) === 0 && ($m['resourceId'] ?? '') !== '') return ['id' => (string) $m['resourceId']];
+  }
+  return ['erreur' => "La clé d'API ne donne pas accès à $boite" . ($adresses ? ' (boîtes autorisées : ' . implode(', ', array_filter($adresses)) . ')' : '') . '.'];
+}
+
+/** Onglet E-mails : la boîte, si l'envoi est possible, et les e-mails prêts à relire. */
+function crm_br_liste(): array {
+  $b = crm_br_api_boite();
+  return ['boite' => crm_br_boite(), 'pret' => isset($b['id']), 'message' => $b['erreur'] ?? ''] + crm_br_a_faire(50);
+}
+
+/** Envoie l'e-mail relu (objet et texte éventuellement corrigés) à l'adresse du CRM, puis le note. Un seul envoi par entreprise. */
+function crm_br_envoyer(int $id, array $corps): array {
+  $pdo = crm_db();
+  $st = $pdo->prepare("SELECT id, nom, email, statut_prospection FROM crm_entreprises WHERE id = ? AND type = 'prospect'");
+  $st->execute([$id]);
+  $e = $st->fetch();
+  if (!$e) crm_erreur(404, 'Ce prospect n’existe plus.');
+  if (in_array($e['statut_prospection'], ['désinscrit', 'pas intéressé'], true)) crm_erreur(409, 'Ce prospect a demandé à ne plus être contacté : aucun e-mail ne peut lui être envoyé.');
+  if ($e['email'] === '') crm_erreur(409, 'Ce prospect n’a pas d’adresse e-mail.');
+  $deja = $pdo->prepare("SELECT 1 FROM crm_activites WHERE entreprise_id = ? AND type = 'email' AND resume = ?");
+  $deja->execute([$id, CRM_BR_ENVOYE]);
+  if ($deja->fetchColumn()) crm_erreur(409, 'Un e-mail a déjà été envoyé à ce prospect.');
+  $objet = text($corps['objet'] ?? '', 200);
+  $message = trim(str_replace(["\r\n", "\r"], "\n", (string) ($corps['message'] ?? '')));
+  $champs = [];
+  if ($objet === '') $champs['objet'] = 'Indiquez un objet.';
+  if ($message === '') $champs['message'] = 'Le message est vide.';
+  elseif (mb_strlen($message) > 8000) $champs['message'] = 'Message trop long (8 000 caractères au plus).';
+  elseif (stripos($message, 'STOP') === false) $champs['message'] = 'Gardez la phrase qui permet de ne plus être contacté (répondre « STOP »).';
+  if ($champs) crm_erreur(422, 'Un champ est à corriger.', $champs);
+
+  $b = crm_br_api_boite();
+  if (isset($b['erreur'])) crm_erreur(502, $b['erreur']);
+  [$code, $r] = crm_br_api('POST', '/api/v1/mailboxes/' . rawurlencode($b['id']) . '/send',
+    ['to' => [$e['email']], 'displayName' => 'Arthur Champagne-Forterre', 'subject' => $objet, 'text' => $message]);
+  if ($code !== 204 && $code !== 200)
+    crm_erreur(502, 'Hostinger n’a pas accepté l’envoi' . ($code ? " (code $code" . (isset($r['error']) ? ' : ' . text((string) $r['error'], 160) : '') . ')' : ' (injoignable)') . '. Rien n’a été envoyé.');
+
+  crm_journaliser($id, CRM_BR_ENVOYE, 'email', null, "À\u{a0}: {$e['email']}\nObjet\u{a0}: $objet\n\n$message");
+  $pdo->prepare("UPDATE crm_taches SET fait = 1, fait_le = datetime('now','localtime') WHERE entreprise_id = ? AND fait = 0 AND titre = 'Relire et envoyer le brouillon e-mail'")->execute([$id]);
+  $pdo->prepare("INSERT INTO crm_taches (titre, echeance, priorite, entreprise_id) VALUES (?, date('now','localtime','+7 day'), 2, ?)")
+      ->execute(['Relancer par e-mail si pas de réponse (une seule relance)', $id]);
+  return ['ok' => true, 'envoye_a' => $e['email']];
 }
