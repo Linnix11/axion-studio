@@ -53,7 +53,10 @@ export function fusionner(nouveau, ancien, reserve = []) {
   const nodes = nouveau.nodes.map(n => {
     const m = structuredClone(n)
     // une requête HTTP ne reprend que l'accès d'une requête du même genre (la clé Places ne va pas sur l'annuaire)
-    const memeGenre = o => m.type !== 'n8n-nodes-base.httpRequest' || (o.parameters?.authentication || '') === (m.parameters?.authentication || '')
+    // … et vers la même cible : l'accès du CRM (axionstudio.fr) ne va pas sur l'API de n8n, et inversement
+    const cible = u => /crm_url|axionstudio\.fr|\/api\/crm\//.test(String(u || '')) ? 'crm' : /n8n_url|\/api\/v1\//.test(String(u || '')) ? 'n8n' : 'autre'
+    const memeGenre = o => m.type !== 'n8n-nodes-base.httpRequest' || ((o.parameters?.authentication || '') === (m.parameters?.authentication || '')
+      && cible(o.parameters?.url) === cible(m.parameters?.url))
     const source = anciens.find(o => o.name === m.name && o.type === m.type && reel(o.credentials))
       || anciens.find(o => o.type === m.type && reel(o.credentials) && memeGenre(o))
     if (source) {
