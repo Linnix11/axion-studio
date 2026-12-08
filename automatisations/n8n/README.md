@@ -11,12 +11,13 @@ Deux workflows de prospection :
    Doctolib, HubSpot, Brevo, WhatsApp, formulaire…) et 1 ou 2 pistes d'automatisation → e-mail générique
    trouvé sur le site (accueil, puis page contact) → une ligne par entreprise dans la feuille.
 2. **Brouillons des e-mails** (`axion-2-envoi-emails.json`), chaque jour ouvré à 9 h 40. **Rien n'est envoyé.**
-   Les prospects viennent du **CRM d'axionstudio.fr** (administration, onglet Entreprises) : 20 au maximum, statut « à contacter »,
-   avec une adresse e-mail publiée par l'entreprise et l'e-mail déjà rédigé par les agents de prospection (`docs/prospection-sans-site.md`).
-   Chaque e-mail est déposé dans le dossier **Brouillons** de votre boîte Hostinger (contact@axionstudio.fr), puis noté dans la fiche du CRM
-   (historique « Brouillon e-mail créé » et tâche « Relire et envoyer le brouillon e-mail »). Un prospect n'est mis en brouillon qu'une fois.
-   Vous relisez et envoyez chaque brouillon vous-même depuis Mail, puis notez la suite dans le CRM.
-   Accès : le même que le workflow 3, « Espace client Axion (X-Axion-Token) » (Header Auth), et l'accès « Hostinger (IMAP) » ci-dessous.
+   n8n appelle le site (`n8n.php`, action `brouillons`), qui fait tout : il prend dans le **CRM d'axionstudio.fr** jusqu'à 20 prospects
+   « à contacter » qui ont une adresse e-mail publiée et l'e-mail déjà rédigé par les agents de prospection (`docs/prospection-sans-site.md`),
+   les range dans le dossier **Brouillons** de contact@axionstudio.fr (IMAP Hostinger, avec le mot de passe `crm_smtp_password`
+   déjà présent dans `axion-config.php`), puis les note dans la fiche du CRM (historique « Brouillon e-mail créé » et tâche
+   « Relire et envoyer le brouillon e-mail »). Un prospect n'est mis en brouillon qu'une fois.
+   Vous relisez et envoyez chaque brouillon vous-même depuis votre messagerie, puis notez la suite dans le CRM.
+   Seul accès n8n : « Espace client Axion (X-Axion-Token) » (Header Auth), le même que le workflow 3. Aucun module à installer.
    Côté site : `public/api/crm/_crm_brouillons.php`, testé par `python3 scripts/test-crm-brouillons.py`.
 
 La feuille Google Sheets ne sert plus qu'au workflow 1 (collecte).
@@ -68,7 +69,6 @@ choisissez vos accès et collez l'adresse de la feuille, puis supprimez les anci
 | Google Sheets | Google Sheets OAuth2 API, **ou** Google Service Account | Connexion avec votre compte Google, ou un compte de service (`…iam.gserviceaccount.com`). Avec un compte de service, mettez **Authentication = Service Account** dans chaque nœud Google Sheets et partagez la feuille en Éditeur avec son adresse |
 | Google Places (clé d'API) | Header Auth | Nom : `X-Goog-Api-Key`, valeur : une clé Google Cloud avec « Places API (New) » activée |
 | Google Gemini (clé d'API) | Google Gemini (PaLM) API | La même clé Gemini que le chatbot du site convient |
-| Hostinger (IMAP) | IMAP (accès standard de n8n) | Hôte `imap.hostinger.com`, port `993`, SSL activé, utilisateur `contact@axionstudio.fr` (l'adresse complète), mot de passe de cette boîte mail (hPanel → Emails). Le nœud « Créer le brouillon (Hostinger) » vient du module communautaire **`n8n-nodes-imap`** : à installer une fois dans n8n (Settings → Community nodes → Install → `n8n-nodes-imap`) |
 
 Après l'import, ouvrez chaque nœud marqué d'un triangle et choisissez l'accès correspondant.
 

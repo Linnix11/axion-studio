@@ -12,7 +12,7 @@
           ]
         }
       },
-      "id": "2679a9ef-1eca-4ea5-b6bb-f7f8c26db632",
+      "id": "a01b1e75-a22e-40db-bf9b-8c4f185b2b52",
       "name": "Chaque jour ouvré à 9 h 40",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -23,7 +23,7 @@
     },
     {
       "parameters": {},
-      "id": "a9f4d40e-d85f-46a6-8fdd-0e8fa422bf9f",
+      "id": "d63a7fe6-5933-4a90-9234-d866b0cb5fe2",
       "name": "Tester maintenant",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -40,99 +40,21 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"action\":\"brouillons-a-faire\",\"limite\":20}",
+        "jsonBody": "{\"action\":\"brouillons\",\"limite\":20}",
         "options": {
-          "timeout": 30000
+          "timeout": 120000
         }
       },
-      "id": "dfc6bf78-d990-4845-a87f-8ea7f0e78568",
-      "name": "Lire les prospects du CRM",
+      "id": "c22051a0-ce49-4e42-8342-21e080788708",
+      "name": "Créer les brouillons (site Axion)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        220,
+        260,
         300
       ],
-      "notes": "20 brouillons par jour au plus, les prospects les mieux notés d'abord. Un prospect déjà mis en brouillon ne revient jamais.",
+      "notes": "Rien n'est envoyé : 20 e-mails au plus arrivent dans Brouillons de contact@axionstudio.fr, les prospects les mieux notés d'abord. Réponse : crees, erreurs.",
       "notesInFlow": true
-    },
-    {
-      "parameters": {
-        "fieldToSplitOut": "prospects",
-        "options": {}
-      },
-      "id": "567f4f97-d10a-4830-aab7-42c9b119a2fe",
-      "name": "Un élément par prospect",
-      "type": "n8n-nodes-base.splitOut",
-      "typeVersion": 1,
-      "position": [
-        440,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "id": "0fff372c-34d5-4e87-b9f1-a8bfbf00ceb4",
-      "name": "Un prospect à la fois",
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [
-        660,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "authentication": "coreImapAccount",
-        "resource": "email",
-        "operation": "createDraft",
-        "destinationMailbox": {
-          "__rl": true,
-          "mode": "path",
-          "value": "Drafts"
-        },
-        "inputFormat": "fields",
-        "subject": "={{ $json.objet }}",
-        "from": "Arthur Champagne-Forterre <contact@axionstudio.fr>",
-        "to": "={{ $json.email }}",
-        "text": "={{ $json.message }}"
-      },
-      "id": "0b47f539-f878-4d64-8f82-08f614b7ec0c",
-      "name": "Créer le brouillon (Hostinger)",
-      "type": "n8n-nodes-imap.imap",
-      "typeVersion": 1,
-      "position": [
-        880,
-        380
-      ],
-      "onError": "continueErrorOutput",
-      "notes": "Rien n'est envoyé : l'e-mail arrive dans Brouillons de contact@axionstudio.fr (Hostinger). À relire puis envoyer à la main.",
-      "notesInFlow": true
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://axionstudio.fr/api/crm/n8n.php",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ action: 'brouillon-cree', id: $('Un prospect à la fois').item.json.id, objet: $('Un prospect à la fois').item.json.objet }) }}",
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "eb49efa8-1ea0-4f12-bf7e-b10260d5c8e8",
-      "name": "Noter le brouillon dans le CRM",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1100,
-        300
-      ],
-      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -140,7 +62,7 @@
       "main": [
         [
           {
-            "node": "Lire les prospects du CRM",
+            "node": "Créer les brouillons (site Axion)",
             "type": "main",
             "index": 0
           }
@@ -151,70 +73,7 @@
       "main": [
         [
           {
-            "node": "Lire les prospects du CRM",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Lire les prospects du CRM": {
-      "main": [
-        [
-          {
-            "node": "Un élément par prospect",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Un élément par prospect": {
-      "main": [
-        [
-          {
-            "node": "Un prospect à la fois",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Noter le brouillon dans le CRM": {
-      "main": [
-        [
-          {
-            "node": "Un prospect à la fois",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Un prospect à la fois": {
-      "main": [
-        [],
-        [
-          {
-            "node": "Créer le brouillon (Hostinger)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Créer le brouillon (Hostinger)": {
-      "main": [
-        [
-          {
-            "node": "Noter le brouillon dans le CRM",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Un prospect à la fois",
+            "node": "Créer les brouillons (site Axion)",
             "type": "main",
             "index": 0
           }

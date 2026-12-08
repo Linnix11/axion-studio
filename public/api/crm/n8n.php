@@ -19,6 +19,9 @@
 //   → prospects « à contacter » avec e-mail et texte prêt (objet, message), sans brouillon déjà créé (workflow n8n « 2. Brouillons »).
 // POST {"action":"brouillon-cree","id":12,"objet":"…"}
 //   → note dans le CRM que le brouillon est dans la boîte mail, et ajoute la tâche « Relire et envoyer le brouillon e-mail ».
+// POST {"action":"brouillons","limite":20}
+//   → le site range lui-même ces e-mails dans les Brouillons de contact@axionstudio.fr (IMAP Hostinger) et les note dans le CRM.
+//     Rien n'est envoyé. Réponse : { crees, erreurs: [{id, nom, erreur}], sans_texte, adresse_differente, dossier, erreur? }
 
 require __DIR__ . '/_crm.php';
 
@@ -112,11 +115,15 @@ if ($action === 'prospects') {
   reply(200, ['ok' => true] + crm_rel_importer_prospects($d));
 }
 
-if ($action === 'brouillons-a-faire' || $action === 'brouillon-cree') {
+if (in_array($action, ['brouillons-a-faire', 'brouillon-cree', 'brouillons'], true)) {
   require_once __DIR__ . '/_crm_schema.php';
   require_once __DIR__ . '/_crm_brouillons.php';
   crm_db();
   if ($action === 'brouillons-a-faire') reply(200, ['ok' => true] + crm_br_a_faire((int) ($d['limite'] ?? 20)));
+  if ($action === 'brouillons') {
+    $b = crm_br_faire((int) ($d['limite'] ?? 20));
+    reply(isset($b['erreur']) ? 502 : 200, ['ok' => !isset($b['erreur'])] + $b);
+  }
   $r = crm_br_cree((int) ($d['id'] ?? 0), (string) ($d['objet'] ?? ''));
   reply($r['ok'] ? 200 : 404, $r);
 }

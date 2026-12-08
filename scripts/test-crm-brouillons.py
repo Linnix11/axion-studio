@@ -14,8 +14,48 @@ TOK = 'test-token-0123456789abcdef0123456789abcdef'
 
 with socket.socket() as s_:
     s_.bind(('127.0.0.1', 0)); PORT = s_.getsockname()[1]
+
+# Faux serveur IMAP (sans TLS) : LOGIN et APPEND en littéral, LIST avec un dossier marqué \Drafts
+import re, socketserver, threading
+IMAP = {'mot_de_passe': 'mot-de-passe-de-la-boite', 'deposes': [], 'logins': 0}
+
+
+class FauxImap(socketserver.StreamRequestHandler):
+    def handle(self):
+        w = lambda t: (self.wfile.write(t.encode() + b'\r\n'), self.wfile.flush())
+        w('* OK faux IMAP pret')
+        while True:
+            ligne = self.rfile.readline()
+            if not ligne: return
+            ligne = ligne.decode().rstrip('\r\n')
+            tag, _, reste = ligne.partition(' ')
+            m = re.search(r'\{(\d+)\}$', reste)
+            litteral = None
+            if m:
+                w('+ ok'); litteral = self.rfile.read(int(m.group(1))).decode(); self.rfile.readline()
+            cmd = reste.split(' ')[0].upper()
+            if cmd == 'LOGIN':
+                IMAP['logins'] += 1
+                w(f'{tag} OK connecte' if litteral == IMAP['mot_de_passe'] and '"contact@axionstudio.fr"' in reste else f'{tag} NO [AUTHENTICATIONFAILED] Invalid credentials')
+            elif cmd == 'LIST':
+                w('* LIST (\\HasNoChildren) "." "INBOX"'); w('* LIST (\\HasNoChildren \\Drafts) "." "INBOX.Drafts"')
+                w('* LIST (\\HasNoChildren \\Sent) "." "INBOX.Sent"'); w(f'{tag} OK LIST fini')
+            elif cmd == 'APPEND':
+                IMAP['deposes'].append({'commande': reste, 'message': litteral}); w(f'{tag} OK [APPENDUID 1 1] range')
+            elif cmd == 'LOGOUT':
+                w('* BYE'); w(f'{tag} OK au revoir'); return
+            else:
+                w(f'{tag} BAD inconnu')
+
+
+socketserver.ThreadingTCPServer.allow_reuse_address = True
+imap_srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), FauxImap)
+threading.Thread(target=imap_srv.serve_forever, daemon=True).start()
+
 env = dict(os.environ, CRM_DB=DBF, CRM_MAIL_LOG=os.path.join(T, 'mails.txt'), CRM_MAIL_JOURNAL=os.path.join(T, 'journal.log'),
-           CRM_SITE_URL=f'http://localhost:{PORT}', CRM_N8N_TOKEN=TOK, TMPDIR=T)
+           CRM_SITE_URL=f'http://localhost:{PORT}', CRM_N8N_TOKEN=TOK, TMPDIR=T,
+           CRM_IMAP_HOST='127.0.0.1', CRM_IMAP_PORT=str(imap_srv.server_address[1]), CRM_IMAP_SANS_TLS='1',
+           CRM_IMAP_PASSWORD='mot-de-passe-de-la-boite')
 env.pop('CRM_SMTP_PASSWORD', None)
 serveur = subprocess.Popen(['php', '-S', f'127.0.0.1:{PORT}', '-t', 'public'], cwd=RACINE, env=env,
                            stdout=subprocess.DEVNULL, stderr=open(os.path.join(T, 'php.log'), 'w'))
@@ -132,7 +172,30 @@ try:
     id_desinscrit = sql("SELECT id FROM crm_entreprises WHERE siren = '444444444'")[0][0]
     check('désinscrit jamais proposé', all(x['id'] != id_desinscrit for x in r.get('prospects', [])), r)
 
-    # 3. Vraie prospection (lue, jamais modifiée)
+    # 3. Le site range lui-même les brouillons (action « brouillons »)
+    IMAP['mot_de_passe'] = 'autre'
+    s, r = n8n({'action': 'brouillons'}); check('mauvais mot de passe : 502 et message clair', s == 502 and 'connexion refusée' in r.get('erreur', ''), (s, r))
+    check('le mot de passe n\'apparaît jamais dans la réponse', 'mot-de-passe-de-la-boite' not in json.dumps(r), r)
+    s, r = n8n({'action': 'brouillons-a-faire'}); check('échec : rien n\'est noté, le prospect reste à faire', [x['nom'] for x in r['prospects']] == ['Moins bien noté'], r)
+    IMAP['mot_de_passe'] = 'mot-de-passe-de-la-boite'
+    s, r = n8n({'action': 'brouillons'})
+    check('brouillon rangé dans le dossier marqué \\Drafts', s == 200 and r.get('crees') == 1 and r.get('dossier') == 'INBOX.Drafts' and r.get('erreurs') == [], (s, r))
+    d = IMAP['deposes'][-1]
+    check('rangé avec le drapeau \\Draft', d['commande'].startswith('APPEND "INBOX.Drafts" (\\Draft \\Seen)'), d['commande'])
+    import email, email.policy
+    msg = email.message_from_string(d['message'], policy=email.policy.default)
+    check('destinataire = adresse du CRM', str(msg['To']).strip('<>') == 'moins@exemple.fr', msg['To'])
+    check('expéditeur = contact@axionstudio.fr', 'contact@axionstudio.fr' in str(msg['From']) and 'Arthur' in str(msg['From']), msg['From'])
+    check('objet en clair (accents compris)', str(msg['Subject']) == 'Un exemple de site pour plombier', msg['Subject'])
+    corps = msg.get_content()
+    check('texte complet, accents et STOP compris', corps.startswith('Bonjour,') and 'STOP' in corps and 'répondez' in corps, corps)
+    check('lignes terminées par CRLF', '\r\n' in d['message'] and '\n' not in d['message'].replace('\r\n', ''), repr(d['message'][:200]))
+    id_moins = sql("SELECT id FROM crm_entreprises WHERE siren = '888888888'")[0][0]
+    check('noté dans le CRM avec sa tâche', sql("SELECT COUNT(*) FROM crm_taches WHERE entreprise_id = ?", (id_moins,))[0][0] == 1)
+    n_logins = IMAP['logins']
+    s, r = n8n({'action': 'brouillons'}); check('rien à faire : aucun brouillon, aucune connexion', r.get('crees') == 0 and IMAP['logins'] == n_logins, (r, IMAP['logins']))
+
+    # 4. Vraie prospection (lue, jamais modifiée)
     chemin = os.path.join(PROSPECTION, 'prospects.csv')
     if os.path.exists(chemin):
         lire = lambda d: {os.path.basename(f)[:-3]: open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(PROSPECTION, d, '*.md'))}
@@ -148,6 +211,7 @@ try:
         print('     (pas de dossier de prospection : partie réelle sautée)')
 finally:
     serveur.terminate()
+    imap_srv.shutdown()
 
 print(f'\n{ok} OK, {ko} échec(s)')
 sys.exit(1 if ko else 0)

@@ -69,3 +69,100 @@ function crm_br_cree(int $id, string $objet): array {
       ->execute(['Relire et envoyer le brouillon e-mail', $id]);
   return ['ok' => true, 'deja' => false];
 }
+
+// ───────────── Dépôt des brouillons par le site lui-même (IMAP, sans module n8n) ─────────────
+// n8n.php, action « brouillons » : le site se connecte à la boîte contact@axionstudio.fr (imap.hostinger.com:993, TLS),
+// avec le mot de passe déjà utilisé pour l'envoi des e-mails (crm_smtp_password, ou crm_imap_password s'il est différent),
+// et range chaque e-mail dans le dossier Brouillons (commande IMAP APPEND, drapeau \Draft). Rien n'est envoyé.
+
+/** Message au format e-mail (texte simple, UTF-8), prêt à être rangé dans les brouillons. */
+function crm_br_message(string $a, string $objet, string $texte): string {
+  $entetes = [
+    'Date: ' . date('r'),
+    'From: =?UTF-8?B?' . base64_encode('Arthur Champagne-Forterre') . '?= <' . CRM_CONTACT . '>',
+    "To: <$a>",
+    'Subject: =?UTF-8?B?' . base64_encode($objet) . '?=',
+    'Message-ID: <' . bin2hex(random_bytes(12)) . '@axionstudio.fr>',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: quoted-printable',
+  ];
+  $corps = str_replace("\n", "\r\n", str_replace(["\r\n", "\r"], "\n", quoted_printable_encode(str_replace(["\r\n", "\r"], "\n", $texte))));
+  return implode("\r\n", $entetes) . "\r\n\r\n" . $corps . "\r\n";
+}
+
+/**
+ * Ouvre la boîte mail et renvoie une fonction de dépôt : fn(string $message): string ('' si rangé, sinon l'erreur), et la fonction de fermeture.
+ * Les erreurs ne recopient jamais les commandes envoyées (l'identifiant et le mot de passe y passent).
+ */
+function crm_br_imap_ouvrir(): array {
+  $conf = crm_config();
+  $pass = (string) ($conf['crm_imap_password'] ?? $conf['crm_smtp_password'] ?? getenv('CRM_IMAP_PASSWORD') ?: getenv('CRM_SMTP_PASSWORD') ?: '');
+  if ($pass === '') return ['erreur' => 'mot de passe de la boîte mail absent (crm_smtp_password dans axion-config.php)'];
+  $hote = getenv('CRM_IMAP_HOST') ?: 'imap.hostinger.com';
+  $port = (int) (getenv('CRM_IMAP_PORT') ?: 993);
+  $schema = getenv('CRM_IMAP_SANS_TLS') ? 'tcp' : 'ssl';   // CRM_IMAP_SANS_TLS : uniquement pour les tests locaux
+  $fp = @stream_socket_client("$schema://$hote:$port", $errno, $errstr, 15);
+  if (!$fp) return ['erreur' => "connexion à $hote:$port impossible ($errstr)"];
+  stream_set_timeout($fp, 30);
+  $n = 0;
+  // Lit jusqu'à la ligne étiquetée ; renvoie [ok, lignes non étiquetées, dernière ligne]
+  $lire = function (string $tag) use ($fp): array {
+    $lignes = [];
+    while (($l = fgets($fp, 8192)) !== false) {
+      while (preg_match('/\{(\d+)\}\r\n$/', $l, $m)) {   // littéral dans une réponse (nom de dossier) : on le lit à la suite
+        $l = substr($l, 0, -strlen($m[0])) . '"' . fread($fp, (int) $m[1]) . '"' . (fgets($fp, 8192) ?: '');
+      }
+      if (str_starts_with($l, "$tag ")) return [(bool) preg_match('/^\S+ OK/i', $l), $lignes, trim($l)];
+      $lignes[] = rtrim($l, "\r\n");
+    }
+    return [false, $lignes, 'le serveur ne répond plus'];
+  };
+  // Commande avec, si besoin, un littéral envoyé après l'invitation « + »
+  $cmd = function (string $ligne, ?string $litteral = null) use ($fp, $lire, &$n): array {
+    $tag = 'A' . (++$n);
+    if ($litteral === null) { fwrite($fp, "$tag $ligne\r\n"); return $lire($tag); }
+    fwrite($fp, "$tag $ligne {" . strlen($litteral) . "}\r\n");
+    $suite = fgets($fp, 8192);
+    if ($suite === false || $suite[0] !== '+') return [false, [], trim((string) $suite)];
+    fwrite($fp, $litteral . "\r\n");
+    return $lire($tag);
+  };
+  $fermer = function () use ($fp, $cmd): void { @$cmd('LOGOUT'); @fclose($fp); };
+  $accueil = fgets($fp, 8192);
+  if ($accueil === false || !preg_match('/^\* OK/i', $accueil)) { @fclose($fp); return ['erreur' => 'accueil inattendu du serveur mail']; }
+  $guillemets = fn(string $s) => '"' . addcslashes($s, '"\\') . '"';
+  [$ok, , $fin] = $cmd('LOGIN ' . $guillemets(CRM_CONTACT), $pass);
+  if (!$ok) { $fermer(); return ['erreur' => 'connexion refusée (vérifiez le mot de passe de ' . CRM_CONTACT . ') : ' . substr(preg_replace('/^\S+\s*/', '', $fin), 0, 160)]; }
+  // Dossier des brouillons : celui marqué \Drafts par le serveur, sinon un nom évident, sinon « Drafts »
+  [, $liste] = $cmd('LIST "" "*"');
+  $dossiers = [];
+  foreach ($liste as $l) if (preg_match('/^\* LIST \(([^)]*)\) (?:"[^"]*"|NIL) (.+)$/i', $l, $m)) $dossiers[] = [$m[1], trim($m[2], '"')];
+  $dossier = null;
+  foreach ($dossiers as [$attr, $nom]) if (stripos($attr, '\\Drafts') !== false) { $dossier = $nom; break; }
+  if ($dossier === null) foreach ($dossiers as [, $nom]) if (preg_match('/(^|[.\/])(drafts|brouillons)$/i', $nom)) { $dossier = $nom; break; }
+  $dossier ??= 'Drafts';
+  $deposer = function (string $message) use ($cmd, $guillemets, $dossier): string {
+    [$ok, , $fin] = $cmd('APPEND ' . $guillemets($dossier) . ' (\\Draft \\Seen)', $message);
+    return $ok ? '' : 'dépôt refusé : ' . substr(preg_replace('/^\S+\s*/', '', $fin), 0, 160);
+  };
+  return ['deposer' => $deposer, 'fermer' => $fermer, 'dossier' => $dossier];
+}
+
+/** Crée les brouillons des prospects prêts (20 au plus par défaut) et les note dans le CRM. */
+function crm_br_faire(int $limite): array {
+  $a = crm_br_a_faire($limite);
+  $bilan = ['crees' => 0, 'erreurs' => [], 'sans_texte' => $a['sans_texte'], 'adresse_differente' => $a['adresse_differente'], 'dossier' => ''];
+  if (!$a['prospects']) return $bilan;
+  $imap = crm_br_imap_ouvrir();
+  if (isset($imap['erreur'])) return $bilan + ['erreur' => $imap['erreur']];
+  $bilan['dossier'] = $imap['dossier'];
+  foreach ($a['prospects'] as $p) {
+    $e = ($imap['deposer'])(crm_br_message($p['email'], $p['objet'], $p['message']));
+    if ($e !== '') { $bilan['erreurs'][] = ['id' => $p['id'], 'nom' => $p['nom'], 'erreur' => $e]; continue; }
+    crm_br_cree($p['id'], $p['objet']);
+    $bilan['crees']++;
+  }
+  ($imap['fermer'])();
+  return $bilan;
+}
