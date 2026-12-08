@@ -14,6 +14,11 @@
 //
 // POST {"action":"prospects","csv":"…","fiches":{siren:texte},"scripts":{siren:texte}}
 //   → importe la prospection dans le CRM (envoyé par scripts/envoyer-prospects.mjs après chaque tournée des agents).
+//
+// POST {"action":"brouillons-a-faire","limite":20}
+//   → prospects « à contacter » avec e-mail et texte prêt (objet, message), sans brouillon déjà créé (workflow n8n « 2. Brouillons »).
+// POST {"action":"brouillon-cree","id":12,"objet":"…"}
+//   → note dans le CRM que le brouillon est dans la boîte mail, et ajoute la tâche « Relire et envoyer le brouillon e-mail ».
 
 require __DIR__ . '/_crm.php';
 
@@ -105,6 +110,15 @@ if ($action === 'prospects') {
   require_once __DIR__ . '/_crm_relation.php';
   crm_db();
   reply(200, ['ok' => true] + crm_rel_importer_prospects($d));
+}
+
+if ($action === 'brouillons-a-faire' || $action === 'brouillon-cree') {
+  require_once __DIR__ . '/_crm_schema.php';
+  require_once __DIR__ . '/_crm_brouillons.php';
+  crm_db();
+  if ($action === 'brouillons-a-faire') reply(200, ['ok' => true] + crm_br_a_faire((int) ($d['limite'] ?? 20)));
+  $r = crm_br_cree((int) ($d['id'] ?? 0), (string) ($d['objet'] ?? ''));
+  reply($r['ok'] ? 200 : 404, $r);
 }
 
 reply(400, ['ok' => false, 'error' => 'action']);

@@ -158,81 +158,42 @@ link(c, "Site trouvé ?", "Lire la page d'accueil", 0); link(c, "Site trouvé ?"
 link(c, "Essayer la page contact ?", "Lire la page contact", 0); link(c, "Essayer la page contact ?", "Enregistrer dans la feuille", 1)
 wf1 = {"name": "Axion – 1. Collecte de prospects", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
 
-# Code d'activité (NAF) → adresse de la page métier du site
-PAGES = json.loads(subprocess.check_output(['node', '-e',
-  "import('" + (RACINE / 'src' / 'data.js').as_uri() + "').then(d => console.log(JSON.stringify(Object.fromEntries(d.metiers.flatMap(m => m.naf.map(n => [n, 'https://axionstudio.fr/automatisation/' + m.slug + '/']))))))"]))
-
-# ───────────────────────── Workflow 2 : envoi ─────────────────────────
+# ───────────────────────── Workflow 2 : brouillons depuis le CRM ─────────────────────────
+# Les prospects viennent du CRM d'axionstudio.fr (n8n.php, action « brouillons-a-faire ») : ceux « à contacter » qui ont une adresse
+# e-mail publiée et un e-mail déjà rédigé par les agents de prospection (texte relu, source de l'adresse et « STOP » compris).
+# Chaque brouillon déposé dans iCloud est noté dans le CRM (action « brouillon-cree ») : historique + tâche « Relire et envoyer ».
+CRM_URL = "https://axionstudio.fr/api/crm/n8n.php"
+API_CRM = {"authentication": "genericCredentialType", "genericAuthType": "httpHeaderAuth"}   # accès « Espace client Axion (X-Axion-Token) »
 n, c = [], {}
 n.append(node("Chaque jour ouvré à 9 h 40", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "cronExpression", "expression": "40 9 * * 1-5"}]}}, [0, 200]))
 n.append(node("Tester maintenant", "n8n-nodes-base.manualTrigger", 1, {}, [0, 400]))
-n.append(node("Lire les prospects à contacter", "n8n-nodes-base.googleSheets", 4.5, {"documentId": SHEET_DOC, "sheetName": SHEET_TAB,
-    "filtersUI": {"values": [{"lookupColumn": "statut", "lookupValue": "nouveau"}]}, "options": {}}, [220, 300],
-    credentials={"googleSheetsOAuth2Api": {"id": "", "name": "Google Sheets (à connecter)"}}))
-n.append(node("Avec une adresse e-mail", "n8n-nodes-base.filter", 2.2, {"conditions": conds(cond("={{ $json.email }}", "regex", "string", "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")), "options": {}}, [440, 300]))
-n.append(node("20 e-mails par jour au maximum", "n8n-nodes-base.limit", 1, {"maxItems": 20}, [660, 300],
-    notes="20 brouillons par jour au plus : de quoi relire chaque e-mail avant de l'envoyer.", notesInFlow=True))
-n.append(node("Un prospect à la fois", "n8n-nodes-base.splitInBatches", 3, {"options": {}}, [880, 300]))
-prompt = ("=Tu aides Arthur Champagne-Forterre (Axion Studio, automatisation et IA pour les TPE et PME, basé à Montlignon dans le Val-d'Oise) "
-  "à écrire le début d'un e-mail de prospection.\n\n"
-  "Entreprise : {{ $json.nom }}\nMétier : {{ $json.metier }} (code d'activité {{ $json.activite }})\nVille : {{ $json.ville }}\n"
-  "Outils repérés sur son site : {{ $json.outils || 'aucun' }}\nPistes d'automatisation possibles : {{ $json.pistes || 'aucune repérée' }}\n\n"
-  "Écris en français, en vouvoyant :\n"
-  "- \"objet\" : un objet d'e-mail de 5 à 9 mots, concret, sans emoji ni point d'exclamation ;\n"
-  "- \"paragraphe\" : 2 phrases au maximum. S'il y a une piste, appuie-toi sur la plus concrète et, si c'est naturel, "
-  "cite l'outil repéré correspondant (par exemple « vous prenez déjà vos rendez-vous sur Planity »). Sinon, cite une tâche "
-  "administrative répétitive typique de ce métier (demandes de devis, relances de factures, rendez-vous, commandes, réponses "
-  "aux mêmes questions…). Dans les deux cas, dis ce qu'une automatisation simple changerait au quotidien.\n\n"
-  "Règles : n'invente aucun fait sur cette entreprise, aucun chiffre, aucun client ; ne cite que les outils listés ci-dessus. Pas de flatterie. "
-  "Pas de jargon technique (API, IA générative, workflow). Ne salue pas et ne signe pas.\n\n"
-  "Réponds uniquement avec ce JSON : {\"objet\": \"...\", \"paragraphe\": \"...\"}")
-n.append(node("Rédiger l'accroche (IA)", "@n8n/n8n-nodes-langchain.chainLlm", 1.7, {"promptType": "define", "text": prompt}, [1100, 380]))
-n.append(node("Gemini", "@n8n/n8n-nodes-langchain.lmChatGoogleGemini", 1, {"modelName": "models/gemini-3.5-flash", "options": {"temperature": 0.4}}, [1100, 600],
-    credentials={"googlePalmApi": {"id": "", "name": "Google Gemini (clé d'API)"}}))
-signature = "Bien cordialement,\nArthur Champagne-Forterre\nAxion Studio · 06 48 61 23 50\nhttps://axionstudio.fr"
-n.append(node("Composer l'e-mail", "n8n-nodes-base.code", 2, {"mode": "runOnceForEachItem", "jsCode":
-f"""const p = $('Un prospect à la fois').item.json
-let ia = {{}}
-try {{ ia = JSON.parse(String($json.text || '').replace(/```(json)?/g, '').trim()) }} catch {{ /* réponse illisible : texte de secours ci-dessous */ }}
-
-const objet = ia.objet || `Moins de saisie et de relances chez ${{p.nom}}`
-// page du site consacrée au métier du prospect (si son code d'activité en a une)
-const PAGES = {json.dumps(PAGES)}
-const page = PAGES[String(p.activite || '').toUpperCase()]
-const accroche = ia.paragraphe || "Dans beaucoup d'entreprises comme la vôtre, les devis, les relances et les réponses aux mêmes questions prennent plusieurs heures chaque semaine."
-const message = [
-  'Bonjour,',
-  accroche,
-  "Je suis Arthur et j'automatise ce type de tâches pour les TPE et PME, avec les outils qu'elles utilisent déjà. Je vous propose un audit gratuit de 30 minutes, par téléphone ou en visio, pour voir ce qui peut l'être chez vous. Le prix est fixé avant de commencer et vous restez libre ensuite.",
-  ...(page ? [`Quelques exemples concrets pour votre métier{NB}: ${{page}}`] : []),
-  'Auriez-vous 30 minutes la semaine prochaine{FI}?',
-  {json.dumps(signature, ensure_ascii=False)},
-  "Vous recevez ce message car votre entreprise figure dans l'annuaire public des entreprises (base SIRENE) et que cette adresse est publiée sur votre site. Pour ne plus recevoir de message de ma part, répondez simplement «{FI}STOP{FI}».",
-].join('\\n\\n')
-
-return {{ json: {{ ...p, objet, message }} }}"""}, [1320, 380]))
+n.append(node("Lire les prospects du CRM", "n8n-nodes-base.httpRequest", 4.2, {
+    "method": "POST", "url": CRM_URL, **API_CRM,
+    "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"brouillons-a-faire","limite":20}',
+    "options": {"timeout": 30000}}, [220, 300],
+    notes="20 brouillons par jour au plus, les prospects les mieux notés d'abord. Un prospect déjà mis en brouillon ne revient jamais.", notesInFlow=True))
+n.append(node("Un élément par prospect", "n8n-nodes-base.splitOut", 1, {"fieldToSplitOut": "prospects", "options": {}}, [440, 300]))
+n.append(node("Un prospect à la fois", "n8n-nodes-base.splitInBatches", 3, {"options": {}}, [660, 300]))
 # Brouillon iCloud plutôt qu'envoi : nœud communautaire n8n-nodes-imap (à installer : Settings → Community nodes),
 # opération « Create Draft » (IMAP APPEND dans le dossier Drafts, drapeau \\Draft). Accès : l'accès IMAP standard de n8n.
 n.append(node("Créer le brouillon (iCloud)", "n8n-nodes-imap.imap", 1, {
     "authentication": "coreImapAccount", "resource": "email", "operation": "createDraft",
     "destinationMailbox": {"__rl": True, "mode": "path", "value": "Drafts"},
     "inputFormat": "fields", "subject": "={{ $json.objet }}", "from": "Arthur Champagne-Forterre <arthur.champagne@icloud.com>",
-    "to": "={{ $json.email }}", "text": "={{ $json.message }}"}, [1540, 380], onError="continueErrorOutput",
+    "to": "={{ $json.email }}", "text": "={{ $json.message }}"}, [880, 380], onError="continueErrorOutput",
     notes="Rien n'est envoyé : l'e-mail arrive dans Brouillons (Mail, iCloud). À relire puis envoyer à la main.", notesInFlow=True))
-up = lambda statut: {"siren": "={{ $('Composer l\\'e-mail').item.json.siren }}", "statut": statut,
-                     "date_envoi": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}", "objet": "={{ $('Composer l\\'e-mail').item.json.objet }}",
-                     "message": "={{ $('Composer l\\'e-mail').item.json.message }}"}
-n.append(sheets_write("Marquer « brouillon »", "update", up("brouillon"), [1760, 300], match=["siren"]))
-n.append(sheets_write("Marquer « erreur brouillon »", "update", up("erreur brouillon"), [1760, 500], match=["siren"]))
-for a, b in [("Chaque jour ouvré à 9 h 40","Lire les prospects à contacter"),("Tester maintenant","Lire les prospects à contacter"),
-             ("Lire les prospects à contacter","Avec une adresse e-mail"),("Avec une adresse e-mail","20 e-mails par jour au maximum"),
-             ("20 e-mails par jour au maximum","Un prospect à la fois"),("Rédiger l'accroche (IA)","Composer l'e-mail"),
-             ("Composer l'e-mail","Créer le brouillon (iCloud)"),("Marquer « brouillon »","Un prospect à la fois"),
-             ("Marquer « erreur brouillon »","Un prospect à la fois")]:
+n.append(node("Noter le brouillon dans le CRM", "n8n-nodes-base.httpRequest", 4.2, {
+    "method": "POST", "url": CRM_URL, **API_CRM,
+    "sendBody": True, "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ action: 'brouillon-cree', id: $('Un prospect à la fois').item.json.id, objet: $('Un prospect à la fois').item.json.objet }) }}",
+    "options": {"timeout": 30000}}, [1100, 300], onError="continueRegularOutput"))
+for a, b in [("Chaque jour ouvré à 9 h 40","Lire les prospects du CRM"),("Tester maintenant","Lire les prospects du CRM"),
+             ("Lire les prospects du CRM","Un élément par prospect"),("Un élément par prospect","Un prospect à la fois"),
+             ("Noter le brouillon dans le CRM","Un prospect à la fois")]:
     link(c, a, b)
-link(c, "Un prospect à la fois", "Rédiger l'accroche (IA)", 1)        # sortie 1 = « loop » (sortie 0 = terminé)
-link(c, "Gemini", "Rédiger l'accroche (IA)", 0, "ai_languageModel")
-link(c, "Créer le brouillon (iCloud)", "Marquer « brouillon »", 0); link(c, "Créer le brouillon (iCloud)", "Marquer « erreur brouillon »", 1)
+link(c, "Un prospect à la fois", "Créer le brouillon (iCloud)", 1)        # sortie 1 = « loop » (sortie 0 = terminé)
+link(c, "Créer le brouillon (iCloud)", "Noter le brouillon dans le CRM", 0)
+link(c, "Créer le brouillon (iCloud)", "Un prospect à la fois", 1)       # échec : on passe au suivant, le prospect reviendra demain
 wf2 = {"name": "Axion – 2. Brouillons des e-mails de prospection", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
 
 for f, wf in [("axion-1-collecte-prospects.json", wf1), ("axion-2-envoi-emails.json", wf2)]:

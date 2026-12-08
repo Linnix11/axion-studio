@@ -12,7 +12,7 @@
           ]
         }
       },
-      "id": "92dd8b7a-6e8d-47db-be69-23fb1a3a3bd2",
+      "id": "572b2f55-b8dd-459d-a5d3-3cc87b6646a4",
       "name": "Chaque jour ouvré à 9 h 40",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -23,7 +23,7 @@
     },
     {
       "parameters": {},
-      "id": "db0a0b63-3101-434d-ae35-80a6cf1d4a6d",
+      "id": "4a239620-3e79-4718-aa4e-7cf41a2a8ecd",
       "name": "Tester maintenant",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -34,63 +34,37 @@
     },
     {
       "parameters": {
-        "documentId": {
-          "__rl": true,
-          "mode": "url",
-          "value": "COLLER_ICI_L_ADRESSE_DE_VOTRE_GOOGLE_SHEET"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "id",
-          "value": "gid=0"
-        },
-        "filtersUI": {
-          "values": [
-            {
-              "lookupColumn": "statut",
-              "lookupValue": "nouveau"
-            }
-          ]
-        },
-        "options": {}
+        "method": "POST",
+        "url": "https://axionstudio.fr/api/crm/n8n.php",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"action\":\"brouillons-a-faire\",\"limite\":20}",
+        "options": {
+          "timeout": 30000
+        }
       },
-      "id": "62fcddcc-06d4-4c0b-b7b2-12f766cd49c0",
-      "name": "Lire les prospects à contacter",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
+      "id": "d8fff104-aba5-4e00-a917-fdd33ef0f8db",
+      "name": "Lire les prospects du CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         220,
         300
-      ]
+      ],
+      "notes": "20 brouillons par jour au plus, les prospects les mieux notés d'abord. Un prospect déjà mis en brouillon ne revient jamais.",
+      "notesInFlow": true
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "60b74841-269d-42a6-91de-1710939d90e6",
-              "leftValue": "={{ $json.email }}",
-              "operator": {
-                "type": "string",
-                "operation": "regex"
-              },
-              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
-            }
-          ],
-          "combinator": "and"
-        },
+        "fieldToSplitOut": "prospects",
         "options": {}
       },
-      "id": "af862841-dcd3-4cce-874f-fe1b196c0679",
-      "name": "Avec une adresse e-mail",
-      "type": "n8n-nodes-base.filter",
-      "typeVersion": 2.2,
+      "id": "c16ca422-0ab7-4465-9cb6-035b8d578738",
+      "name": "Un élément par prospect",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
       "position": [
         440,
         300
@@ -98,74 +72,15 @@
     },
     {
       "parameters": {
-        "maxItems": 20
-      },
-      "id": "9c226f5b-761c-4f13-bf70-f98ecfb7ae54",
-      "name": "20 e-mails par jour au maximum",
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        660,
-        300
-      ],
-      "notes": "20 brouillons par jour au plus : de quoi relire chaque e-mail avant de l'envoyer.",
-      "notesInFlow": true
-    },
-    {
-      "parameters": {
         "options": {}
       },
-      "id": "9da9ce67-80f3-4ade-8e44-8d370dff50a1",
+      "id": "e035f7f8-00c0-4c37-b26e-f57e43daf7fb",
       "name": "Un prospect à la fois",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        880,
+        660,
         300
-      ]
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "=Tu aides Arthur Champagne-Forterre (Axion Studio, automatisation et IA pour les TPE et PME, basé à Montlignon dans le Val-d'Oise) à écrire le début d'un e-mail de prospection.\n\nEntreprise : {{ $json.nom }}\nMétier : {{ $json.metier }} (code d'activité {{ $json.activite }})\nVille : {{ $json.ville }}\nOutils repérés sur son site : {{ $json.outils || 'aucun' }}\nPistes d'automatisation possibles : {{ $json.pistes || 'aucune repérée' }}\n\nÉcris en français, en vouvoyant :\n- \"objet\" : un objet d'e-mail de 5 à 9 mots, concret, sans emoji ni point d'exclamation ;\n- \"paragraphe\" : 2 phrases au maximum. S'il y a une piste, appuie-toi sur la plus concrète et, si c'est naturel, cite l'outil repéré correspondant (par exemple « vous prenez déjà vos rendez-vous sur Planity »). Sinon, cite une tâche administrative répétitive typique de ce métier (demandes de devis, relances de factures, rendez-vous, commandes, réponses aux mêmes questions…). Dans les deux cas, dis ce qu'une automatisation simple changerait au quotidien.\n\nRègles : n'invente aucun fait sur cette entreprise, aucun chiffre, aucun client ; ne cite que les outils listés ci-dessus. Pas de flatterie. Pas de jargon technique (API, IA générative, workflow). Ne salue pas et ne signe pas.\n\nRéponds uniquement avec ce JSON : {\"objet\": \"...\", \"paragraphe\": \"...\"}"
-      },
-      "id": "a2e0f891-dd0e-4a52-8573-233354d8c84e",
-      "name": "Rédiger l'accroche (IA)",
-      "type": "@n8n/n8n-nodes-langchain.chainLlm",
-      "typeVersion": 1.7,
-      "position": [
-        1100,
-        380
-      ]
-    },
-    {
-      "parameters": {
-        "modelName": "models/gemini-3.5-flash",
-        "options": {
-          "temperature": 0.4
-        }
-      },
-      "id": "63b0db57-28de-4288-a932-f860949fb2f9",
-      "name": "Gemini",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1,
-      "position": [
-        1100,
-        600
-      ]
-    },
-    {
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "const p = $('Un prospect à la fois').item.json\nlet ia = {}\ntry { ia = JSON.parse(String($json.text || '').replace(/```(json)?/g, '').trim()) } catch { /* réponse illisible : texte de secours ci-dessous */ }\n\nconst objet = ia.objet || `Moins de saisie et de relances chez ${p.nom}`\n// page du site consacrée au métier du prospect (si son code d'activité en a une)\nconst PAGES = {\"43.22A\": \"https://axionstudio.fr/automatisation/artisans-batiment/\", \"43.22B\": \"https://axionstudio.fr/automatisation/artisans-batiment/\", \"43.21A\": \"https://axionstudio.fr/automatisation/artisans-batiment/\", \"43.32A\": \"https://axionstudio.fr/automatisation/artisans-batiment/\", \"43.34Z\": \"https://axionstudio.fr/automatisation/artisans-batiment/\", \"43.91B\": \"https://axionstudio.fr/automatisation/artisans-batiment/\", \"41.20A\": \"https://axionstudio.fr/automatisation/artisans-batiment/\", \"69.20Z\": \"https://axionstudio.fr/automatisation/experts-comptables/\", \"68.31Z\": \"https://axionstudio.fr/automatisation/agences-immobilieres/\", \"47.91A\": \"https://axionstudio.fr/automatisation/boutiques-en-ligne/\", \"47.91B\": \"https://axionstudio.fr/automatisation/boutiques-en-ligne/\", \"70.22Z\": \"https://axionstudio.fr/automatisation/professions-liberales/\", \"71.11Z\": \"https://axionstudio.fr/automatisation/professions-liberales/\", \"69.10Z\": \"https://axionstudio.fr/automatisation/professions-liberales/\", \"74.90B\": \"https://axionstudio.fr/automatisation/professions-liberales/\", \"56.10A\": \"https://axionstudio.fr/automatisation/commerces-restaurants/\", \"56.10C\": \"https://axionstudio.fr/automatisation/commerces-restaurants/\", \"96.02A\": \"https://axionstudio.fr/automatisation/commerces-restaurants/\", \"96.02B\": \"https://axionstudio.fr/automatisation/commerces-restaurants/\", \"47.71Z\": \"https://axionstudio.fr/automatisation/commerces-restaurants/\"}\nconst page = PAGES[String(p.activite || '').toUpperCase()]\nconst accroche = ia.paragraphe || \"Dans beaucoup d'entreprises comme la vôtre, les devis, les relances et les réponses aux mêmes questions prennent plusieurs heures chaque semaine.\"\nconst message = [\n  'Bonjour,',\n  accroche,\n  \"Je suis Arthur et j'automatise ce type de tâches pour les TPE et PME, avec les outils qu'elles utilisent déjà. Je vous propose un audit gratuit de 30 minutes, par téléphone ou en visio, pour voir ce qui peut l'être chez vous. Le prix est fixé avant de commencer et vous restez libre ensuite.\",\n  ...(page ? [`Quelques exemples concrets pour votre métier : ${page}`] : []),\n  'Auriez-vous 30 minutes la semaine prochaine ?',\n  \"Bien cordialement,\\nArthur Champagne-Forterre\\nAxion Studio · 06 48 61 23 50\\nhttps://axionstudio.fr\",\n  \"Vous recevez ce message car votre entreprise figure dans l'annuaire public des entreprises (base SIRENE) et que cette adresse est publiée sur votre site. Pour ne plus recevoir de message de ma part, répondez simplement « STOP ».\",\n].join('\\n\\n')\n\nreturn { json: { ...p, objet, message } }"
-      },
-      "id": "9a9b1a92-46d8-4d52-95a4-ed2585dc2695",
-      "name": "Composer l'e-mail",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1320,
-        380
       ]
     },
     {
@@ -184,12 +99,12 @@
         "to": "={{ $json.email }}",
         "text": "={{ $json.message }}"
       },
-      "id": "ef8cdbe0-62b5-4107-bb74-9261df3eb093",
+      "id": "7e6d52ee-8de5-46b2-80cb-99b599ccf129",
       "name": "Créer le brouillon (iCloud)",
       "type": "n8n-nodes-imap.imap",
       "typeVersion": 1,
       "position": [
-        1540,
+        880,
         380
       ],
       "onError": "continueErrorOutput",
@@ -198,83 +113,26 @@
     },
     {
       "parameters": {
-        "operation": "update",
-        "documentId": {
-          "__rl": true,
-          "mode": "url",
-          "value": "COLLER_ICI_L_ADRESSE_DE_VOTRE_GOOGLE_SHEET"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "id",
-          "value": "gid=0"
-        },
-        "columns": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "siren": "={{ $('Composer l\\'e-mail').item.json.siren }}",
-            "statut": "brouillon",
-            "date_envoi": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
-            "objet": "={{ $('Composer l\\'e-mail').item.json.objet }}",
-            "message": "={{ $('Composer l\\'e-mail').item.json.message }}"
-          },
-          "matchingColumns": [
-            "siren"
-          ],
-          "schema": [],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "options": {}
+        "method": "POST",
+        "url": "https://axionstudio.fr/api/crm/n8n.php",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'brouillon-cree', id: $('Un prospect à la fois').item.json.id, objet: $('Un prospect à la fois').item.json.objet }) }}",
+        "options": {
+          "timeout": 30000
+        }
       },
-      "id": "a46d45d4-0d03-485c-9f26-98e40ab48255",
-      "name": "Marquer « brouillon »",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
+      "id": "d5a4f0d5-232a-44f8-86c5-8bab231ffe48",
+      "name": "Noter le brouillon dans le CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
-        1760,
+        1100,
         300
-      ]
-    },
-    {
-      "parameters": {
-        "operation": "update",
-        "documentId": {
-          "__rl": true,
-          "mode": "url",
-          "value": "COLLER_ICI_L_ADRESSE_DE_VOTRE_GOOGLE_SHEET"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "id",
-          "value": "gid=0"
-        },
-        "columns": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "siren": "={{ $('Composer l\\'e-mail').item.json.siren }}",
-            "statut": "erreur brouillon",
-            "date_envoi": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
-            "objet": "={{ $('Composer l\\'e-mail').item.json.objet }}",
-            "message": "={{ $('Composer l\\'e-mail').item.json.message }}"
-          },
-          "matchingColumns": [
-            "siren"
-          ],
-          "schema": [],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "options": {}
-      },
-      "id": "5d8dafaa-5c92-41bc-ae0a-bb2d6bc3ad90",
-      "name": "Marquer « erreur brouillon »",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        1760,
-        500
-      ]
+      ],
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -282,7 +140,7 @@
       "main": [
         [
           {
-            "node": "Lire les prospects à contacter",
+            "node": "Lire les prospects du CRM",
             "type": "main",
             "index": 0
           }
@@ -293,36 +151,25 @@
       "main": [
         [
           {
-            "node": "Lire les prospects à contacter",
+            "node": "Lire les prospects du CRM",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Lire les prospects à contacter": {
+    "Lire les prospects du CRM": {
       "main": [
         [
           {
-            "node": "Avec une adresse e-mail",
+            "node": "Un élément par prospect",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Avec une adresse e-mail": {
-      "main": [
-        [
-          {
-            "node": "20 e-mails par jour au maximum",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "20 e-mails par jour au maximum": {
+    "Un élément par prospect": {
       "main": [
         [
           {
@@ -333,40 +180,7 @@
         ]
       ]
     },
-    "Rédiger l'accroche (IA)": {
-      "main": [
-        [
-          {
-            "node": "Composer l'e-mail",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Composer l'e-mail": {
-      "main": [
-        [
-          {
-            "node": "Créer le brouillon (iCloud)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Marquer « brouillon »": {
-      "main": [
-        [
-          {
-            "node": "Un prospect à la fois",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Marquer « erreur brouillon »": {
+    "Noter le brouillon dans le CRM": {
       "main": [
         [
           {
@@ -382,19 +196,8 @@
         [],
         [
           {
-            "node": "Rédiger l'accroche (IA)",
+            "node": "Créer le brouillon (iCloud)",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Gemini": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Rédiger l'accroche (IA)",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -404,14 +207,14 @@
       "main": [
         [
           {
-            "node": "Marquer « brouillon »",
+            "node": "Noter le brouillon dans le CRM",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Marquer « erreur brouillon »",
+            "node": "Un prospect à la fois",
             "type": "main",
             "index": 0
           }

@@ -3,7 +3,7 @@
 > Un troisième workflow, **Suivi des automatisations clients** (`axion-3-suivi-clients.json`), envoie toutes les 15 minutes
 > l'état des workflows à l'espace client du site. Mise en route : `docs/espace-client.md`.
 
-Deux workflows qui travaillent sur la même feuille Google Sheets :
+Deux workflows de prospection :
 
 1. **Collecte de prospects** (`axion-1-collecte-prospects.json`), lancé à la main.
    Plusieurs métiers et départements en un seul lancement → annuaire officiel des entreprises (SIRENE) →
@@ -11,9 +11,15 @@ Deux workflows qui travaillent sur la même feuille Google Sheets :
    Doctolib, HubSpot, Brevo, WhatsApp, formulaire…) et 1 ou 2 pistes d'automatisation → e-mail générique
    trouvé sur le site (accueil, puis page contact) → une ligne par entreprise dans la feuille.
 2. **Brouillons des e-mails** (`axion-2-envoi-emails.json`), chaque jour ouvré à 9 h 40. **Rien n'est envoyé.**
-   20 prospects « nouveau » au maximum → accroche rédigée par Gemini à partir du métier, des outils repérés et des pistes →
-   e-mail en texte simple déposé dans le dossier **Brouillons** de votre boîte iCloud → statut « brouillon » dans la feuille.
-   Vous relisez et envoyez chaque brouillon vous-même depuis Mail (puis passez la ligne en « envoyé » si vous voulez suivre).
+   Les prospects viennent du **CRM d'axionstudio.fr** (administration, onglet Entreprises) : 20 au maximum, statut « à contacter »,
+   avec une adresse e-mail publiée par l'entreprise et l'e-mail déjà rédigé par les agents de prospection (`docs/prospection-sans-site.md`).
+   Chaque e-mail est déposé dans le dossier **Brouillons** de votre boîte iCloud, puis noté dans la fiche du CRM
+   (historique « Brouillon e-mail créé » et tâche « Relire et envoyer le brouillon e-mail »). Un prospect n'est mis en brouillon qu'une fois.
+   Vous relisez et envoyez chaque brouillon vous-même depuis Mail, puis notez la suite dans le CRM.
+   Accès : le même que le workflow 3, « Espace client Axion (X-Axion-Token) » (Header Auth), et l'accès iCloud (IMAP) ci-dessous.
+   Côté site : `public/api/crm/_crm_brouillons.php`, testé par `python3 scripts/test-crm-brouillons.py`.
+
+La feuille Google Sheets ne sert plus qu'au workflow 1 (collecte).
 
 ## 1. La feuille Google Sheets
 
