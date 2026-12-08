@@ -106,7 +106,14 @@ function crm_br_message(string $a, string $objet, string $texte): string {
 function crm_br_imap_ouvrir(): array {
   $boite = crm_br_boite();
   $pass = (string) (crm_config()['crm_imap_password'] ?? getenv('CRM_IMAP_PASSWORD') ?: '');
-  if ($pass === '') return ['erreur' => "mot de passe de la boîte $boite absent : ajoutez la ligne 'crm_imap_password' dans axion-config.php"];
+  if ($pass === '') {
+    // Aide au diagnostic : le fichier lu et les NOMS des réglages qu'il contient (jamais leurs valeurs)
+    $conf = crm_config();
+    $cles = array_values(array_filter(array_keys($conf), fn($k) => is_string($k) && $k !== '_dir'));
+    $vide = array_key_exists('crm_imap_password', $conf) ? ' (la ligne existe mais sa valeur est vide)' : '';
+    return ['erreur' => "mot de passe de la boîte $boite absent$vide : ajoutez la ligne 'crm_imap_password' dans axion-config.php",
+            'fichier_lu' => isset($conf['_dir']) ? $conf['_dir'] . '/axion-config.php' : 'aucun', 'reglages_trouves' => $cles];
+  }
   $hote = getenv('CRM_IMAP_HOST') ?: 'imap.hostinger.com';
   $port = (int) (getenv('CRM_IMAP_PORT') ?: 993);
   $schema = getenv('CRM_IMAP_SANS_TLS') ? 'tcp' : 'ssl';   // CRM_IMAP_SANS_TLS : uniquement pour les tests locaux
@@ -163,7 +170,7 @@ function crm_br_faire(int $limite): array {
   $bilan = ['crees' => 0, 'erreurs' => [], 'sans_texte' => $a['sans_texte'], 'adresse_differente' => $a['adresse_differente'], 'dossier' => ''];
   if (!$a['prospects']) return $bilan;
   $imap = crm_br_imap_ouvrir();
-  if (isset($imap['erreur'])) return $bilan + ['erreur' => $imap['erreur']];
+  if (isset($imap['erreur'])) return $bilan + $imap;   // erreur (+ aide au diagnostic, sans aucune valeur secrète)
   $bilan['dossier'] = $imap['dossier'];
   foreach ($a['prospects'] as $p) {
     $e = ($imap['deposer'])(crm_br_message($p['email'], $p['objet'], $p['message']));
