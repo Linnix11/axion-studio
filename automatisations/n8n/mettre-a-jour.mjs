@@ -1,9 +1,11 @@
-// Installe ou met à jour les trois workflows Axion dans votre n8n, en gardant vos accès (credentials) et l'adresse de votre feuille.
+// Installe ou met à jour les workflows Axion (1 à 4) dans votre n8n, en gardant vos accès (credentials) et l'adresse de votre feuille.
 // n8n hébergé :  N8N_URL=https://n8n-ic2h.srv2151065.hstgr.cloud node mettre-a-jour.mjs   (n8n du Mac : node mettre-a-jour.mjs)
 // Il faut une clé d'API n8n : dans n8n, Settings → n8n API → Create an API key. Collée une première fois, elle est gardée
 // dans ~/.config/axion/ (une clé par n8n, lisible par vous seul) ; si n8n la refuse, elle est oubliée et redemandée.
 // Pour changer de feuille Google : FEUILLE="<adresse copiée dans le navigateur, avec #gid=…>" node mettre-a-jour.mjs
 // (le numéro gid désigne l'onglet ; sans lui, l'onglet déjà utilisé est gardé)
+// Un seul workflow : SEULEMENT=axion-4-reponses-emails.json node mettre-a-jour.mjs (les autres ne sont pas touchés).
+// Un workflow créé par ce script reste inactif : on l'active dans n8n (interrupteur « Active »).
 import { createInterface } from 'node:readline/promises'
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -11,7 +13,8 @@ import { homedir } from 'node:os'
 
 const N8N = (process.env.N8N_URL || 'http://localhost:5678').replace(/\/$/, '')
 const SOURCE = process.env.AXION_SOURCE || 'https://raw.githubusercontent.com/Linnix11/axion-studio/main/automatisations/n8n/'   // ou un dossier local
-const FICHIERS = ['axion-1-collecte-prospects.json', 'axion-2-envoi-emails.json', 'axion-3-suivi-clients.json']
+const FICHIERS = ['axion-1-collecte-prospects.json', 'axion-2-envoi-emails.json', 'axion-3-suivi-clients.json', 'axion-4-reponses-emails.json']
+  .filter(f => !process.env.SEULEMENT || process.env.SEULEMENT.split(',').map(x => x.trim()).includes(f))
 const FEUILLE = process.env.FEUILLE?.trim()                        // nouvelle feuille (sinon : celle déjà utilisée)
 
 const HOTE = new URL(N8N).hostname
@@ -99,6 +102,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (manquants.length) console.log(`  À compléter dans n8n (accès à choisir) : ${manquants.join(', ')}`)
     // Relecture : ce que n8n a réellement enregistré (pas seulement ce qui a été envoyé)
     const enregistre = await api('GET', `/workflows/${id}`)
+    const acces = enregistre.nodes.filter(n => n.type === 'n8n-nodes-base.httpRequest' && n.parameters?.authentication === 'genericCredentialType')
+      .map(n => `${n.name} → ${Object.values(n.credentials || {}).map(c => c?.name).filter(Boolean).join(', ') || 'AUCUN accès'}`)
+    if (acces.length) console.log(`  Accès des requêtes HTTP : ${acces.join(' ; ')}`)
+    console.log(`  État : ${enregistre.active ? 'actif' : 'inactif'} (id ${id})`)
+    if (!enregistre.nodes.some(n => n.type === 'n8n-nodes-base.googleSheets')) continue
     const ongletsLus = [...new Set(enregistre.nodes.filter(n => n.type === 'n8n-nodes-base.googleSheets').map(n => n.parameters.sheetName?.value))]
     const attendus = [...new Set(corps.nodes.filter(n => n.type === 'n8n-nodes-base.googleSheets').map(n => n.parameters.sheetName?.value))]
     console.log(`  Relu dans n8n : onglet ${ongletsLus.join(', ')} ${String(ongletsLus) === String(attendus) ? '(conforme)' : '⚠ DIFFÉRENT de ce qui a été envoyé'}`)

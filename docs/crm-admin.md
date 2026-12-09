@@ -13,7 +13,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   automatiquement pour chaque client de l'espace client (`client_id`).
 - **API** : `public/api/crm/crm.php?p=/chemin` (GET, POST, PUT, DELETE, JSON), administrateur seulement ; toute écriture porte
   l'en-tête `X-Requested-With: axion`. Routes déclarées par `crm_route($methode, '/chemin/:id', fn($params, $query, $corps) => [...])`
-  dans trois fichiers : `_crm_relation.php`, `_crm_ventes.php`, `_crm_auto.php`. Erreur : `crm_erreur(422, 'Message clair', ['champ' => '…'])`.
+  dans `_crm_relation.php`, `_crm_ventes.php`, `_crm_auto.php`, `_crm_emails.php` et `_crm_reponses.php`. Erreur : `crm_erreur(422, 'Message clair', ['champ' => '…'])`.
   Les fichiers commençant par « _ » sont refusés depuis le web (`public/.htaccess`).
 - **Interface** : `src/pages/EspaceAdmin.jsx` (coquille, onglets, garde l'existant) et `src/pages/admin/*.jsx` (un fichier par écran).
   Navigation par l'adresse : `?vue=entreprises&id=12` (pas de nouvelles adresses : le site est statique). Appels : `crm.get/post/put/del`
@@ -88,10 +88,40 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   L'API Mail ne sait pas créer de brouillon (spec OpenAPI 1.4.0) : la relecture se fait dans l'onglet. Le dépôt de vrais brouillons par IMAP
   (`n8n.php`, action `brouillons`, workflow n8n 2) reste possible avec `'crm_imap_password'`. Tests : `scripts/test-crm-emails.py`.
 
+### Réponses aux e-mails de prospection (`_crm_reponses.php`) : onglet « Réponses »
+- Relève de la boîte de réception (`INBOX`) de `arthur.champagne@axionstudio.fr` par l'API Mail de Hostinger, même jeton que l'envoi
+  (`hostinger_mail_token`) : `POST …/folders/INBOX/messages/search?page=&perPage=100&sort=-uid { since }` depuis la dernière relève complète
+  moins 2 jours (30 jours la première fois), puis pour chaque message d'un prospect connu `GET …/{uid}/source` (en-têtes seulement, 64 Ko au plus)
+  et `GET …/{uid}/text`. **Lecture seule** : aucun appel qui supprime, déplace ou marque un message (`/text` et `/source` ne changent pas `\Seen`).
+  40 messages de prospects lus en détail par relève au plus ; la suite au passage suivant.
+- Déjà traité ? Table `crm_emails_recus` (dossier, uid, message_id ; Message-ID unique) : un message n'est jamais traité deux fois,
+  même par deux relèves simultanées (transaction `BEGIN IMMEDIATE`). Chaque relève est notée dans `crm_releves_emails`.
+- Rattachement : adresse de l'expéditeur = e-mail de la fiche ou d'un contact (sans tenir compte des majuscules), prospects seulement,
+  ceux déjà contactés par e-mail d'abord.
+- Texte lu sans la citation de notre e-mail (lignes « > », « Le … a écrit : », « On … wrote: », « De : », « -----Original Message----- »,
+  trait de soulignés, blocs cités du HTML) et sans notre phrase « répondez STOP ». Un « STOP » présent seulement dans la citation ne compte pas.
+- **STOP** (« STOP » en majuscules, réponse qui commence par « stop », « désinscrire », « ne plus me contacter », « ne m'écrivez plus »,
+  « retirez-moi », « supprimez mon adresse », « unsubscribe »…) : fiche `désinscrit` (l'import ne la change plus jamais), toutes ses tâches
+  ouvertes cochées avec « · annulée (désinscrit par e-mail) », activité « Désinscription demandée par e-mail ».
+- **Autre réponse** : à traiter dans l'onglet, relance J+7 cochée « · annulée (il a répondu) », tâche « Répondre à <Entreprise> » pour le jour
+  même (priorité haute), activité « Réponse reçue à l'e-mail de prospection » avec le texte. Le statut de prospection ne change pas.
+- **Ignorés** (comptés, jamais affichés) : réponses automatiques (`Auto-Submitted` autre que `no`, `X-Autoreply`, `X-Autorespond`,
+  `Precedence: auto_reply/bulk/junk`, avis de non-remise, expéditeur `no-reply`/`mailer-daemon`, objet « Réponse automatique », « Absence »,
+  « Out of office », « Accusé de réception »…), expéditeurs inconnus (rien de leur contenu n'est gardé), prospects déjà désinscrits.
+- Routes : `GET /reponses-prospection` → `{ boite, pret, message, cle_absente, a_traiter, reponses: [{ id, entreprise_id, entreprise,
+  statut_prospection, expediteur, objet, texte, recu_le, statut, traite_le }], desinscriptions, derniere_releve, ignores }` (à traiter d'abord,
+  puis traitées) ; `GET /reponses-prospection/compte` → `{ a_traiter }` (compteur de l'onglet, rappel de l'Accueil) ;
+  `POST /reponses-prospection/relever` (bouton « Vérifier maintenant », 502 avec un message clair si la clé manque ou ne donne pas accès à la boîte) ;
+  `POST /reponses-prospection/:id/traiter` (coche aussi la tâche « Répondre à … ») ; `POST /reponses-prospection/:id/sans-suite`
+  (statut `pas intéressé` sauf si désinscrit, tâches ouvertes annulées, activité).
+- n8n : `n8n.php`, action `reponses` (jeton `X-Axion-Token`) → `{ lus, stop, reponses, ignores, restants, depuis }`, ou 502 `{ erreur }`.
+  Workflow « Axion 4 · Réponses aux e-mails » (`automatisations/n8n/axion-4-reponses-emails.json`), toutes les 15 minutes, créé inactif.
+- Tests : `scripts/test-crm-reponses.py` (fausse API Mail).
+
 ## Écrans (`src/pages/admin/`)
 Onglets de l'administration, dans cet ordre : **Accueil** (journée d'Arthur + l'actuel « À traiter »), **Entreprises** (prospects et clients ;
 la fiche d'un client regroupe la fiche CRM ET tout ce que montrait l'ancienne fiche client : compte de l'espace client, automatisations
-n8n, accès demandés, suppression), **Pipeline**, **Tâches**, **Devis**, **Factures**, **Automatisations** (règles du CRM + workflows n8n :
+n8n, accès demandés, suppression), **Pipeline**, **Tâches**, **E-mails**, **Réponses** (réponses des prospects, avec un compteur ; rappel sur l'Accueil), **Devis**, **Factures**, **Automatisations** (règles du CRM + workflows n8n :
 prospection, sans client, synchronisations), **Paramètres** (facturation, alertes, import des prospects, journal des e-mails, aide n8n).
 Composants de l'ancienne administration déplacés dans `src/pages/admin/n8n.jsx` (exports nommés) : `WorkflowsProspection({ autos })`,
 `WorkflowsSansClient({ orphelins, clients, onChange })`, `Synchros({ synchros, onChange })`, `JournalEmails({ emails })`, `AideN8n()`.

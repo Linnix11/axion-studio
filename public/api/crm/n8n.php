@@ -22,6 +22,11 @@
 // POST {"action":"brouillons","limite":20}
 //   → le site range lui-même ces e-mails dans les Brouillons de arthur.champagne@axionstudio.fr (IMAP Hostinger, mot de passe crm_imap_password) et les note dans le CRM.
 //     Rien n'est envoyé. Réponse : { crees, erreurs: [{id, nom, erreur}], sans_texte, adresse_differente, dossier, erreur? }
+//
+// POST {"action":"reponses"}
+//   → lit les réponses aux e-mails de prospection dans la boîte de réception (API Mail de Hostinger, lecture seule ; workflow n8n 4,
+//     toutes les 15 minutes). « STOP » : fiche désinscrite ; autre réponse : onglet Réponses + tâche. Réponse : { lus, stop, reponses, ignores }
+//     ou 502 { erreur } si la clé d'API manque ou ne donne pas accès à la boîte.
 
 require __DIR__ . '/_crm.php';
 
@@ -126,6 +131,14 @@ if (in_array($action, ['brouillons-a-faire', 'brouillon-cree', 'brouillons'], tr
   }
   $r = crm_br_cree((int) ($d['id'] ?? 0), (string) ($d['objet'] ?? ''));
   reply($r['ok'] ? 200 : 404, $r);
+}
+
+if ($action === 'reponses') {
+  require_once __DIR__ . '/_crm_schema.php';
+  require_once __DIR__ . '/_crm_reponses.php';   // sans crm_route ici : seules les fonctions sont chargées
+  crm_db();
+  $b = crm_rep_relever();
+  reply(isset($b['erreur']) ? 502 : 200, ['ok' => !isset($b['erreur'])] + $b);
 }
 
 reply(400, ['ok' => false, 'error' => 'action']);

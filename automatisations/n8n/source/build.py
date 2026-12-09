@@ -1,5 +1,5 @@
-# Génère les deux workflows n8n (../axion-1-collecte-prospects.json, ../axion-2-envoi-emails.json).
-# Usage : python3 automatisations/n8n/source/build.py   puis   for t in automatisations/n8n/source/*.test.cjs; do node $t; done
+# Génère les workflows n8n 1, 2 et 4 (../axion-1-collecte-prospects.json, ../axion-2-envoi-emails.json, ../axion-4-reponses-emails.json).
+# Usage : python3 automatisations/n8n/source/build.py [fichier.json …]  (sans argument : tous ; le 3 vient de build_suivi.py)   puis   for t in automatisations/n8n/source/*.test.cjs; do node $t; done
 # Les nœuds Code reprennent tels quels extract.js et outils.js (testés à part) ; les pages métier viennent de src/data.js.
 import json, re, subprocess, uuid
 from pathlib import Path
@@ -177,7 +177,24 @@ for a_, b_ in [("Chaque jour ouvré à 9 h 40","Créer les brouillons (site Axio
     link(c, a_, b_)
 wf2 = {"name": "Axion – 2. Brouillons des e-mails de prospection", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
 
-for f, wf in [("axion-1-collecte-prospects.json", wf1), ("axion-2-envoi-emails.json", wf2)]:
+# ───────────────────────── Workflow 4 : réponses aux e-mails de prospection ─────────────────────────
+# Le site lit lui-même la boîte de réception (API Mail de Hostinger, lecture seule) : « STOP » → fiche désinscrite,
+# autre réponse → onglet Réponses de l'administration + tâche « Répondre à … ». n8n ne fait que lancer la relève.
+n, c = [], {}
+n.append(node("Toutes les 15 minutes", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "minutes", "minutesInterval": 15}]}}, [0, 200]))
+n.append(node("Tester maintenant", "n8n-nodes-base.manualTrigger", 1, {}, [0, 400]))
+n.append(node("Lire les réponses (site Axion)", "n8n-nodes-base.httpRequest", 4.2, {
+    "method": "POST", "url": CRM_URL, **API_CRM,
+    "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"reponses"}',
+    "options": {"timeout": 180000}}, [260, 300],
+    notes=f"Lecture seule : rien n'est supprimé, déplacé ni marqué comme lu dans la boîte. Réponse{NB}: lus, stop, reponses, ignores. Erreur 502 si la clé d'API Hostinger manque.", notesInFlow=True))
+for a_, b_ in [("Toutes les 15 minutes","Lire les réponses (site Axion)"),("Tester maintenant","Lire les réponses (site Axion)")]:
+    link(c, a_, b_)
+wf4 = {"name": "Axion 4 · Réponses aux e-mails", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
+
+import sys
+TOUS = [("axion-1-collecte-prospects.json", wf1), ("axion-2-envoi-emails.json", wf2), ("axion-4-reponses-emails.json", wf4)]
+for f, wf in [x for x in TOUS if not sys.argv[1:] or x[0] in sys.argv[1:]]:
     names = {x["name"] for x in wf["nodes"]}
     assert len(names) == len(wf["nodes"]), "noms en double"
     for a, outs in wf["connections"].items():

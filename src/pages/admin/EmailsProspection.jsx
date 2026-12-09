@@ -9,16 +9,16 @@ import { Alert, Field, card, input } from '../../espace/ui'
 import { Actions, EtatChargement, lienFiche, useDonnees, useEnvoi } from './Taches'
 
 /** Ce qu'il faut faire pour brancher la clé d'API Hostinger (affiché tant que l'envoi n'est pas possible). */
-function Branchement({ boite, message }) {
+export function Branchement({ boite, message, titre = 'L’envoi n’est pas encore possible', suite = 'Vous pouvez déjà relire les e-mails ci-dessous.' }) {
   return (
     <Alert tone="info">
-      <p className="font-semibold">L’envoi n’est pas encore possible{message ? ` : ${message}` : '.'}</p>
+      <p className="font-semibold">{titre}{message ? ` : ${message}` : '.'}</p>
       <ol className="mt-2 list-decimal space-y-1 pl-5">
         <li>Dans hPanel, ouvrez <strong>Agentic Mail</strong> puis <strong>API access</strong>, et créez une clé autorisée pour <strong>{boite}</strong>, avec les actions SMTP/IMAP.</li>
         <li>Dans le gestionnaire de fichiers, ouvrez <code>domains/axionstudio.fr/axion-config.php</code> et ajoutez dans le tableau la ligne <code>{"'hostinger_mail_token' => 'la-clé-copiée',"}</code>, puis enregistrez.</li>
         <li>Revenez ici et rechargez la page.</li>
       </ol>
-      <p className="mt-2">Vous pouvez déjà relire les e-mails ci-dessous.</p>
+      {suite && <p className="mt-2">{suite}</p>}
     </Alert>
   )
 }

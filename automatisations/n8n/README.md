@@ -2,6 +2,18 @@
 
 > Un troisième workflow, **Suivi des automatisations clients** (`axion-3-suivi-clients.json`), envoie toutes les 15 minutes
 > l'état des workflows à l'espace client du site. Mise en route : `docs/espace-client.md`.
+>
+> Un quatrième workflow, **Axion 4 · Réponses aux e-mails** (`axion-4-reponses-emails.json`), demande au site toutes les 15 minutes
+> de lire les réponses aux e-mails de prospection (`n8n.php`, action `reponses`). C'est le site qui lit la boîte de
+> arthur.champagne@axionstudio.fr, par l'API Mail de Hostinger, **en lecture seule** (rien n'est supprimé, déplacé ni marqué comme lu) :
+> une réponse « STOP » (ou « désinscrire », « ne plus me contacter »…) passe la fiche du CRM en « désinscrit » et annule ses tâches ;
+> toute autre réponse arrive dans l'onglet **Réponses** de l'administration, avec une tâche « Répondre à … » pour le jour même ;
+> les réponses automatiques et les inconnus sont ignorés. Seul accès n8n : « Espace client Axion (X-Axion-Token) ».
+> Il est créé **inactif** : activez-le dans n8n une fois le site publié. Il faut la clé `hostinger_mail_token` dans `axion-config.php`
+> (la même que pour l'envoi). Installer ou mettre à jour ce seul workflow :
+> `N8N_URL=https://n8n-ic2h.srv2151065.hstgr.cloud SEULEMENT=axion-4-reponses-emails.json node mettre-a-jour.mjs`.
+> Généré par `python3 source/build.py axion-4-reponses-emails.json`. Côté site : `public/api/crm/_crm_reponses.php`,
+> testé par `python3 scripts/test-crm-reponses.py`.
 
 Deux workflows de prospection :
 
@@ -97,8 +109,9 @@ Les workflows appliquent déjà :
 - 20 e-mails par jour au maximum, espacés de 2 à 4 minutes.
 
 À faire de votre côté :
-- **Quand quelqu'un répond « STOP »**, passez sa ligne en `désinscrit` le jour même, et ne la
-  supprimez pas : elle empêche aussi que l'entreprise soit recollectée.
+- **Quand quelqu'un répond « STOP »** à un e-mail envoyé depuis l'administration, le workflow 4 passe sa fiche en `désinscrit`
+  tout seul (vérifiez de temps en temps l'onglet Réponses, rubrique « Désinscriptions récentes »). Pour une ligne de la feuille,
+  passez-la en `désinscrit` le jour même, et ne la supprimez pas : elle empêche aussi que l'entreprise soit recollectée.
 - Le message doit rester en rapport avec le métier de la personne (c'est le cas : automatisation
   de leurs tâches administratives).
 - Ne gardez pas les lignes plus de 3 ans après le dernier contact sans réponse.

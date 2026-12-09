@@ -31,6 +31,7 @@ require __DIR__ . '/_crm_relation.php';
 require __DIR__ . '/_crm_ventes.php';
 require __DIR__ . '/_crm_auto.php';
 require __DIR__ . '/_crm_emails.php';
+require __DIR__ . '/_crm_reponses.php';
 
 $chemin = '/' . trim((string) ($_GET['p'] ?? ''), '/');
 $query = $_GET; unset($query['p']);

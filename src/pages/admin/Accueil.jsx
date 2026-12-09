@@ -38,7 +38,7 @@ function Montant({ titre, valeur, aide, ton = '' }) {
   )
 }
 
-export default function Accueil({ tableau, rechargerTableau }) {
+export default function Accueil({ tableau, rechargerTableau, reponses = 0 }) {
   const { donnees: d, erreur, chargement, recharger } = useDonnees('/tableau-de-bord')
   const [appel, setAppel] = useState(null)
 
@@ -59,7 +59,7 @@ export default function Accueil({ tableau, rechargerTableau }) {
         {d && <p className="mt-1 text-muted">Nous sommes le {date}. {retard.length + jour.length ? `${n(retard.length + jour.length, 'tâche')} à traiter.` : 'Aucune tâche urgente.'}</p>}
       </div>
 
-      {tableau ? <ATraiter data={tableau} onChange={rechargerTableau} /> : null}
+      {tableau ? <ATraiter data={tableau} onChange={rechargerTableau} reponses={reponses} /> : null}
 
       {!d ? <EtatChargement chargement={chargement} erreur={erreur} recharger={recharger} /> : (
         <>
@@ -150,7 +150,7 @@ export default function Accueil({ tableau, rechargerTableau }) {
 /** Fiche CRM d'un client de l'espace client : l'administration retrouve l'entreprise liée (?client=…). */
 const ficheClient = id => `?client=${id}#espace-client`
 
-function ATraiter({ data, onChange }) {
+function ATraiter({ data, onChange, reponses = 0 }) {
   const [etat, setEtat] = useState({})
   const clients = data.clients || []
   const orphelins = (data.non_rattachees || []).filter(a => !estProspection(a))
@@ -166,6 +166,10 @@ function ATraiter({ data, onChange }) {
 
   const items = []
   const now = Date.now() / 1000
+  if (reponses > 0) items.push(
+    <Item key="r" texte={<>{reponses > 1 ? `${reponses} prospects ont répondu` : 'Un prospect a répondu'} à vos e-mails de prospection</>}>
+      <Link to="?vue=reponses" className={petit}>Voir {reponses > 1 ? 'les réponses' : 'la réponse'}</Link>
+    </Item>)
   ;(data.synchros || []).filter(s => now - s.recu_le > SYNC_RETARD).forEach(s => items.push(
     <Item key={`s${s.instance}`} tone="error" texte={<>n8n <b>{s.instance}</b> n’a rien envoyé depuis {depuis(s.recu_le).replace(/^il y a /, '')}{' '}: les états affichés aux clients ne sont plus à jour. Vérifiez que n8n tourne et que le workflow « Axion – Suivi des automatisations clients » est activé.</>}>
       {N8N_URL[s.instance] && <a href={N8N_URL[s.instance]} target="_blank" rel="noopener noreferrer" className={petit}>Ouvrir n8n<span className="sr-only"> (nouvel onglet)</span></a>}

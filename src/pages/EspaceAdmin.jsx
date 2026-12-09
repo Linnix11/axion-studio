@@ -17,12 +17,13 @@ import Impression from './admin/Impression'
 import { Synchros } from './admin/n8n'
 import Parametres from './admin/Parametres'
 import Pipeline from './admin/Pipeline'
+import ReponsesProspection from './admin/ReponsesProspection'
 import Taches, { NouvelleAffaire, NouvelleTache, lienFiche, nomEntreprise } from './admin/Taches'
 
 // Onglets, dans l'ordre de docs/crm-admin.md. La vue est dans l'adresse (?vue=entreprises&id=12) :
 // le bouton Retour du navigateur fonctionne et le site reste statique (une seule page pré-rendue).
 const ONGLETS = [
-  ['accueil', 'Accueil'], ['entreprises', 'Entreprises'], ['pipeline', 'Pipeline'], ['taches', 'Tâches'], ['emails', 'E-mails'],
+  ['accueil', 'Accueil'], ['entreprises', 'Entreprises'], ['pipeline', 'Pipeline'], ['taches', 'Tâches'], ['emails', 'E-mails'], ['reponses', 'Réponses'],
   ['devis', 'Devis'], ['factures', 'Factures'], ['automatisations', 'Automatisations'], ['parametres', 'Paramètres'],
 ]
 
@@ -38,11 +39,15 @@ function Coquille() {
   const [params] = useSearchParams()
   const [data, setData] = useState(null)   // api.admin.tableau() : clients, workflows n8n, synchros, e-mails
   const [error, setError] = useState('')
+  const [reponses, setReponses] = useState(0)   // réponses de prospects à traiter (compteur de l'onglet, rappel de l'Accueil)
 
-  const charger = useCallback(() => api.admin.tableau().then(d => { setData(d); setError('') }).catch(e => {
-    if (e.code === 'auth' || e.code === 'forbidden') navigate('/espace-client/', { replace: true })
-    else setError(messageErreur(e))
-  }), [navigate])
+  const charger = useCallback(() => {
+    crm.get('/reponses-prospection/compte').then(r => setReponses(Number(r.a_traiter) || 0)).catch(() => {})
+    return api.admin.tableau().then(d => { setData(d); setError('') }).catch(e => {
+      if (e.code === 'auth' || e.code === 'forbidden') navigate('/espace-client/', { replace: true })
+      else setError(messageErreur(e))
+    })
+  }, [navigate])
   useEffect(() => {
     charger()
     window.addEventListener('crm:maj', charger)   // une donnée a changé dans un écran du CRM
@@ -61,20 +66,21 @@ function Coquille() {
   const vue = ONGLETS.some(([v]) => v === params.get('vue')) ? params.get('vue') : 'accueil'
   const id = Number(params.get('id')) || null
   const ecran = {
-    accueil: () => <Accueil tableau={data} rechargerTableau={charger} />,
+    accueil: () => <Accueil tableau={data} rechargerTableau={charger} reponses={reponses} />,
     entreprises: () => (id ? <FicheEntreprise key={id} id={id} tableau={data} /> : <Entreprises />),
     pipeline: () => <Pipeline />,
     taches: () => <Taches />,
     emails: () => <EmailsProspection />,
+    reponses: () => <ReponsesProspection />,
     devis: () => (id ? <EditionDevis key={id} /> : <Devis />),
     factures: () => (id ? <EditionFacture key={id} /> : <Factures />),
     automatisations: () => <Automatisations />,
     parametres: () => <Parametres />,
   }[vue]
-  return <Cadre data={data} error={error} charger={charger} logout={logout} vue={vue}>{ecran()}</Cadre>
+  return <Cadre data={data} error={error} charger={charger} logout={logout} vue={vue} compteurs={{ reponses }}>{ecran()}</Cadre>
 }
 
-function Cadre({ data, error, charger, logout, vue, children }) {
+function Cadre({ data, error, charger, logout, vue, compteurs = {}, children }) {
   const actif = useRef(null)
   // Sur téléphone, la barre d'onglets défile : l'onglet ouvert reste visible
   useEffect(() => { actif.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [vue])
@@ -100,7 +106,12 @@ function Cadre({ data, error, charger, logout, vue, children }) {
         <ul className="flex gap-6 whitespace-nowrap">
           {ONGLETS.map(([v, nom]) => (
             <li key={v} className="shrink-0">
-              <Link to={`?vue=${v}`} ref={v === vue ? actif : undefined} className={onglet(v === vue)} aria-current={v === vue ? 'page' : undefined}>{nom}</Link>
+              <Link to={`?vue=${v}`} ref={v === vue ? actif : undefined} className={onglet(v === vue)} aria-current={v === vue ? 'page' : undefined}>
+                {nom}
+                {compteurs[v] > 0 && <span className="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-marker px-1.5 text-xs leading-6 font-semibold text-on-marker">
+                  {compteurs[v]}<span className="sr-only"> à traiter</span>
+                </span>}
+              </Link>
             </li>
           ))}
         </ul>

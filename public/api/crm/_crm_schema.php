@@ -105,6 +105,28 @@ function crm_db(): PDO {
       UNIQUE (automatisation_id, cible)
     );
     CREATE TABLE IF NOT EXISTS crm_parametres (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL DEFAULT '');
+    -- Réponses aux e-mails de prospection (_crm_reponses.php) : chaque message lu dans la boîte, une seule fois
+    CREATE TABLE IF NOT EXISTS crm_emails_recus (
+      id INTEGER PRIMARY KEY,
+      dossier TEXT NOT NULL, uid INTEGER NOT NULL, message_id TEXT NOT NULL DEFAULT '',
+      recu_le TEXT NOT NULL DEFAULT '',
+      categorie TEXT NOT NULL,                         -- reponse | stop | auto | inconnu | ignore
+      entreprise_id INTEGER REFERENCES crm_entreprises(id) ON DELETE SET NULL,
+      expediteur TEXT NOT NULL DEFAULT '', objet TEXT NOT NULL DEFAULT '', texte TEXT NOT NULL DEFAULT '',
+      statut TEXT NOT NULL DEFAULT '',                 -- réponses : à traiter | traité | sans suite
+      tache_id INTEGER REFERENCES crm_taches(id) ON DELETE SET NULL,
+      traite_le TEXT,
+      lu_le TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_crm_emails_recus_uid ON crm_emails_recus(dossier, uid);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_crm_emails_recus_mid ON crm_emails_recus(message_id) WHERE message_id <> '';
+    CREATE INDEX IF NOT EXISTS idx_crm_emails_recus_statut ON crm_emails_recus(categorie, statut);
+    CREATE TABLE IF NOT EXISTS crm_releves_emails (
+      id INTEGER PRIMARY KEY,
+      date TEXT NOT NULL DEFAULT (datetime('now','localtime')), depuis TEXT NOT NULL DEFAULT '',
+      lus INTEGER NOT NULL DEFAULT 0, stop INTEGER NOT NULL DEFAULT 0, reponses INTEGER NOT NULL DEFAULT 0, ignores INTEGER NOT NULL DEFAULT 0,
+      complet INTEGER NOT NULL DEFAULT 1, erreur TEXT NOT NULL DEFAULT ''
+    );
     CREATE INDEX IF NOT EXISTS idx_crm_affaires_etape ON crm_affaires(etape);
     CREATE INDEX IF NOT EXISTS idx_crm_activites ON crm_activites(entreprise_id, date);
     CREATE INDEX IF NOT EXISTS idx_crm_taches ON crm_taches(fait, echeance);

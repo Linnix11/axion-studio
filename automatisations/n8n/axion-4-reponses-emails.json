@@ -1,0 +1,89 @@
+{
+  "name": "Axion 4 · Réponses aux e-mails",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "76131a7a-2173-42c5-aa60-8bdf063b2c92",
+      "name": "Toutes les 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e9294480-d00b-48d9-961f-fd1ede2999e3",
+      "name": "Tester maintenant",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://axionstudio.fr/api/crm/n8n.php",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"action\":\"reponses\"}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "3eb57c07-42e4-409a-881c-13590363dd21",
+      "name": "Lire les réponses (site Axion)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        300
+      ],
+      "notes": "Lecture seule : rien n'est supprimé, déplacé ni marqué comme lu dans la boîte. Réponse : lus, stop, reponses, ignores. Erreur 502 si la clé d'API Hostinger manque.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Toutes les 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Lire les réponses (site Axion)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tester maintenant": {
+      "main": [
+        [
+          {
+            "node": "Lire les réponses (site Axion)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
