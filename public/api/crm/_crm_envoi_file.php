@@ -1,7 +1,7 @@
 <?php
 // File d'envoi espacé des e-mails de prospection (onglet « E-mails » : « Envoyer les e-mails sélectionnés »).
 // Jamais de rafale : chaque passage envoie UN e-mail au plus, et seulement si
-//   - on est un jour ouvré (lundi à vendredi, hors jours fériés français) entre 9 h et 18 h, heure de Paris ;
+//   - on est un jour ouvré (lundi à vendredi, hors jours fériés français) entre 8 h et 20 h, heure de Paris ;
 //   - l'écart tiré au hasard depuis le dernier envoi est écoulé (Paramètres, « ecart_minutes », 2 par défaut, de 70 % à 130 %,
 //     1 minute au moins ; n8n passant toutes les 2 minutes, l'écart réel n'est jamais plus court que 2 minutes onglet fermé) ;
 //   - le plafond du jour (Paramètres du CRM, « emails_par_jour », 30 par défaut, 60 au plus) n'est pas atteint ;
@@ -24,8 +24,8 @@ const CRM_EF_N8N_MINUTES = 2;          // n8n passe toutes les 2 minutes : ongle
 const CRM_EF_AUTO_JOURS = 2;           // envoi automatique : pas plus en file que ce que le plafond permet d'envoyer en 2 jours ouvrés
 const CRM_EF_AUTO_MAX = 2000;          // prospects examinés au plus par passage de l'envoi automatique
 const CRM_EF_AUTO_COUPE = 'Envoi automatique coupé : pas parti.';
-const CRM_EF_HEURE_DEBUT = 9;
-const CRM_EF_HEURE_FIN = 18;
+const CRM_EF_HEURE_DEBUT = 8;
+const CRM_EF_HEURE_FIN = 20;
 const CRM_EF_ECHECS_PAUSE = 3;         // refus de Hostinger d'affilée avant la pause
 const CRM_EF_N8N_RETARD = 1800;        // n8n silencieux depuis 30 minutes : signalé dans l'onglet
 const CRM_EF_MAX_SELECTION = 200;
@@ -63,7 +63,7 @@ function crm_ef_ferie(DateTimeImmutable $d): bool {
 
 function crm_ef_jour_ouvre(DateTimeImmutable $d): bool { return (int) $d->format('N') <= 5 && !crm_ef_ferie($d); }
 
-/** Premier instant où un envoi est permis à partir de $t : $t lui-même s'il tombe un jour ouvré entre 9 h et 18 h. */
+/** Premier instant où un envoi est permis à partir de $t : $t lui-même s'il tombe un jour ouvré entre 8 h et 20 h. */
 function crm_ef_creneau(int $t): int {
   $d = crm_ef_date($t);
   for ($n = 0; $n < 30; $n++) {
@@ -334,7 +334,7 @@ function crm_ef_mettre_en_file(array $corps): array {
   $n = count($acceptes);
   $resume = $n === 0 ? 'Aucun e-mail ne peut être mis en file.'
     : ($n === 1 ? '1 e-mail, qui partira ' . crm_ef_quand($debut, $maintenant) . '.'
-    : "$n e-mails, un " . (crm_ef_ecart_minutes() === 1 ? "par minute" : "toutes les " . crm_ef_ecart_minutes() . " minutes") . " environ, $parJour par jour au plus, du lundi au vendredi de 9 h à 18 h : "
+    : "$n e-mails, un " . (crm_ef_ecart_minutes() === 1 ? "par minute" : "toutes les " . crm_ef_ecart_minutes() . " minutes") . " environ, $parJour par jour au plus, du lundi au vendredi de 8 h à 20 h : "
       . 'le premier partira ' . crm_ef_quand($debut, $maintenant) . ', les derniers '
       . (crm_ef_jour($fin)[0] === crm_ef_jour($maintenant)[0] ? crm_ef_quand($fin, $maintenant) : crm_ef_jour_texte($fin, $maintenant)) . '.'
       . crm_ef_note_n8n());
@@ -538,7 +538,7 @@ function crm_ef_passage(string $source = 'onglet'): array {
   if (!(int) $pdo->query("SELECT COUNT(*) FROM crm_envois_file WHERE statut = 'en_attente'")->fetchColumn()) return $r('vide', 'Aucun e-mail en attente.');
   crm_ef_planifier();
   if (!crm_ef_dans_horaires($maintenant))
-    return $r('hors_horaires', 'Hors des heures d’envoi (du lundi au vendredi, de 9 h à 18 h) : reprise ' . crm_ef_quand(crm_ef_creneau($maintenant), $maintenant) . '.');
+    return $r('hors_horaires', 'Hors des heures d’envoi (du lundi au vendredi, de 8 h à 20 h) : reprise ' . crm_ef_quand(crm_ef_creneau($maintenant), $maintenant) . '.');
   if (crm_ef_envoyes_jour($maintenant) >= crm_ef_par_jour()) return $r('plafond', 'Plafond du jour atteint (' . crm_ef_par_jour() . ' e-mails) : la suite partira le prochain jour ouvré.');
 
   // Réservation d'un seul élément, à l'abri d'un passage simultané (n8n et l'onglet en même temps)

@@ -7,7 +7,7 @@
 > « Axion 4 · Réponses aux e-mails ») fait deux choses :
 > - **toutes les 2 minutes**, il demande au site d'envoyer **au plus un** e-mail de la file d'envoi (`n8n.php`, action `envoi-file`) :
 >   les e-mails cochés dans l'onglet **E-mails** de l'administration partent un par un, du lundi au vendredi (hors jours fériés)
->   de 9 h à 18 h, à l'écart réglé (2 minutes par défaut) après le précédent, sans dépasser le plafond du jour (Paramètres du CRM, 30 par défaut).
+>   de 8 h à 20 h, à l'écart réglé (2 minutes par défaut) après le précédent, sans dépasser le plafond du jour (Paramètres du CRM, 30 par défaut).
 >   En dehors de ces moments, le site ne fait rien. Si Hostinger refuse 3 fois de suite, la file se met en pause (bouton
 >   « Reprendre l'envoi » dans l'onglet). Tant que l'onglet E-mails est ouvert, il fait aussi avancer la file (secours) ;
 >   il signale quand n8n n'est pas passé depuis 30 minutes ;
@@ -115,7 +115,7 @@ Après l'import, ouvrez chaque nœud marqué d'un triangle et choisissez l'accè
 Les workflows appliquent déjà :
 - les entreprises qui ont refusé la prospection commerciale dans l'annuaire SIRENE sont écartées ;
 - l'e-mail dit qui écrit, d'où vient l'adresse, et comment ne plus être contacté (répondre « STOP ») ;
-- e-mails envoyés depuis l'administration : un toutes les 2 minutes environ, en semaine de 9 h à 18 h, 30 par jour au plus au début
+- e-mails envoyés depuis l'administration : un toutes les 2 minutes environ, en semaine de 8 h à 20 h, 30 par jour au plus au début
   (réglable dans les Paramètres du CRM, 40 au maximum : montez à 25 à 30 après deux semaines sans souci) ; jamais deux e-mails à
   la même adresse ; objets en majuscules ou avec « gratuit », « urgent », « !!! », « € », « promo » et messages de plus de 2 liens refusés.
 

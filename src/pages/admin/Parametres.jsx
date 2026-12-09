@@ -37,7 +37,7 @@ export const CHAMPS_PARAMETRES = [
   { groupe: 'Alertes et n8n', cle: 'resume_quotidien', libelle: 'Résumé quotidien par e-mail', choix: ['oui', 'non'], defaut: 'oui',
     aide: '« oui » : chaque matin vers 8 h, un e-mail avec les tâches du jour, les retards et les devis en attente.' },
   { groupe: 'E-mails de prospection', cle: 'emails_par_jour', libelle: 'E-mails envoyés par jour, au plus', type: 'number', defaut: '30',
-    aide: 'Pour l’envoi des e-mails de l’onglet E-mails, en semaine de 9\u00a0h à 18\u00a0h. Au-delà de 40 par jour avec une boîte récente, le risque d’être classé comme spam augmente. Maximum 60.' },
+    aide: 'Pour l’envoi des e-mails de l’onglet E-mails, en semaine de 8\u00a0h à 20\u00a0h. Au-delà de 40 par jour avec une boîte récente, le risque d’être classé comme spam augmente. Maximum 60.' },
   { groupe: 'E-mails de prospection', cle: 'ecart_minutes', libelle: 'Minutes entre deux e-mails', type: 'number', defaut: '2',
     aide: 'De 1 à 60 minutes\u202f; l’écart réel varie un peu (de 70\u00a0% à 130\u00a0%). n8n passe toutes les 2 minutes\u202f: en dessous de 2, il part un e-mail toutes les 2 minutes au plus vite.' },
   { groupe: 'E-mails de prospection', cle: 'envoi_auto', libelle: 'Envoi automatique des e-mails de prospection', choix: ['non', 'oui'], defaut: 'non', large: true,

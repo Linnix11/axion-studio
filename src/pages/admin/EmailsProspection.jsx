@@ -1,7 +1,7 @@
 // E-mails de prospection : les e-mails rédigés par les agents, à relire (et corriger) puis à envoyer d'un clic,
 // depuis la boîte d'Arthur, par l'API Mail de Hostinger. Un seul e-mail par entreprise et par adresse.
 // Envoi groupé : les e-mails cochés entrent dans une file d'envoi espacé (écart et plafond par jour réglables dans les Paramètres,
-// jours ouvrés de 9 h à 18 h), traitée par n8n toutes les 2 minutes et, en secours, par cet onglet tant qu'il est ouvert.
+// jours ouvrés de 8 h à 20 h), traitée par n8n toutes les 2 minutes et, en secours, par cet onglet tant qu'il est ouvert.
 // Envoi automatique (Paramètres, non par défaut) : les e-mails prêts entrent seuls dans la file, sans relecture ; bouton pour le couper ici.
 // Serveur : public/api/crm/_crm_emails.php, _crm_brouillons.php et _crm_envoi_file.php.
 import { useEffect, useRef, useState } from 'react'
@@ -161,7 +161,7 @@ function FileEnvoi({ f }) {
       </div>
       <p className="mt-1 mb-4 text-sm text-muted">
         Un e-mail {f.ecart_minutes === 1 ? 'par minute' : `toutes les ${f.ecart_minutes}${NB}minutes`} environ (l’écart varie un peu pour paraître naturel), {f.par_jour} par jour au plus,
-        du lundi au vendredi de 9{NB}h à 18{NB}h.
+        du lundi au vendredi de 8{NB}h à 20{NB}h.
         {f.ecart_minutes < f.n8n_minutes && ` Avec n8n, un e-mail toutes les ${f.n8n_minutes}${NB}minutes au plus vite.`}
         {' '}Le rythme et le nombre par jour se règlent dans les <Link to={LIEN_REGLAGE} className="text-pen underline">Paramètres</Link>.
       </p>

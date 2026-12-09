@@ -179,7 +179,7 @@ wf2 = {"name": "Axion – 2. Brouillons des e-mails de prospection", "nodes": n,
 
 # ───────────────────────── Workflow 4 : e-mails de prospection (envoi espacé et réponses) ─────────────────────────
 # Toutes les 2 minutes : un passage de la file d'envoi (n8n.php, action « envoi-file ») ; le site envoie AU PLUS un e-mail, et seulement
-# un jour ouvré entre 9 h et 18 h, à l'écart réglé dans les Paramètres après le précédent, sous le plafond du jour (sinon il ne fait rien).
+# un jour ouvré entre 8 h et 20 h, à l'écart réglé dans les Paramètres après le précédent, sous le plafond du jour (sinon il ne fait rien).
 # Toutes les 15 minutes : le site lit lui-même la boîte de réception (API Mail de Hostinger, lecture seule) : « STOP » → fiche
 # désinscrite, autre réponse → onglet Réponses de l'administration + tâche « Répondre à … ». n8n ne fait que lancer ces passages.
 n, c = [], {}
@@ -190,7 +190,7 @@ n.append(node("Envoyer un e-mail de la file (site Axion)", "n8n-nodes-base.httpR
     "method": "POST", "url": CRM_URL, **API_CRM,
     "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"envoi-file"}',
     "options": {"timeout": 60000}}, [300, 100],
-    notes=f"Au plus UN e-mail par passage, en semaine de 9 h à 18 h, à l'écart réglé dans les Paramètres après le précédent, sous le plafond du jour. Réponse{NB}: etat, message, envoye.", notesInFlow=True))
+    notes=f"Au plus UN e-mail par passage, en semaine de 8 h à 20 h, à l'écart réglé dans les Paramètres après le précédent, sous le plafond du jour. Réponse{NB}: etat, message, envoye.", notesInFlow=True))
 n.append(node("Lire les réponses (site Axion)", "n8n-nodes-base.httpRequest", 4.2, {
     "method": "POST", "url": CRM_URL, **API_CRM,
     "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"reponses"}',

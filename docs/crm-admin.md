@@ -105,7 +105,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   avec un `index.html`), adresse déjà en file / déjà contactée / présente deux fois dans la sélection (jamais deux e-mails à la même adresse,
   même si deux fiches la partagent).
 - **Passage** (`crm_ef_passage()`) : au plus UN e-mail, et seulement si : pas en pause ; jour ouvré (lundi à vendredi, hors jours fériés
-  français, Pâques compris) entre 9 h et 18 h, heure de Paris ; écart depuis le dernier envoi écoulé (`ecart_minutes`, 2 par défaut, tiré
+  français, Pâques compris) entre 8 h et 20 h, heure de Paris ; écart depuis le dernier envoi écoulé (`ecart_minutes`, 2 par défaut, tiré
   au hasard entre 70 % et 130 %, jamais moins d'une minute ; n8n passant toutes les 2 minutes, onglet fermé l'écart réel n'est jamais plus court
   que 2 minutes, ce que l'onglet et le résumé disent quand l'écart réglé est plus court) ; plafond du jour (`emails_par_jour`, envois à la main
   compris) pas atteint ; heure prévue passée. L'élément est réservé

@@ -60,7 +60,7 @@ threading.Thread(target=api_srv.serve_forever, daemon=True).start()
 with socket.socket() as s_:
     s_.bind(('127.0.0.1', 0)); PORT = s_.getsockname()[1]
 B = f'http://127.0.0.1:{PORT}/api/crm'
-regler(2026, 12, 14, 8, 0)   # lundi 14 décembre 2026, 8 h (heure de Paris)
+regler(2026, 12, 14, 7, 0)   # lundi 14 décembre 2026, 7 h (heure de Paris)
 env = dict(os.environ, CRM_DB=DBF, CRM_MAIL_LOG=os.path.join(T, 'mails.txt'), CRM_MAIL_JOURNAL=os.path.join(T, 'journal.log'),
            CRM_SITE_URL=f'http://localhost:{PORT}', CRM_N8N_TOKEN=TOK, TMPDIR=T, CRM_HORLOGE_FICHIER=HORLOGE,
            CRM_MAIL_API_URL=f'http://127.0.0.1:{api_srv.server_address[1]}', HOSTINGER_MAIL_TOKEN=CLE)
@@ -206,21 +206,21 @@ try:
 
     s, r = crm('GET', '/envoi-file')
     check('vue : 11 en attente, plafond 3, 0 envoyé', len(r.get('en_attente', [])) == 11 and r.get('par_jour') == 3 and r.get('envoyes_aujourdhui') == 0, r)
-    check('vue : heure prévue lisible (aujourd’hui vers 9 h)', r['en_attente'][0]['prevu_texte'] == 'aujourd’hui vers 9 h', r['en_attente'][0])
-    check('vue : hors des heures, reprise indiquée', r.get('horaires') is False and r.get('reprise') == 'aujourd’hui vers 9 h', r.get('reprise'))
+    check('vue : heure prévue lisible (aujourd’hui vers 8 h)', r['en_attente'][0]['prevu_texte'] == 'aujourd’hui vers 8 h', r['en_attente'][0])
+    check('vue : hors des heures, reprise indiquée', r.get('horaires') is False and r.get('reprise') == 'aujourd’hui vers 8 h', r.get('reprise'))
     check('vue : n8n jamais passé = en retard', r.get('n8n_en_retard') is True, r.get('n8n_dernier'))
 
     # Heures et jours
     e, n, r = passage()
-    check('8 h : hors des heures, rien envoyé', e == 'hors_horaires' and n == 0, r)
+    check('7 h : hors des heures, rien envoyé', e == 'hors_horaires' and n == 0, r)
     s, r = crm('GET', '/envoi-file')
     check('n8n vient de passer : plus en retard', r.get('n8n_en_retard') is False, r)
     regler(2026, 12, 13, 11, 0)   # dimanche
     e, n, r = passage()
     check('dimanche : rien envoyé', e == 'hors_horaires' and n == 0, r)
-    regler(2026, 12, 14, 18, 0)   # lundi 18 h
+    regler(2026, 12, 14, 20, 0)   # lundi 20 h
     e, n, r = passage()
-    check('18 h : rien envoyé', e == 'hors_horaires' and n == 0, r)
+    check('20 h : rien envoyé', e == 'hors_horaires' and n == 0, r)
 
     # Un seul envoi par passage, puis l'écart réglé : 8 minutes, tiré entre 5 min 36 et 10 min 24.
     crm('PUT', '/parametres', {'emails_par_jour': '40'})
@@ -261,7 +261,7 @@ try:
     check('plafond de 3 atteint : rien', e == 'plafond' and n == 0, r)
     s, v = crm('GET', '/envoi-file')
     check('vue : 3 envoyés aujourd’hui sur 3', v.get('envoyes_aujourdhui') == 3 and len(v.get('envoyes', [])) == 3, v.get('envoyes_aujourdhui'))
-    check('vue : le suivant prévu demain', v['en_attente'][0]['prevu_texte'].startswith('demain vers 9'), v['en_attente'][0])
+    check('vue : le suivant prévu demain', v['en_attente'][0]['prevu_texte'].startswith('demain vers 8'), v['en_attente'][0])
 
     # Annulation
     s, r = crm('POST', f"/envoi-file/{v['en_attente'][0]['id']}/annuler")
