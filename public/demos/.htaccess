@@ -1,0 +1,7 @@
+# Démos : feuilles de style et scripts sans nom versionné, donc revalidés à chaque visite
+# (remplace la règle « un an en cache » du dossier parent, faite pour les fichiers du site principal)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
