@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Seuil · Agence immobilière à Soisy-sous-Montmorency · Démo Axion Studio</title>
+  <title data-perso="titre_page">Seuil · Agence immobilière à Soisy-sous-Montmorency · Démo Axion Studio</title>
   <meta name="description" content="Seuil, agence immobilière indépendante à Soisy-sous-Montmorency, spécialisée dans les maisons de caractère du Val-d’Oise. Site de démonstration réalisé par Axion Studio.">
   <meta name="theme-color" content="#ece6db">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,34 +18,36 @@
   </script>
   <link rel="preload" href="atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../_lib/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261209b">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <link rel="stylesheet" href="style.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/perso.css?v=20261210">
   <script src="../_lib/gsap.min.js" defer></script>
   <script src="../_lib/ScrollTrigger.min.js" defer></script>
   <script src="../_lib/SplitText.min.js" defer></script>
   <script src="../_lib/lenis.min.js" defer></script>
-  <script type="module" src="main.js?v=20261209b"></script>
+  <script src="../_lib/perso.js?v=20261210" defer></script>
+  <script type="module" src="main.js?v=20261210"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
-    <a class="top__logo" href="#accueil" aria-label="Seuil, retour en haut de page">
+    <a class="top__logo" href="#accueil" aria-label="Seuil, retour en haut de page" data-perso-aria="{nom}, retour en haut de page">
       <svg viewBox="0 0 28 32" width="22" height="25" aria-hidden="true"><path d="M3 31V13a11 11 0 0 1 22 0v18" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M0 31h28" stroke="currentColor" stroke-width="2.4"/></svg>
-      <span>Seuil</span>
+      <span data-perso="entreprise.nom">Seuil</span>
     </a>
     <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-sortie" href="/realisations">Quitter la démo</a></p>
     <nav aria-label="Navigation principale">
       <ul class="top__nav" id="menu">
         <li><a href="#approche">Approche</a></li>
         <li><a href="#biens">Biens</a></li>
-        <li><a href="#vendre">Vendre</a></li>
+        <li><a href="#vendre" data-perso-remplacer="Services">Vendre</a></li>
         <li><a href="#honoraires">Honoraires</a></li>
-        <li class="top__tel-li"><a class="top__tel" href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a></li>
-        <li><a class="top__cta" href="#demande">Demander une visite</a></li>
+        <li class="top__tel-li" data-perso-tel-bloc><a class="top__tel" href="tel:+33199002930" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a></li>
+        <li><a class="top__cta" href="#demande" data-perso="cta">Demander une visite</a></li>
       </ul>
     </nav>
-    <a class="top__call" href="tel:+33199002930" aria-label="Appeler l’agence au 01 99 00 29 30">
+    <a class="top__call" href="tel:+33199002930" aria-label="Appeler l’agence au 01 99 00 29 30" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>
@@ -63,15 +65,15 @@
         <img src="photo-1.webp" alt="Façade en pierre d’une maison ancienne couverte de lierre, porte d’entrée en plein cintre" width="896" height="512" fetchpriority="high" decoding="async">
       </figure>
       <div class="hero__stage">
-        <p class="hero__kicker">Agence indépendante &middot; maisons de caractère &middot; Val-d’Oise</p>
-        <h1 id="hero-titre" class="hero__title">
+        <p class="hero__kicker" data-perso="hero.surtitre">Agence indépendante &middot; maisons de caractère &middot; Val-d’Oise</p>
+        <h1 id="hero-titre" class="hero__title" data-perso="hero.titre" data-perso-mots="hw__in" data-perso-ligne="hw">
           <span class="hw hw--1"><span class="hw__in">Passer</span></span>
           <span class="hw hw--2"><span class="hw__in">le</span></span>
           <span class="hw hw--3"><span class="hw__in">seuil</span></span>
         </h1>
-        <p class="hero__lede">Longères, maisons de maître, anciens ateliers&nbsp;: nous accompagnons peu de biens à la fois, et chacun jusqu’au bout.</p>
+        <p class="hero__lede" data-perso="hero.texte">Longères, maisons de maître, anciens ateliers&nbsp;: nous accompagnons peu de biens à la fois, et chacun jusqu’au bout.</p>
         <div class="hero__actions">
-          <a class="btn" href="#demande">Demander une visite</a>
+          <a class="btn" href="#demande" data-perso="cta">Demander une visite</a>
           <a class="btn btn--ghost" href="#biens">Voir les biens à vendre</a>
         </div>
       </div>
@@ -81,11 +83,11 @@
     <!-- Approche -->
     <section class="approach" id="approche" aria-labelledby="approche-titre">
       <p class="eyebrow">01 &middot; L’approche</p>
-      <h2 id="approche-titre" class="approach__statement">Peu de biens, bien suivis. Une maison ancienne demande du temps&nbsp;: comprendre ses murs, sa toiture, ce qui a été refait et quand, avant de la faire visiter.</h2>
-      <ul class="pledges">
-        <li class="pledge">
-          <span class="pledge__num">Peu de biens à la fois</span>
-          <span class="pledge__label">pour garder du temps pour chacun, de l’estimation à la vente.</span>
+      <h2 id="approche-titre" class="approach__statement" data-perso-remplacer="{nom}, {metier_min} à {commune} et alentours.">Peu de biens, bien suivis. Une maison ancienne demande du temps&nbsp;: comprendre ses murs, sa toiture, ce qui a été refait et quand, avant de la faire visiter.</h2>
+      <ul class="pledges" data-perso-liste="atouts">
+        <li class="pledge" data-perso-modele>
+          <span class="pledge__num" data-perso-champ>Peu de biens à la fois</span>
+          <span class="pledge__label" data-perso-masquer>pour garder du temps pour chacun, de l’estimation à la vente.</span>
         </li>
         <li class="pledge">
           <span class="pledge__num">Un seul interlocuteur</span>
@@ -96,14 +98,14 @@
           <span class="pledge__label">après chaque visite, transmis sans attendre la semaine suivante.</span>
         </li>
       </ul>
-      <div class="agent">
+      <div class="agent" data-perso-masquer>
         <p class="agent__nom">Hélène Vardaillon</p>
         <p class="agent__texte">Fondatrice de l’agence, à Soisy-sous-Montmorency depuis 2012. Ancienne négociatrice en Vexin, elle ne suit pas plus de quinze mandats à la fois et fait elle-même chaque visite.</p>
       </div>
     </section>
 
     <!-- Scène 3D -->
-    <section class="build" id="maison" aria-labelledby="build-titre">
+    <section class="build" id="maison" aria-labelledby="build-titre" data-perso-bloc>
       <div class="build__sticky">
         <div class="build__canvas" aria-hidden="true">
           <canvas class="build__gl"></canvas>
@@ -118,10 +120,10 @@
           </svg>
         </div>
         <div class="build__text">
-          <p class="eyebrow">02 &middot; Comprendre une maison</p>
-          <h2 id="build-titre" class="build__title">Pièce par pièce</h2>
-          <ol class="build__steps">
-            <li class="step is-on"><strong>Les fondations</strong> Le terrain, l’orientation, ce qui a été fait et quand.</li>
+          <p class="eyebrow" data-perso-remplacer="02 · Comment ça se passe">02 &middot; Comprendre une maison</p>
+          <h2 id="build-titre" class="build__title" data-perso-remplacer="Étape par étape">Pièce par pièce</h2>
+          <ol class="build__steps" data-perso-liste="etapes">
+            <li class="step is-on" data-perso-modele><strong data-perso-champ="titre">Les fondations</strong> <bdi data-perso-champ="texte">Le terrain, l’orientation, ce qui a été fait et quand.</bdi></li>
             <li class="step"><strong>Les murs</strong> Pierre, chaux, épaisseurs&nbsp;: ce qui fait le caractère et ce qui demande de l’entretien.</li>
             <li class="step"><strong>Le toit</strong> Charpente, couverture, combles&nbsp;: nous posons les questions qu’un acheteur posera.</li>
             <li class="step"><strong>La lumière</strong> Les ouvertures, la course du soleil, l’heure où chaque pièce est la plus belle. C’est à cette heure-là que nous faisons visiter.</li>
@@ -135,14 +137,14 @@
       <div class="homes__head">
         <p class="eyebrow">03 &middot; Les biens</p>
         <h2 id="biens-titre" class="h2">À vendre en ce moment</h2>
-        <p class="homes__intro">Prix honoraires inclus, à la charge du vendeur. Visites sur rendez-vous, y compris le samedi.</p>
+        <p class="homes__intro" data-perso-remplacer="Vos biens à vendre, avec photos et diagnostics, apparaîtront ici.">Prix honoraires inclus, à la charge du vendeur. Visites sur rendez-vous, y compris le samedi.</p>
       </div>
-      <ul class="cards">
+      <ul class="cards" data-perso-masquer>
         <li class="card">
           <article>
             <div class="card__visual">
               <span class="badge">Exclusivité</span>
-              <img src="img-1.webp" alt="La longère des Aulnes : façade en pierre, toit d’ardoise à lucarnes, dépendance attenante, grande pelouse" width="896" height="512" loading="lazy" decoding="async">
+              <img src="img-1.webp" data-perso-alt="Maison en pierre avec jardin" alt="La longère des Aulnes : façade en pierre, toit d’ardoise à lucarnes, dépendance attenante, grande pelouse" width="896" height="512" loading="lazy" decoding="async">
             </div>
             <div class="card__body">
               <h3 class="card__title">La longère des Aulnes</h3>
@@ -158,7 +160,7 @@
           <article>
             <div class="card__visual">
               <span class="badge">Nouveauté</span>
-              <img src="img-3.webp" alt="La maison de l’Écluse : hall d’entrée aux boiseries moulurées, porte cintrée vitrée, parquet en point de Hongrie, hautes fenêtres" width="704" height="512" loading="lazy" decoding="async">
+              <img src="img-3.webp" data-perso-alt="Hall d’entrée d’une maison ancienne" alt="La maison de l’Écluse : hall d’entrée aux boiseries moulurées, porte cintrée vitrée, parquet en point de Hongrie, hautes fenêtres" width="704" height="512" loading="lazy" decoding="async">
             </div>
             <div class="card__body">
               <h3 class="card__title">La maison de l’Écluse</h3>
@@ -174,7 +176,7 @@
           <article>
             <div class="card__visual">
               <span class="badge">Nouveau prix</span>
-              <img src="img-2.webp" alt="L’atelier aux grandes baies : charpente apparente, grandes baies vitrées à châssis noirs, sol en béton ciré, séjour ouvert avec canapés et table" width="704" height="512" loading="lazy" decoding="async">
+              <img src="img-2.webp" data-perso-alt="Séjour ouvert sous charpente apparente" alt="L’atelier aux grandes baies : charpente apparente, grandes baies vitrées à châssis noirs, sol en béton ciré, séjour ouvert avec canapés et table" width="704" height="512" loading="lazy" decoding="async">
             </div>
             <div class="card__body">
               <h3 class="card__title">L’atelier aux grandes baies</h3>
@@ -187,7 +189,7 @@
           </article>
         </li>
       </ul>
-      <p class="homes__risques">Les informations sur les risques auxquels ces biens sont exposés sont disponibles sur le site Géorisques&nbsp;: georisques.gouv.fr.</p>
+      <p class="homes__risques" data-perso-masquer>Les informations sur les risques auxquels ces biens sont exposés sont disponibles sur le site Géorisques&nbsp;: georisques.gouv.fr.</p>
     </section>
 
     <!-- Mots qui glissent -->
@@ -199,14 +201,14 @@
     <!-- Vendre -->
     <section class="sell" id="vendre" aria-labelledby="vendre-titre">
       <div class="sell__head">
-        <p class="eyebrow">04 &middot; Vendre avec Seuil</p>
-        <h2 id="vendre-titre" class="h2">Comment se passe une vente</h2>
+        <p class="eyebrow" data-perso-remplacer="04 · Nos services">04 &middot; Vendre avec Seuil</p>
+        <h2 id="vendre-titre" class="h2" data-perso-remplacer="Nos prestations à {commune} et alentours">Comment se passe une vente</h2>
       </div>
-      <ol class="sell__steps">
-        <li class="sstep">
-          <span class="sstep__n">I</span>
-          <h3>L’estimation</h3>
-          <p>Une visite complète, sans se presser, puis une estimation écrite et argumentée&nbsp;: les atouts, les points à anticiper, les ventes comparables du secteur.</p>
+      <ol class="sell__steps" data-perso-liste="prestations">
+        <li class="sstep" data-perso-modele>
+          <span class="sstep__n" data-perso-champ="numero">I</span>
+          <h3 data-perso-champ="titre">L’estimation</h3>
+          <p data-perso-champ="texte">Une visite complète, sans se presser, puis une estimation écrite et argumentée&nbsp;: les atouts, les points à anticiper, les ventes comparables du secteur.</p>
         </li>
         <li class="sstep">
           <span class="sstep__n">II</span>
@@ -220,7 +222,7 @@
         </li>
       </ol>
 
-      <div class="sold">
+      <div class="sold" data-perso-masquer>
         <h3 class="sold__titre">Vendus récemment</h3>
         <ul class="sold__liste">
           <li><strong>Maison meulière, 7 pièces</strong><span>Saint-Prix · vendue en avril 2026, en 6 semaines</span></li>
@@ -231,7 +233,7 @@
     </section>
 
     <!-- Honoraires -->
-    <section class="fees" id="honoraires" aria-labelledby="honoraires-titre">
+    <section class="fees" id="honoraires" data-perso-masquer aria-labelledby="honoraires-titre">
       <div class="fees__head">
         <p class="eyebrow">05 &middot; Honoraires</p>
         <h2 id="honoraires-titre" class="h2">Barème d’honoraires</h2>
@@ -250,7 +252,7 @@
     </section>
 
     <!-- Avis -->
-    <section class="reviews" aria-labelledby="avis-titre">
+    <section class="reviews" aria-labelledby="avis-titre" data-perso-masquer>
       <p class="eyebrow">06 &middot; Ils ont passé le seuil</p>
       <h2 id="avis-titre" class="h2">Vendeurs et acheteurs racontent</h2>
       <ul class="reviews__list">
@@ -274,10 +276,17 @@
     <!-- Demande -->
     <section class="ask" id="demande" aria-labelledby="demande-titre">
       <div class="ask__intro">
-        <p class="eyebrow">07 &middot; Prendre rendez-vous</p>
+        <p class="eyebrow" data-perso-remplacer="05 · Prendre rendez-vous">07 &middot; Prendre rendez-vous</p>
         <h2 id="demande-titre" class="h2">Demander une visite ou une estimation</h2>
-        <p>Dites-nous ce que vous cherchez et quand vous êtes disponible. Nous revenons vers vous avec un créneau précis, dans la journée ouvrée.</p>
-        <p class="ask__tel">Ou appelez l’agence au <a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a>, du mardi au samedi.</p>
+        <p data-perso-remplacer="Dites-nous ce que vous cherchez et quand vous êtes disponible&nbsp;: nous revenons vers vous pour fixer un rendez-vous.">Dites-nous ce que vous cherchez et quand vous êtes disponible. Nous revenons vers vous avec un créneau précis, dans la journée ouvrée.</p>
+        <p class="ask__tel" data-perso-masquer>Ou appelez l’agence au <a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a>, du mardi au samedi.</p>
+        <p class="ask__tel" data-perso-seul data-perso-tel-bloc>Ou appelez-nous au <a href="tel:+33199002930" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a>.</p>
+        <div class="perso-faq" data-perso-seul data-perso-bloc>
+          <h3>Questions fréquentes</h3>
+          <div data-perso-liste="faq">
+            <details data-perso-modele><summary data-perso-champ="q">Question</summary><p data-perso-champ="r">Réponse</p></details>
+          </div>
+        </div>
       </div>
       <form class="form" id="form" novalidate>
         <p class="form__requis"><span aria-hidden="true">*</span> Champ obligatoire</p>
@@ -287,7 +296,7 @@
           <label class="pill"><input type="radio" name="motif" value="estimer"> <span>faire estimer ma maison</span></label>
         </fieldset>
 
-        <div class="field">
+        <div class="field" data-perso-masquer>
           <label for="bien">Bien concerné</label>
           <select id="bien" name="bien">
             <option value="aulnes">La longère des Aulnes, Chauvry</option>
@@ -339,11 +348,11 @@
     <section class="legal" id="mentions" aria-labelledby="mentions-titre">
       <div>
         <h2 id="mentions-titre">Mentions légales</h2>
-        <p>Seuil est une entreprise fictive, créée pour une démonstration&nbsp;: l’agence, Hélène Vardaillon, les biens à vendre, les ventes réalisées, les prix, les diagnostics énergétiques et les avis présentés sont des exemples. Aucun de ces biens n’est à vendre.</p>
-        <p>Les mentions propres aux agents immobiliers sont fictives, comme l’agence, et ne renvoient à aucun numéro réel&nbsp;: carte professionnelle «&nbsp;Transactions sur immeubles et fonds de commerce&nbsp;» (fictive, non attribuée), garantie financière (fictive), assurance responsabilité civile professionnelle (fictive), médiateur de la consommation (fictif). Le barème d’honoraires affiché est lui aussi fictif.</p>
-        <p>Le numéro de téléphone appartient à une plage réservée par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
+        <p data-perso-remplacer="Maquette préparée par Axion Studio pour {nom}, non publiée. Les textes sont des propositions à valider ensemble et les photos sont des images d’illustration.">Seuil est une entreprise fictive, créée pour une démonstration&nbsp;: l’agence, Hélène Vardaillon, les biens à vendre, les ventes réalisées, les prix, les diagnostics énergétiques et les avis présentés sont des exemples. Aucun de ces biens n’est à vendre.</p>
+        <p data-perso-masquer>Les mentions propres aux agents immobiliers sont fictives, comme l’agence, et ne renvoient à aucun numéro réel&nbsp;: carte professionnelle «&nbsp;Transactions sur immeubles et fonds de commerce&nbsp;» (fictive, non attribuée), garantie financière (fictive), assurance responsabilité civile professionnelle (fictive), médiateur de la consommation (fictif). Le barème d’honoraires affiché est lui aussi fictif.</p>
+        <p data-perso-masquer>Le numéro de téléphone appartient à une plage réservée par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
         <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
-        <p>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
+        <p data-perso-masquer>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
       </div>
       <div id="confidentialite">
         <h2>Confidentialité</h2>
@@ -353,42 +362,44 @@
   </main>
 
   <footer class="foot">
-    <p class="foot__word" aria-hidden="true">Seuil</p>
+    <p class="foot__word" aria-hidden="true" data-perso="entreprise.nom">Seuil</p>
     <div class="foot__grid">
       <div>
-        <p class="foot__titre">Seuil</p>
-        <p>Agence immobilière indépendante, maisons de caractère.</p>
-        <p>22 rue de la Varenne<br>95230 Soisy-sous-Montmorency<br>Visites et estimations sur rendez-vous</p>
-        <p>Carte professionnelle «&nbsp;Transactions&nbsp;»&nbsp;: fictive, pas de numéro<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
+        <p class="foot__titre" data-perso="entreprise.nom">Seuil</p>
+        <p data-perso-remplacer="{metier} à {commune} ({departement}).">Agence immobilière indépendante, maisons de caractère.</p>
+        <p data-perso-masquer>22 rue de la Varenne<br>95230 Soisy-sous-Montmorency<br>Visites et estimations sur rendez-vous</p>
+        <p data-perso-masquer>Carte professionnelle «&nbsp;Transactions&nbsp;»&nbsp;: fictive, pas de numéro<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <p class="foot__titre">Contact</p>
-        <p class="foot__contact"><a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a><br><a href="mailto:contact@seuil.example">contact@seuil.example</a></p>
+        <p class="foot__contact" data-perso-masquer><a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a><br><a href="mailto:contact@seuil.example">contact@seuil.example</a></p>
+        <p class="foot__contact" data-perso-seul><a href="tel:+33199002930" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a><br><a href="#demande">Visite ou estimation</a></p>
       </div>
       <nav aria-label="Plan du site">
         <p class="foot__titre">Navigation</p>
         <ul class="foot__nav">
           <li><a href="#approche">L’approche</a></li>
           <li><a href="#biens">Les biens à vendre</a></li>
-          <li><a href="#vendre">Vendre avec Seuil</a></li>
+          <li><a href="#vendre" data-perso-remplacer="Nos services">Vendre avec Seuil</a></li>
           <li><a href="#honoraires">Honoraires</a></li>
           <li><a href="#demande">Visite ou estimation</a></li>
         </ul>
       </nav>
-      <div>
+      <div data-perso-masquer>
         <p class="foot__titre">Horaires</p>
         <p>Du mardi au samedi<br>9&nbsp;h&nbsp;30 – 12&nbsp;h&nbsp;30 et 14&nbsp;h – 19&nbsp;h</p>
       </div>
       <div>
         <p class="foot__titre">Secteur</p>
-        <p>Soisy-sous-Montmorency, Montmorency, Andilly, Saint-Prix, Montlignon, Eaubonne, Chauvry, L’Isle-Adam et la vallée de l’Oise</p>
-        <p class="foot__liens"><a href="#mentions">Mentions légales</a> · <a href="#honoraires">Honoraires</a> · <a href="#confidentialite">Confidentialité</a></p>
+        <p data-perso-remplacer="{zone}.">Soisy-sous-Montmorency, Montmorency, Andilly, Saint-Prix, Montlignon, Eaubonne, Chauvry, L’Isle-Adam et la vallée de l’Oise</p>
+        <p class="foot__liens" data-perso-masquer><a href="#mentions">Mentions légales</a> · <a href="#honoraires">Honoraires</a> · <a href="#confidentialite">Confidentialité</a></p>
+        <p class="foot__liens" data-perso-seul><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
       </div>
     </div>
-    <p class="foot__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
+    <p class="foot__demo" data-perso-remplacer="Maquette réalisée par Axion Studio, non publiée. Images d’illustration.">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
   <div class="barre">
-    <a class="barre__tel" href="tel:+33199002930" aria-label="Appeler l’agence au 01 99 00 29 30">
+    <a class="barre__tel" href="tel:+33199002930" aria-label="Appeler l’agence au 01 99 00 29 30" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>

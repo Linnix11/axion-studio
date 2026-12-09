@@ -12,6 +12,9 @@ ErrorDocument 404 /404.html
 
   # Démo d'électricien renommée (Ampère & Fils → Calibre Électricité) : les anciens liens envoyés aux prospects restent valables
   RewriteRule ^demos/ampere-et-fils(/.*)?$ /demos/calibre-electricite/ [R=301,L]
+
+  # Maquettes personnalisées des prospects : adresse propre, sans le nom de la démo d'origine (api/maquette-page.php)
+  RewriteRule ^maquette/([0-9a-f]{24})/?$ /api/maquette-page.php?t=$1 [L]
 </IfModule>
 AddType text/markdown .md
 

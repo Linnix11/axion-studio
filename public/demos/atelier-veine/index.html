@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Atelier Veine · Ébéniste à Andilly · Démo Axion Studio</title>
+  <title data-perso="titre_page">Atelier Veine · Ébéniste à Andilly · Démo Axion Studio</title>
   <meta name="description" content="Atelier Veine, ébéniste à Andilly (Val-d’Oise) : meubles sur mesure, agencements et restauration de meubles anciens. Site de démonstration réalisé par Axion Studio.">
   <meta name="theme-color" content="#1b120c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,32 +14,34 @@
   </script>
   <link rel="preload" href="atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../_lib/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261209b">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <link rel="stylesheet" href="style.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/perso.css?v=20261210">
+  <script src="../_lib/perso.js?v=20261210" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
-    <a class="brand" href="#accueil" aria-label="Atelier Veine, retour en haut">
+    <a class="brand" href="#accueil" aria-label="Atelier Veine, retour en haut" data-perso-aria="{nom}, retour en haut">
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
         <rect x="2" y="2" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <path d="M6 22 C12 18 14 10 26 9" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <path d="M6 26 C14 22 18 15 26 14" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
       </svg>
-      <span>Atelier Veine</span>
+      <span data-perso="entreprise.nom">Atelier Veine</span>
     </a>
     <nav aria-label="Navigation principale">
       <ul id="menu">
-        <li><a href="#atelier">L’atelier</a></li>
+        <li><a href="#atelier" data-perso-remplacer="Prestations">L’atelier</a></li>
         <li><a href="#methode">Méthode</a></li>
         <li><a href="#pieces">Pièces et tarifs</a></li>
         <li><a href="#realisations">Réalisations</a></li>
-        <li class="nav-tel-li"><a class="nav-tel" href="tel:+33199001820">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a></li>
+        <li class="nav-tel-li" data-perso-tel-bloc><a class="nav-tel" href="tel:+33199001820" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a></li>
         <li><a class="nav-cta" href="#devis">Devis</a></li>
       </ul>
     </nav>
-    <a class="hdr-call" href="tel:+33199001820" aria-label="Appeler l’atelier au 01 99 00 18 20">
+    <a class="hdr-call" href="tel:+33199001820" aria-label="Appeler l’atelier au 01 99 00 18 20" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>
@@ -55,15 +57,15 @@
 
       <section class="hero" id="accueil" aria-labelledby="hero-title">
         <div class="hero-inner">
-          <p class="eyebrow">Ébéniste à Andilly · Val-d’Oise</p>
-          <h1 class="hero-title" id="hero-title">
+          <p class="eyebrow" data-perso="hero.surtitre">Ébéniste à Andilly · Val-d’Oise</p>
+          <h1 class="hero-title" id="hero-title" data-perso="hero.titre" data-perso-mots="w" data-perso-ligne="line">
             <span class="line"><span class="w">Meubles</span></span>
             <span class="line"><span class="w w-em">sur</span> <span class="w w-em">mesure,</span></span>
             <span class="line"><span class="w">faits</span> <span class="w">à</span> <span class="w">Andilly.</span></span>
           </h1>
-          <p class="hero-sub">Tables, bibliothèques, cuisines, dressings, et restauration de meubles anciens. Mathis Lavergnac vient mesurer chez vous, fabrique à l’atelier et pose lui-même.</p>
+          <p class="hero-sub" data-perso="hero.texte">Tables, bibliothèques, cuisines, dressings, et restauration de meubles anciens. Mathis Lavergnac vient mesurer chez vous, fabrique à l’atelier et pose lui-même.</p>
           <p class="hero-cta">
-            <a class="btn btn-light" href="#devis">Parler de votre projet</a>
+            <a class="btn btn-light" href="#devis" data-perso="cta">Parler de votre projet</a>
             <a class="btn btn-ghost" href="#pieces">Pièces et tarifs</a>
           </p>
         </div>
@@ -72,11 +74,11 @@
 
       <section class="geste" id="geste" aria-labelledby="geste-title">
         <div class="geste-inner">
-          <p class="kicker">Le geste</p>
-          <h2 class="split-title" id="geste-title">Lire le fil avant de couper.</h2>
-          <p class="geste-lead">Avant de tracer une cote, Mathis regarde chaque planche sous une lumière rasante. On y voit les nœuds, les contrefils et les veines. Ensuite, il place chaque pièce pour que le plus beau du bois tombe sur le dessus du plateau ou sur la face des tiroirs.</p>
-          <dl class="gestes">
-            <div><dt>Choisir</dt><dd>Les bois massifs sont sélectionnés planche par planche, en fonction de la pièce et de l’usage.</dd></div>
+          <p class="kicker" data-perso-remplacer="L’entreprise">Le geste</p>
+          <h2 class="split-title" id="geste-title" data-perso="entreprise.nom">Lire le fil avant de couper.</h2>
+          <p class="geste-lead" data-perso-remplacer="{metier} à {commune}. Zone d’intervention&nbsp;: {zone}.">Avant de tracer une cote, Mathis regarde chaque planche sous une lumière rasante. On y voit les nœuds, les contrefils et les veines. Ensuite, il place chaque pièce pour que le plus beau du bois tombe sur le dessus du plateau ou sur la face des tiroirs.</p>
+          <dl class="gestes" data-perso-liste="atouts">
+            <div data-perso-modele><dt data-perso-masquer>Choisir</dt><dd data-perso-champ>Les bois massifs sont sélectionnés planche par planche, en fonction de la pièce et de l’usage.</dd></div>
             <div><dt>Assembler</dt><dd>Tenons, mortaises, queues d’aronde&nbsp;: des liaisons faites pour durer, et pour se réparer.</dd></div>
             <div><dt>Finir</dt><dd>Ponçage progressif, huiles et cires, chants adoucis à la main pour un toucher que l’on a envie de retrouver.</dd></div>
           </dl>
@@ -86,14 +88,14 @@
 
     <section class="atelier" id="atelier" aria-labelledby="atelier-title">
       <div class="bands" aria-hidden="true">
-        <p class="band-row">Sur mesure · Agencement · Restauration · Sur mesure · Agencement · Restauration ·</p>
+        <p class="band-row" data-perso-remplacer="{metier} · {commune} · {metier} · {commune} ·">Sur mesure · Agencement · Restauration · Sur mesure · Agencement · Restauration ·</p>
       </div>
       <div class="wrap">
-        <p class="kicker">L’atelier</p>
-        <h2 class="split-title" id="atelier-title">Ce que fait l’atelier</h2>
-        <div class="atelier-intro">
+        <p class="kicker" data-perso-remplacer="Prestations">L’atelier</p>
+        <h2 class="split-title" id="atelier-title" data-perso-remplacer="Ce que fait {nom}">Ce que fait l’atelier</h2>
+        <div class="atelier-intro" data-perso-masquer>
           <figure class="atelier-photo">
-            <img src="photo-1.webp" alt="L’atelier : établi en bois massif devant la fenêtre, un bol tourné posé dessus, outils à main rangés au mur" width="896" height="512" loading="lazy" decoding="async">
+            <img src="photo-1.webp" data-perso-alt="" alt="L’atelier : établi en bois massif devant la fenêtre, un bol tourné posé dessus, outils à main rangés au mur" width="896" height="512" loading="lazy" decoding="async">
           </figure>
           <div class="atelier-bio">
             <p class="atelier-bio-lead">Mathis Lavergnac a ouvert l’atelier à Andilly en 2014, après dix ans chez des ébénistes et des restaurateurs de meubles à Paris.</p>
@@ -102,12 +104,12 @@
             <p class="atelier-statut">Artisan inscrit au répertoire des métiers · assurance responsabilité civile professionnelle · garantie décennale pour les agencements fixés au bâti</p>
           </div>
         </div>
-        <div class="services">
-          <article class="service">
-            <span class="service-num" aria-hidden="true">a</span>
-            <h3>Sur mesure</h3>
-            <p>Tables, bibliothèques, commodes, bureaux. Une pièce dessinée pour vos dimensions, vos usages et le bois que vous aimez.</p>
-            <ul>
+        <div class="services" data-perso-liste="prestations">
+          <article class="service" data-perso-modele>
+            <span class="service-num" aria-hidden="true" data-perso-champ="numero">a</span>
+            <h3 data-perso-champ="titre">Sur mesure</h3>
+            <p data-perso-champ="texte">Tables, bibliothèques, commodes, bureaux. Une pièce dessinée pour vos dimensions, vos usages et le bois que vous aimez.</p>
+            <ul data-perso-masquer>
               <li>Plan coté avant fabrication</li>
               <li>Choix de l’essence et de la finition</li>
             </ul>
@@ -134,19 +136,19 @@
       </div>
     </section>
 
-    <section class="methode" id="methode" aria-labelledby="methode-title">
+    <section class="methode" id="methode" aria-labelledby="methode-title" data-perso-bloc>
       <div class="methode-inner">
         <div class="methode-head">
           <p class="kicker">La méthode</p>
-          <h2 class="split-title" id="methode-title">De la première visite à la pose</h2>
+          <h2 class="split-title" id="methode-title" data-perso-remplacer="Comment se passe un projet">De la première visite à la pose</h2>
           <div class="methode-bar" aria-hidden="true"><i></i></div>
         </div>
-        <ol class="steps">
-          <li class="step">
-            <span class="step-num" aria-hidden="true">01</span>
-            <h3>Visite chez vous</h3>
-            <p class="step-delai">Sous deux semaines</p>
-            <p>On vient voir le lieu, la lumière, les contraintes. On prend les mesures et on écoute ce que la pièce doit vous apporter au quotidien.</p>
+        <ol class="steps" data-perso-liste="etapes">
+          <li class="step" data-perso-modele>
+            <span class="step-num" aria-hidden="true" data-perso-champ="numero2">01</span>
+            <h3 data-perso-champ="titre">Visite chez vous</h3>
+            <p class="step-delai" data-perso-masquer>Sous deux semaines</p>
+            <p data-perso-champ="texte">On vient voir le lieu, la lumière, les contraintes. On prend les mesures et on écoute ce que la pièce doit vous apporter au quotidien.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">02</span>
@@ -170,7 +172,7 @@
       </div>
     </section>
 
-    <section class="pieces" id="pieces" aria-labelledby="pieces-title">
+    <section class="pieces" id="pieces" aria-labelledby="pieces-title" data-perso-masquer>
       <div class="pieces-head">
         <p class="kicker">Pièces et tarifs</p>
         <h2 class="split-title" id="pieces-title">Quelques pièces, et leur prix</h2>
@@ -178,15 +180,15 @@
       </div>
       <div class="gallery-track">
         <figure class="piece" style="--ar: 1.75">
-          <img src="img-1.webp" alt="Table de repas en noyer massif aux pieds fuselés, finition huilée mate, avec quatre chaises blanches dans une salle à manger claire au parquet de chêne" width="896" height="512" loading="lazy" decoding="async">
+          <img src="img-1.webp" data-perso-alt="" alt="Table de repas en noyer massif aux pieds fuselés, finition huilée mate, avec quatre chaises blanches dans une salle à manger claire au parquet de chêne" width="896" height="512" loading="lazy" decoding="async">
           <figcaption><span class="tag">Noyer massif · 220 × 95 cm</span><strong>Table de repas en noyer</strong><span>Plateau massif aux chants adoucis, piétement fuselé. Celle-ci est partie à Montlignon en juin.</span><span class="prix">À partir de 3&#8239;400&nbsp;€</span></figcaption>
         </figure>
         <figure class="piece" style="--ar: 1.375">
-          <img src="img-2.webp" alt="Bibliothèque en chêne du sol au plafond de part et d’autre d’une cheminée en bois mouluré, étagères chargées de livres" width="704" height="512" loading="lazy" decoding="async">
+          <img src="img-2.webp" data-perso-alt="" alt="Bibliothèque en chêne du sol au plafond de part et d’autre d’une cheminée en bois mouluré, étagères chargées de livres" width="704" height="512" loading="lazy" decoding="async">
           <figcaption><span class="tag">Chêne massif · sur mesure</span><strong>Bibliothèque d’alcôve en chêne</strong><span>Montants ajustés aux murs, qui ne sont jamais droits. Aucune fixation visible.</span><span class="prix">À partir de 1&#8239;400&nbsp;€ le mètre linéaire</span></figcaption>
         </figure>
         <figure class="piece" style="--ar: 1.375">
-          <img src="img-3.webp" alt="Commode basse en chêne clair à neuf tiroirs et poignées en bois, contre un mur blanc, une lampe et un vase posés dessus" width="704" height="512" loading="lazy" decoding="async">
+          <img src="img-3.webp" data-perso-alt="" alt="Commode basse en chêne clair à neuf tiroirs et poignées en bois, contre un mur blanc, une lampe et un vase posés dessus" width="704" height="512" loading="lazy" decoding="async">
           <figcaption><span class="tag">Chêne · tiroirs à queues d’aronde</span><strong>Commode sur mesure</strong><span>Tiroirs assemblés à la main, en queues d’aronde, sur coulisses en bois.</span><span class="prix">À partir de 2&#8239;600&nbsp;€</span></figcaption>
         </figure>
         <div class="piece piece--liste">
@@ -204,15 +206,16 @@
     <section class="realisations" id="realisations" aria-labelledby="real-title">
       <div class="wrap">
         <p class="kicker">Réalisations</p>
-        <h2 class="split-title" id="real-title">Livrés cette année</h2>
-        <ul class="real-liste">
+        <h2 class="split-title" id="real-title" data-perso-remplacer="Vos réalisations récentes, avec photos, apparaîtront ici.">Livrés cette année</h2>
+        <p class="pieces-note" data-perso-seul>Chaque réalisation pourra être présentée avec ses photos, sa commune et la nature des travaux.</p>
+        <ul class="real-liste" data-perso-masquer>
           <li><strong>Bibliothèque d’alcôve en chêne</strong><span>Montmorency · mars 2026 · 7 semaines de la visite à la pose</span></li>
           <li><strong>Table de repas en noyer, 220&nbsp;cm</strong><span>Montlignon · juin 2026 · 8 semaines</span></li>
           <li><strong>Cuisine en noyer et chêne, plan en pierre</strong><span>Saint-Prix · septembre 2026 · 10 semaines</span></li>
           <li><strong>Restauration d’une commode Louis-Philippe</strong><span>Eaubonne · octobre 2026 · 3 semaines</span></li>
         </ul>
       </div>
-      <div class="wrap avis">
+      <div class="wrap avis" data-perso-masquer>
         <h3 class="avis-titre">Leur avis, une fois le meuble chez eux</h3>
         <ul class="avis-liste">
           <li>
@@ -233,24 +236,34 @@
       </div>
     </section>
 
+    <section class="perso-faq" id="questions" aria-labelledby="faq-title" data-perso-seul data-perso-bloc>
+      <div class="wrap">
+        <p class="kicker">Questions fréquentes</p>
+        <h2 class="split-title" id="faq-title">Vos questions avant de nous appeler</h2>
+        <div class="perso-faq-liste" data-perso-liste="faq">
+          <details data-perso-modele><summary data-perso-champ="q">Question</summary><p data-perso-champ="r">Réponse</p></details>
+        </div>
+      </div>
+    </section>
+
     <section class="devis" id="devis" aria-labelledby="devis-title">
       <div class="wrap devis-grid">
         <div class="devis-intro">
           <p class="kicker">Votre projet</p>
-          <h2 class="split-title" id="devis-title">Parlons de votre meuble</h2>
+          <h2 class="split-title" id="devis-title" data-perso-remplacer="Parlons de votre projet">Parlons de votre meuble</h2>
           <p>Décrivez votre projet en quelques lignes. Des dimensions approximatives suffisent pour commencer&nbsp;: tout sera mesuré précisément lors de la visite.</p>
-          <p>Réponse sous 48&nbsp;h ouvrées. Vous préférez appeler&nbsp;? <a href="tel:+33199001820">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a> ou <a href="tel:+33639981820">06&nbsp;39&nbsp;98&nbsp;18&nbsp;20</a>, du lundi au vendredi.</p>
+          <p data-perso-tel-bloc><span data-perso-masquer>Réponse sous 48&nbsp;h ouvrées. </span>Vous préférez appeler&nbsp;? <a href="tel:+33199001820" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a><span data-perso-masquer> ou <a href="tel:+33639981820">06&nbsp;39&nbsp;98&nbsp;18&nbsp;20</a>, du lundi au vendredi</span>.</p>
         </div>
         <form class="devis-form" novalidate>
           <p class="form-requis"><span aria-hidden="true">*</span> Champ obligatoire</p>
           <div class="field">
             <label for="f-type">Type de projet <span class="req" aria-hidden="true">*</span></label>
-            <select id="f-type" name="type" required>
+            <select id="f-type" name="type" required data-perso-options="prestations">
               <option value="">Choisir…</option>
               <option>Meuble sur mesure</option>
               <option>Agencement</option>
               <option>Restauration</option>
-              <option>Autre</option>
+              <option data-perso-garder>Autre</option>
             </select>
           </div>
           <div class="field">
@@ -305,9 +318,9 @@
       <div class="wrap legal-grid">
         <div>
           <h2 id="mentions-title">Mentions légales</h2>
-          <p>Atelier Veine est une entreprise fictive, créée pour une démonstration&nbsp;: l’atelier, Mathis Lavergnac, les réalisations, les tarifs et les avis présentés sont des exemples. Les qualifications et assurances citées sont fictives, comme l’entreprise. Les numéros de téléphone appartiennent aux plages réservées par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
+          <p data-perso-remplacer="Maquette préparée par Axion Studio pour {nom}, non publiée. Les textes sont des propositions à valider ensemble et les photos sont des images d’illustration.">Atelier Veine est une entreprise fictive, créée pour une démonstration&nbsp;: l’atelier, Mathis Lavergnac, les réalisations, les tarifs et les avis présentés sont des exemples. Les qualifications et assurances citées sont fictives, comme l’entreprise. Les numéros de téléphone appartiennent aux plages réservées par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
           <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
-          <p>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
+          <p data-perso-remplacer="Photos&nbsp;: images d’illustration.">SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
         </div>
         <div id="confidentialite">
           <h2>Confidentialité</h2>
@@ -320,45 +333,45 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <p class="footer-brand">Atelier Veine</p>
-        <p>Ébéniste, menuiserie d’agencement et restauration de meubles.</p>
-        <p>6 chemin des Scieurs, 95580 Andilly<br>Visites de l’atelier sur rendez-vous</p>
-        <p>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
+        <p class="footer-brand" data-perso="entreprise.nom">Atelier Veine</p>
+        <p data-perso-remplacer="{metier} à {commune} ({departement}).">Ébéniste, menuiserie d’agencement et restauration de meubles.</p>
+        <p data-perso-masquer>6 chemin des Scieurs, 95580 Andilly<br>Visites de l’atelier sur rendez-vous</p>
+        <p data-perso-masquer>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <p class="footer-title">Contact</p>
-        <p class="footer-contact"><a href="tel:+33199001820">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a><br><a href="tel:+33639981820">06&nbsp;39&nbsp;98&nbsp;18&nbsp;20</a><br><a href="mailto:contact@atelier-veine.example">contact@atelier-veine.example</a></p>
+        <p class="footer-contact"><a href="tel:+33199001820" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a><br><a href="tel:+33639981820" data-perso-masquer>06&nbsp;39&nbsp;98&nbsp;18&nbsp;20</a><br><a href="mailto:contact@atelier-veine.example" data-perso-masquer>contact@atelier-veine.example</a><a href="#devis" data-perso-seul>Formulaire de demande de devis</a></p>
       </div>
       <nav aria-label="Plan du site">
         <p class="footer-title">Navigation</p>
         <ul class="footer-nav">
-          <li><a href="#atelier">L’atelier</a></li>
+          <li><a href="#atelier" data-perso-remplacer="Prestations">L’atelier</a></li>
           <li><a href="#methode">Méthode</a></li>
           <li><a href="#pieces">Pièces et tarifs</a></li>
           <li><a href="#realisations">Réalisations</a></li>
           <li><a href="#devis">Demander un devis</a></li>
         </ul>
       </nav>
-      <div>
+      <div data-perso-masquer>
         <p class="footer-title">Horaires</p>
         <p>Du lundi au vendredi, 8&nbsp;h – 18&nbsp;h<br>Samedi matin sur rendez-vous</p>
       </div>
       <div>
         <p class="footer-title">Communes desservies</p>
-        <p>Andilly, Montmorency, Saint-Prix, Montlignon, Soisy-sous-Montmorency, Eaubonne, Domont, Enghien-les-Bains, et Paris sur projet</p>
+        <p data-perso-remplacer="{zone}.">Andilly, Montmorency, Saint-Prix, Montlignon, Soisy-sous-Montmorency, Eaubonne, Domont, Enghien-les-Bains, et Paris sur projet</p>
         <p class="footer-liens"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
       </div>
     </div>
-    <p class="wrap footer-demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
+    <p class="wrap footer-demo" data-perso-remplacer="Maquette réalisée par Axion Studio, non publiée. Images d’illustration.">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
 
   <script src="../_lib/gsap.min.js"></script>
   <script src="../_lib/ScrollTrigger.min.js"></script>
   <script src="../_lib/SplitText.min.js"></script>
   <script src="../_lib/lenis.min.js"></script>
-  <script type="module" src="main.js?v=20261209b"></script>
+  <script type="module" src="main.js?v=20261210"></script>
   <div class="barre">
-    <a class="barre-tel" href="tel:+33199001820" aria-label="Appeler l’atelier au 01 99 00 18 20">
+    <a class="barre-tel" href="tel:+33199001820" aria-label="Appeler l’atelier au 01 99 00 18 20" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>

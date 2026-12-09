@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Calibre Électricité · Électricien à Montlignon (95)</title>
+  <title data-perso="titre_page">Calibre Électricité · Électricien à Montlignon (95)</title>
   <meta name="description" content="Calibre Électricité, électricien à Montlignon : mise aux normes, tableau électrique, dépannage, bornes de recharge. Site de démonstration Axion Studio, entreprise fictive.">
   <meta name="theme-color" content="#0b0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="style.css?v=20261209b">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
-  <script defer src="main.js?v=20261209b"></script>
+  <link rel="stylesheet" href="style.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/perso.css?v=20261210">
+  <script defer src="../_lib/perso.js?v=20261210"></script>
+  <script defer src="main.js?v=20261210"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -21,7 +23,7 @@
     <div class="wrap top__in">
       <a class="top__brand" href="#accueil">
         <img src="logo.svg" alt="" width="32" height="32">
-        <span class="top__nom">Calibre <small>Électricité · Montlignon</small></span>
+        <span class="top__nom"><span data-perso="entreprise.nom">Calibre</span> <small data-perso-remplacer="{metier} · {commune}">Électricité · Montlignon</small></span>
       </a>
       <nav class="top__nav" id="menu" aria-label="Navigation principale">
         <a href="#prestations">Prestations</a>
@@ -29,11 +31,11 @@
         <a href="#bornes">Bornes</a>
         <a href="#realisations">Réalisations</a>
         <a href="#faq">Questions</a>
-        <a class="top__tel" href="tel:+33199002110">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a>
-        <a class="btn btn--sm" href="#devis">Demander un devis</a>
+        <a class="top__tel" href="tel:+33199002110" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a>
+        <a class="btn btn--sm" href="#devis" data-perso="cta">Demander un devis</a>
       </nav>
       <div class="top__mobile">
-        <a class="btn btn--sm top__appel" href="tel:+33199002110"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a12 12 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 1.6-2z"/></svg>Appeler</a>
+        <a class="btn btn--sm top__appel" href="tel:+33199002110" data-perso-tel="garder" data-perso-sans-tel="masquer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a12 12 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 1.6-2z"/></svg>Appeler</a>
         <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span>Menu</span>
@@ -47,22 +49,22 @@
     <section class="hero" id="accueil" aria-labelledby="hero-titre">
       <div class="wrap hero__grid">
         <div class="hero__in">
-          <p class="kicker">Électricien à Montlignon · Val-d’Oise</p>
-          <h1 id="hero-titre">Une installation électrique sûre, expliquée simplement.</h1>
-          <p class="lead">Tableau vieillissant, disjoncteur qui saute, borne de recharge à installer&#8239;? Envoyez deux photos de votre tableau&nbsp;: nous vous répondons avec une première estimation et un créneau de visite.</p>
+          <p class="kicker" data-perso="hero.surtitre">Électricien à Montlignon · Val-d’Oise</p>
+          <h1 id="hero-titre" data-perso="hero.titre">Une installation électrique sûre, expliquée simplement.</h1>
+          <p class="lead" data-perso="hero.texte">Tableau vieillissant, disjoncteur qui saute, borne de recharge à installer&#8239;? Envoyez deux photos de votre tableau&nbsp;: nous vous répondons avec une première estimation et un créneau de visite.</p>
           <div class="hero__actions">
-            <a class="btn" href="tel:+33199002110">Appeler le 01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a>
-            <a class="btn btn--ghost" href="#devis">Demander un devis</a>
+            <a class="btn" href="tel:+33199002110" data-perso-tel="garder" data-perso-sans-tel="masquer"><span data-perso-tel-texte="Appeler le ">Appeler le 01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</span></a>
+            <a class="btn btn--ghost" href="#devis" data-perso="cta">Demander un devis</a>
           </div>
-          <ul class="facts" aria-label="En bref">
-            <li><strong>Depuis 2004</strong> entreprise familiale, Laurent et Hugo Mercadier</li>
+          <ul class="facts" aria-label="En bref" data-perso-liste="atouts">
+            <li data-perso-modele><strong>Depuis 2004</strong> entreprise familiale, Laurent et Hugo Mercadier</li>
             <li><strong>Dépannage</strong> rappel sous 2&nbsp;h, du lundi au samedi</li>
             <li><strong>Prochaine visite libre</strong> semaine du 14&nbsp;décembre, devis gratuit</li>
           </ul>
         </div>
         <figure class="hero__photo">
           <img src="img-1.webp" alt="Appareillage électrique neuf fixé sur un mur blanc : disjoncteurs modulaires et bornes de raccordement bleues" width="704" height="512" decoding="async" fetchpriority="high">
-          <figcaption>Tableau refait à Saint-Prix, mars&nbsp;2026</figcaption>
+          <figcaption data-perso-masquer>Tableau refait à Saint-Prix, mars&nbsp;2026</figcaption>
         </figure>
       </div>
     </section>
@@ -71,11 +73,11 @@
     <section class="section" id="prestations" aria-labelledby="presta-titre">
       <div class="wrap">
         <p class="kicker">Prestations</p>
-        <h2 id="presta-titre">Du simple dépannage à la rénovation complète</h2>
-        <ul class="presta">
-          <li class="reveal">
-            <h3>Tableau électrique et mise aux normes</h3>
-            <p>Remplacement d’un tableau à fusibles, prise de terre, protections différentielles, liaisons dans la salle de bains. Chaque disjoncteur est repéré, pour savoir quoi couper le jour où il le faut.</p>
+        <h2 id="presta-titre" data-perso-remplacer="Nos prestations à {commune} et alentours">Du simple dépannage à la rénovation complète</h2>
+        <ul class="presta" data-perso-liste="prestations">
+          <li class="reveal" data-perso-modele>
+            <h3 data-perso-champ="titre">Tableau électrique et mise aux normes</h3>
+            <p data-perso-champ="texte">Remplacement d’un tableau à fusibles, prise de terre, protections différentielles, liaisons dans la salle de bains. Chaque disjoncteur est repéré, pour savoir quoi couper le jour où il le faut.</p>
           </li>
           <li class="reveal">
             <h3>Rénovation électrique</h3>
@@ -86,7 +88,7 @@
             <p>Panne partielle, disjoncteur qui ne se réarme plus, prise morte&nbsp;: nous cherchons la cause, pas seulement le symptôme. Rappel sous 2&nbsp;h, du lundi au samedi.</p>
           </li>
         </ul>
-        <div class="aussi">
+        <div class="aussi" data-perso-masquer>
           <h3>Et aussi</h3>
           <ul>
             <li><a href="#bornes">Bornes de recharge</a> pour voiture électrique, posées par un électricien qualifié IRVE.</li>
@@ -99,7 +101,7 @@
     </section>
 
     <!-- Tarifs -->
-    <section class="section section--tint" id="tarifs" aria-labelledby="tarifs-titre">
+    <section class="section section--tint" id="tarifs" data-perso-masquer aria-labelledby="tarifs-titre">
       <div class="wrap">
         <p class="kicker">Tarifs</p>
         <h2 id="tarifs-titre">Des prix annoncés avant de commencer</h2>
@@ -124,7 +126,7 @@
           <p>Certains signes doivent faire appeler un électricien. Aucun ne se règle en démontant une prise ou un tableau soi-même&nbsp;: l’électricité peut blesser gravement, même sur une installation «&nbsp;coupée&nbsp;» par erreur.</p>
           <div class="urgent reveal">
             <h3>Odeur de brûlé, fumée, étincelles&#8239;?</h3>
-            <p>Si vous pouvez le faire sans danger, coupez le courant au disjoncteur général, ne touchez à rien et appelez-nous au <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a>. En cas de feu ou de personne blessée, appelez d’abord le&nbsp;18 ou le&nbsp;112.</p>
+            <p data-perso-remplacer="Si vous pouvez le faire sans danger, coupez le courant au disjoncteur général, ne touchez à rien et appelez un électricien. En cas de feu ou de personne blessée, appelez d’abord le 18 ou le 112.">Si vous pouvez le faire sans danger, coupez le courant au disjoncteur général, ne touchez à rien et appelez-nous au <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a>. En cas de feu ou de personne blessée, appelez d’abord le&nbsp;18 ou le&nbsp;112.</p>
           </div>
         </div>
         <ul class="signs">
@@ -139,7 +141,7 @@
     </section>
 
     <!-- Bornes -->
-    <section class="section" id="bornes" aria-labelledby="bornes-titre">
+    <section class="section" id="bornes" data-perso-masquer aria-labelledby="bornes-titre">
       <div class="wrap split">
         <div>
           <p class="kicker">Véhicule électrique</p>
@@ -165,8 +167,8 @@
     <section class="section section--tint" id="realisations" aria-labelledby="real-titre">
       <div class="wrap">
         <p class="kicker">Réalisations</p>
-        <h2 id="real-titre">Sur le terrain, ces derniers mois</h2>
-        <article class="avap reveal" aria-labelledby="avap-titre">
+        <h2 id="real-titre" data-perso-remplacer="Vos chantiers récents, avec photos, apparaîtront ici.">Sur le terrain, ces derniers mois</h2>
+        <article class="avap reveal" aria-labelledby="avap-titre" data-perso-masquer>
           <div class="avap__photos">
             <figure class="photo photo--43">
               <img src="img-2.webp" alt="Avant : ancien tableau à fusibles en porcelaine, usé, vissé sur des planches en bois" width="704" height="512" loading="lazy" decoding="async">
@@ -184,7 +186,7 @@
             <dl><div><dt>Lieu</dt><dd>Saint-Prix</dd></div><div><dt>Date</dt><dd>Mars 2026</dd></div><div><dt>Durée</dt><dd>1 jour</dd></div></dl>
           </div>
         </article>
-        <ul class="refs">
+        <ul class="refs" data-perso-masquer>
           <li class="reveal">
             <p class="refs__type">Cuisine</p>
             <h3>Cuisine refaite, neuf circuits dont plaque et four sur lignes dédiées</h3>
@@ -205,18 +207,18 @@
     </section>
 
     <!-- Chantier -->
-    <section class="section" id="chantier" aria-labelledby="chantier-titre">
+    <section class="section" id="chantier" aria-labelledby="chantier-titre" data-perso-bloc>
       <div class="wrap">
         <p class="kicker">Méthode</p>
         <h2 id="chantier-titre">Comment se passe un chantier</h2>
-        <ol class="steps">
-          <li class="reveal"><h3>Votre demande</h3><p>Quelques lignes et des photos du tableau suffisent pour comprendre la situation et préparer la visite.</p></li>
+        <ol class="steps" data-perso-liste="etapes">
+          <li class="reveal" data-perso-modele><h3 data-perso-champ="titre">Votre demande</h3><p data-perso-champ="texte">Quelques lignes et des photos du tableau suffisent pour comprendre la situation et préparer la visite.</p></li>
           <li class="reveal"><h3>La visite</h3><p>Nous contrôlons le tableau, la terre et les circuits concernés, et vous disons ce qui est urgent et ce qui peut attendre.</p></li>
           <li class="reveal"><h3>Le devis</h3><p>Chaque poste est détaillé&nbsp;: matériel, main-d’œuvre, durée prévue, et à quel moment le courant sera coupé.</p></li>
           <li class="reveal"><h3>Les travaux</h3><p>Sols et meubles protégés, coupures annoncées et aussi courtes que possible, chantier rangé chaque soir.</p></li>
           <li class="reveal"><h3>Les essais et la remise</h3><p>Chaque circuit est testé devant vous, le tableau est repéré, et nous vous laissons le schéma de l’installation.</p></li>
         </ol>
-        <div class="apropos">
+        <div class="apropos" data-perso-masquer>
           <div>
             <h3>L’entreprise</h3>
             <p>Laurent Mercadier a créé Calibre Électricité en 2004 à Montlignon, après quinze ans en entreprise générale d’électricité. Son fils Hugo l’a rejoint en 2016 et s’occupe aujourd’hui des bornes de recharge et de la domotique. Deux électriciens, un apprenti, et le même interlocuteur de la visite à la remise des clés.</p>
@@ -234,7 +236,7 @@
     </section>
 
     <!-- Avis -->
-    <section class="section section--tint" id="avis" aria-labelledby="avis-titre">
+    <section class="section section--tint" id="avis" data-perso-masquer aria-labelledby="avis-titre">
       <div class="wrap">
         <p class="kicker">Avis clients</p>
         <h2 id="avis-titre">Retours de chantier</h2>
@@ -265,13 +267,14 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-titre">
+    <section class="section" id="faq" aria-labelledby="faq-titre" data-perso-bloc>
       <div class="wrap narrow">
         <p class="kicker">Questions fréquentes</p>
         <h2 id="faq-titre">Vos questions avant de nous appeler</h2>
-        <details>
-          <summary>Faut-il refaire toute l’installation&#8239;?</summary>
-          <p>Pas forcément. Après la visite, nous séparons ce qui touche à la sécurité (protections, terre, parties abîmées) de ce qui relève du confort. Vous pouvez étaler les travaux dans le temps.</p>
+        <div data-perso-liste="faq">
+        <details data-perso-modele>
+          <summary data-perso-champ="q">Faut-il refaire toute l’installation&#8239;?</summary>
+          <p data-perso-champ="r">Pas forcément. Après la visite, nous séparons ce qui touche à la sécurité (protections, terre, parties abîmées) de ce qui relève du confort. Vous pouvez étaler les travaux dans le temps.</p>
         </details>
         <details>
           <summary>Combien de temps serons-nous sans courant&#8239;?</summary>
@@ -289,6 +292,7 @@
           <summary>Le devis est-il payant&#8239;?</summary>
           <p>Non. Dans notre zone d’intervention, la visite et le devis sont gratuits et sans engagement. Seul un dépannage réalisé sur place est facturé, au prix annoncé avant de commencer.</p>
         </details>
+        </div>
       </div>
     </section>
 
@@ -300,11 +304,11 @@
           <h2 id="devis-titre">Votre demande de devis</h2>
           <p>Décrivez vos travaux en quelques lignes et joignez une ou deux photos du tableau électrique, porte ouverte si possible, sans rien démonter.</p>
           <ul class="coord">
-            <li><span>Bureau</span> <a href="tel:+33199002110">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a></li>
-            <li><span>Dépannage</span> <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a></li>
-            <li><span>E-mail</span> <a href="mailto:contact@calibre-electricite.example">contact@calibre-electricite.example</a></li>
-            <li><span>Atelier</span> 14 rue du Clos Mercier, 95680 Montlignon</li>
-            <li><span>Horaires</span> du lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h&nbsp;; le samedi, 9&nbsp;h&nbsp;–&nbsp;12&nbsp;h</li>
+            <li data-perso-tel-bloc><span data-perso-remplacer="Téléphone">Bureau</span> <a href="tel:+33199002110" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a></li>
+            <li data-perso-masquer><span>Dépannage</span> <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a></li>
+            <li data-perso-masquer><span>E-mail</span> <a href="mailto:contact@calibre-electricite.example">contact@calibre-electricite.example</a></li>
+            <li><span data-perso-remplacer="Secteur">Atelier</span> <bdi data-perso-remplacer="{commune} et alentours">14 rue du Clos Mercier, 95680 Montlignon</bdi></li>
+            <li data-perso-masquer><span>Horaires</span> du lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h&nbsp;; le samedi, 9&nbsp;h&nbsp;–&nbsp;12&nbsp;h</li>
           </ul>
           <p class="nojs note">Le formulaire s’active avec JavaScript. Vous pouvez aussi nous appeler.</p>
         </div>
@@ -312,7 +316,7 @@
           <p class="form__legende champ--full">Les champs marqués <span aria-hidden="true">*</span><span class="sr">d’un astérisque</span> sont obligatoires.</p>
           <div class="champ">
             <label for="f-type">Type de travaux <span class="req" aria-hidden="true">*</span></label>
-            <select id="f-type" name="type" required aria-describedby="e-type">
+            <select id="f-type" name="type" required aria-describedby="e-type" data-perso-options="prestations">
               <option value="">Choisir…</option>
               <option>Mise aux normes</option>
               <option>Rénovation électrique</option>
@@ -320,7 +324,7 @@
               <option>Dépannage</option>
               <option>Borne de recharge</option>
               <option>Domotique</option>
-              <option>Autre</option>
+              <option data-perso-garder>Autre</option>
             </select>
             <p class="err" id="e-type"></p>
           </div>
@@ -380,29 +384,31 @@
   </main>
 
   <div class="barre" aria-label="Actions rapides" role="group">
-    <a class="btn" href="tel:+33199002110">Appeler</a>
-    <a class="btn btn--ghost" href="#devis">Devis gratuit</a>
+    <a class="btn" href="tel:+33199002110" data-perso-tel="garder" data-perso-sans-tel="masquer">Appeler</a>
+    <a class="btn btn--ghost" href="#devis" data-perso="cta">Devis gratuit</a>
   </div>
 
   <footer class="pied">
     <div class="wrap pied__grid">
       <div>
-        <p class="pied__nom"><img src="logo.svg" alt="" width="28" height="28"> Calibre <span>Électricité</span></p>
-        <p>Électricien à Montlignon. Installation, rénovation, dépannage et bornes de recharge.</p>
-        <p>14 rue du Clos Mercier<br>95680 Montlignon<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
+        <p class="pied__nom"><img src="logo.svg" alt="" width="28" height="28"> <bdi data-perso="entreprise.nom">Calibre</bdi> <span data-perso-masquer>Électricité</span></p>
+        <p data-perso-remplacer="{metier} à {commune} ({departement}).">Électricien à Montlignon. Installation, rénovation, dépannage et bornes de recharge.</p>
+        <p data-perso-masquer>14 rue du Clos Mercier<br>95680 Montlignon<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <h2 class="pied__titre">Contact</h2>
         <ul class="pied__liste">
-          <li><a href="tel:+33199002110">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a></li>
-          <li>Dépannage&nbsp;: <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a></li>
-          <li><a href="mailto:contact@calibre-electricite.example">contact@calibre-electricite.example</a></li>
+          <li data-perso-tel-bloc><a href="tel:+33199002110" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a></li>
+          <li data-perso-masquer>Dépannage&nbsp;: <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a></li>
+          <li data-perso-masquer><a href="mailto:contact@calibre-electricite.example">contact@calibre-electricite.example</a></li>
+          <li data-perso-seul><a href="#devis">Formulaire de demande de devis</a></li>
+          <li data-perso-seul data-perso-remplacer="Secteur&nbsp;: {commune} et alentours">Secteur</li>
         </ul>
-        <p class="pied__horaires">Lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h<br>Samedi, 9&nbsp;h&nbsp;–&nbsp;12&nbsp;h</p>
+        <p class="pied__horaires" data-perso-masquer>Lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h<br>Samedi, 9&nbsp;h&nbsp;–&nbsp;12&nbsp;h</p>
       </div>
       <div>
         <h2 class="pied__titre">Communes desservies</h2>
-        <p>Montlignon, Saint-Prix, Eaubonne, Ermont, Andilly, Margency, Montmorency, Soisy-sous-Montmorency, Saint-Leu-la-Forêt, Domont, Taverny, Bouffémont.</p>
+        <p data-perso-remplacer="{zone}.">Montlignon, Saint-Prix, Eaubonne, Ermont, Andilly, Margency, Montmorency, Soisy-sous-Montmorency, Saint-Leu-la-Forêt, Domont, Taverny, Bouffémont.</p>
       </div>
       <div>
         <h2 class="pied__titre">Plan du site</h2>
@@ -420,7 +426,7 @@
     <div class="wrap legal">
       <section id="mentions" aria-labelledby="mentions-titre">
         <h2 id="mentions-titre">Mentions légales</h2>
-        <p>Calibre Électricité est une entreprise fictive, créée pour une démonstration. Ses dirigeants, ses coordonnées (adresse inventée, numéros réservés par l’Arcep aux œuvres de fiction, adresse e-mail en .example), ses tarifs, ses avis, ses réalisations et ses qualifications (Qualifelec, IRVE, garantie décennale) sont fictifs.</p>
+        <p data-perso-remplacer="Maquette préparée par Axion Studio pour {nom}, non publiée. Les textes sont des propositions à valider ensemble et les photos sont des images d’illustration.">Calibre Électricité est une entreprise fictive, créée pour une démonstration. Ses dirigeants, ses coordonnées (adresse inventée, numéros réservés par l’Arcep aux œuvres de fiction, adresse e-mail en .example), ses tarifs, ses avis, ses réalisations et ses qualifications (Qualifelec, IRVE, garantie décennale) sont fictifs.</p>
         <p>Site édité par Axion Studio&nbsp;: voir les <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>. Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Images d’illustration.</p>
       </section>
       <section id="confidentialite" aria-labelledby="confidentialite-titre">
@@ -429,7 +435,7 @@
       </section>
     </div>
 
-    <p class="wrap pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
+    <p class="wrap pied__demo" data-perso-remplacer="Maquette réalisée par Axion Studio, non publiée. Images d’illustration.">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>
 </body>

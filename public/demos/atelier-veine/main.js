@@ -1,7 +1,11 @@
 // Atelier Veine : concept de démonstration Axion Studio (entreprise fictive).
 // GSAP, ScrollTrigger, SplitText et Lenis sont chargés en scripts classiques (globals).
 
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant tout découpage ou animation.
+if (window.axionPerso) await window.axionPerso.pret;
+
 const root = document.documentElement;
+const perso = root.classList.contains('perso');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 // État partagé entre le défilement et la scène 3D (chargée plus tard).
@@ -124,11 +128,11 @@ function setupForm() {
   // Chaque règle renvoie un message (la cause et comment corriger) ou une chaîne vide.
   const rules = new Map([
     [type, () => (type.value ? '' : 'Type de projet manquant : choisissez-en un dans la liste, ou « Autre ».')],
-    [nom, () => (nom.value.trim() ? '' : 'Nom manquant : indiquez votre nom pour que Mathis sache qui rappeler.')],
+    [nom, () => (nom.value.trim() ? '' : (perso ? 'Nom manquant : indiquez votre nom pour que l’on sache qui rappeler.' : 'Nom manquant : indiquez votre nom pour que Mathis sache qui rappeler.'))],
     [commune, () => (commune.value.trim() ? '' : 'Commune manquante : indiquez où se trouve le meuble ou le chantier.')],
     [tel, () => {
       const n = tel.value.replace(/\D/g, '').length;
-      if (!n) return 'Téléphone manquant : indiquez un numéro où Mathis peut vous rappeler.';
+      if (!n) return perso ? 'Téléphone manquant : indiquez un numéro où l’on peut vous rappeler.' : 'Téléphone manquant : indiquez un numéro où Mathis peut vous rappeler.';
       return n >= 10 ? '' : 'Numéro incomplet : saisissez les 10 chiffres du numéro (les espaces sont acceptés).';
     }],
     [email, () => {
@@ -195,13 +199,14 @@ function setupForm() {
       btn.textContent = label;
       const p1 = document.createElement('p');
       const strong = document.createElement('strong');
-      strong.textContent = `Merci ${nom.value.trim()}, votre demande est bien arrivée à l’atelier.`;
+      strong.textContent = perso ? `Merci ${nom.value.trim()}, votre demande est bien arrivée.` : `Merci ${nom.value.trim()}, votre demande est bien arrivée à l’atelier.`;
       p1.append(strong);
       const p2 = document.createElement('p');
       p2.textContent = 'Mathis vous rappelle sous 48 h ouvrées pour en parler et fixer la visite.';
       const p3 = document.createElement('p');
       p3.textContent = 'Ceci est une démonstration : rien n’a été envoyé ni enregistré.';
-      status.append(p1, p2, p3);
+      if (perso) status.append(p1, p3);
+      else status.append(p1, p2, p3);
       status.classList.add('is-visible');
       status.focus({ preventScroll: true });
       status.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -248,6 +253,7 @@ function buildScroll() {
 
   // Titres de section : lignes qui montent derrière un masque
   document.querySelectorAll('.split-title').forEach((title) => {
+    if (!title.getClientRects().length) return;
     SplitText.create(title, {
       type: 'lines',
       mask: 'lines',
@@ -310,7 +316,9 @@ function buildScroll() {
       scrollTrigger: { trigger: '.hero', start: sousEntete, end: '+=20%', scrub: true },
     });
 
-    // Méthode : les quatre étapes se succèdent sur une hauteur d'écran.
+    // Méthode : les étapes se succèdent sur une hauteur d'écran (si la section est affichée).
+    const affiche = (sel) => { const el = document.querySelector(sel); return !!el && el.getClientRects().length > 0; };
+    if (affiche('.methode')) {
     root.classList.add('pin-methode');
     const steps = gsap.utils.toArray('.step');
     gsap.set(steps.slice(1), { opacity: 0, y: 30 });
@@ -326,8 +334,10 @@ function buildScroll() {
         .to(step, { opacity: 1, y: 0, duration: 0.45 }, i + 0.3);
     });
     methodTl.fromTo('.methode-bar i', { scaleX: 0.25 }, { scaleX: 1, ease: 'none', duration: steps.length - 0.25 }, 0.25);
+    }
 
-    // Galerie : défilement horizontal court.
+    // Galerie : défilement horizontal court (si la section est affichée).
+    if (affiche('.pieces')) {
     root.classList.add('pin-pieces');
     const track = document.querySelector('.gallery-track');
     const distance = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
@@ -338,6 +348,7 @@ function buildScroll() {
         trigger: '.pieces', start: sousEntete, end: () => '+=' + distance(), pin: true, scrub: 0.6, invalidateOnRefresh: true,
       },
     });
+    }
     return () => root.classList.remove('pin-methode', 'pin-pieces');
   });
 

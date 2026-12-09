@@ -3,6 +3,8 @@
 // import de la prospection, création du compte de l'espace client depuis une fiche. Contrat : docs/crm-admin.md.
 // Chargé par crm.php (crm_route, crm_erreur, crm_db). Logique reprise du CRM local (~/Desktop/axion-crm/server/routes).
 
+require_once __DIR__ . '/_crm_maquettes.php';
+
 const CRM_REL_TYPES = ['prospect', 'client', 'ancien_client', 'partenaire'];
 const CRM_REL_STATUTS = ['à analyser', 'à contacter', 'appelé', 'rappeler', 'intéressé', 'pas intéressé', 'désinscrit'];
 const CRM_REL_ACTIVITES = ['appel', 'email', 'rdv', 'note', 'courrier'];   // « systeme » : réservé au journal automatique
@@ -200,6 +202,7 @@ crm_route('GET', '/entreprises/:id', function ($p) {
     'devis' => crm_rel_tous('SELECT * FROM crm_devis WHERE entreprise_id = ? ORDER BY date DESC, id DESC', [$id]),
     'factures' => crm_rel_tous('SELECT * FROM crm_factures WHERE entreprise_id = ? ORDER BY date DESC, id DESC', [$id]),
     'client' => crm_rel_client($e['client_id'] !== null ? (int) $e['client_id'] : null),
+    'maquette' => crm_maq_resume($id),   // maquette personnalisée : adresse et ouvertures, ou null
   ];
 });
 
@@ -642,12 +645,14 @@ function crm_rel_importer_prospects(array $corps): array {
   if (!mb_check_encoding($csv, 'UTF-8')) crm_erreur(422, 'Le fichier doit être enregistré en UTF-8.', ['csv' => 'Encodage non reconnu.']);
   $fiches = crm_rel_textes_par_siren($corps['fiches'] ?? null, 'fiches');
   $scripts = crm_rel_textes_par_siren($corps['scripts'] ?? null, 'scripts');
+  $maquettes = $corps['maquettes'] ?? null;   // { siren: maquette } (_crm_maquettes.php) ; absent : rien ne change
+  crm_maq_format($maquettes);
   [$cles, $objets] = crm_rel_lire_csv($csv, ';');
   if (!in_array('siren', $cles, true) || !in_array('nom', $cles, true))
     crm_erreur(422, 'Ce fichier ne ressemble pas à prospects.csv' . CRM_REL_DP . ' colonnes ' . CRM_REL_G1 . 'siren' . CRM_REL_G2 . ' et ' . CRM_REL_G1 . 'nom' . CRM_REL_G2 . ' attendues, séparées par ' . CRM_REL_G1 . ';' . CRM_REL_G2 . '.', ['csv' => 'En-têtes non reconnus.']);
 
   $bilan = ['ajoutes' => 0, 'mis_a_jour' => 0, 'inchanges' => 0, 'ignores' => 0];
-  crm_rel_transaction(function () use ($objets, $fiches, $scripts, &$bilan) {
+  crm_rel_transaction(function () use ($objets, $fiches, $scripts, $maquettes, &$bilan) {
     foreach ($objets as $o) {
       $g = fn($k, $max = 250) => text($o[$k] ?? '', $max);
       $siren = preg_replace('/\s+/', '', $g('siren', 20));
@@ -703,8 +708,11 @@ function crm_rel_importer_prospects(array $corps): array {
       if (crm_rel_note($id, $scripts[$siren] ?? null, "Script d'appel", crm_rel_script_modifiable($id, $statut))) $change = true;
       if ($e) $bilan[$change ? 'mis_a_jour' : 'inchanges']++;
     }
+    // Après les fiches : une maquette peut viser une entreprise ajoutée par ce même import
+    if ($maquettes !== null) $bilan['maquettes'] = crm_maq_importer($maquettes);
     crm_journaliser(null, 'Import de la prospection' . CRM_REL_DP . " {$bilan['ajoutes']} ajoutée(s), {$bilan['mis_a_jour']} mise(s) à jour, {$bilan['inchanges']} inchangée(s)"
-      . ($bilan['ignores'] ? ", {$bilan['ignores']} ligne(s) ignorée(s)" : ''));
+      . ($bilan['ignores'] ? ", {$bilan['ignores']} ligne(s) ignorée(s)" : '')
+      . (isset($bilan['maquettes']) ? ", {$bilan['maquettes']['enregistrees']} maquette(s) enregistrée(s), " . count($bilan['maquettes']['refusees']) . ' refusée(s)' : ''));
   });
   return $bilan;
 }

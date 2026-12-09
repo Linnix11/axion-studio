@@ -356,3 +356,22 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .anim .reveal:not(.is-in) { opacity: 1; transform: none; }
 }
+
+/* Maquette personnalisée (?pour=…, voir ../_lib/perso.js) : sans effet sur la démo normale */
+html.perso .top__brand { white-space: normal; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
+html.perso .top__brand svg { flex: none; }
+@media (max-width: 560px) {
+  html.perso .top__brand { font-size: 1.05rem; }
+  /* Place pour le nom du prospect : le bouton d'appel garde son icône, son libellé reste lu par les lecteurs d'écran */
+  html.perso .top__tel { padding: 0 13px; }
+  html.perso .top__tel-court { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+html.perso .cta-mobile a { white-space: normal; text-align: center; line-height: 1.15; padding: 0 12px; }
+html.perso .top__tel.perso-vide + .top__menu { margin-left: auto; }
+html.perso .cartes > .carte:nth-child(6n+2) { --teinte: #b8cbd9 !important; }
+html.perso .cartes > .carte:nth-child(6n+3) { --teinte: #ddd1bf !important; }
+html.perso .cartes > .carte:nth-child(6n+4) { --teinte: #cfc6de !important; }
+html.perso .cartes > .carte:nth-child(6n+5) { --teinte: #ecd59f !important; }
+html.perso .cartes > .carte:nth-child(6n) { --teinte: #e8c4b8 !important; }
+@media (min-width: 1040px) { html.perso .etapes { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+html.perso .cta-mobile:has(> .perso-vide) { grid-template-columns: 1fr; }

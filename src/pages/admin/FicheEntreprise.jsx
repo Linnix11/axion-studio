@@ -251,6 +251,20 @@ function NouvelleNote({ entrepriseId }) {
 
 // ---------- Page ----------
 
+/** « 2026-12-12 10:05:00 » → « 12/12 à 10 h 05 » */
+const jourHeure = d => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)} à ${Number(d.slice(11, 13))} h ${d.slice(14, 16)}` : '')
+
+/** Maquette personnalisée : ouvertures par le prospect (celles faites depuis l'administration ne comptent pas). */
+function LigneMaquette({ m }) {
+  return (
+    <p className="mt-2 text-sm text-muted">
+      Maquette{' '}: {m.vues > 0 ? `ouverte ${m.vues} fois, dernière le ${jourHeure(m.derniere_vue)}` : 'pas encore ouverte'}
+      {' · '}
+      <a href={m.url} target="_blank" rel="noopener" className={textLink}>Voir<span className="sr-only"> la maquette (nouvel onglet)</span></a>
+    </p>
+  )
+}
+
 export default function FicheEntreprise({ id, tableau }) {
   const navigate = useNavigate()
   const { donnees, erreur, introuvable, chargement, recharger } = useDonnees(`/entreprises/${id}`)
@@ -266,7 +280,7 @@ export default function FicheEntreprise({ id, tableau }) {
         : <EtatChargement chargement={chargement} erreur={erreur} recharger={recharger} />}
     </div>
   )
-  const { entreprise: e, contacts = [], affaires = [], activites = [], taches = [], devis = [], factures = [], client = null } = donnees
+  const { entreprise: e, contacts = [], affaires = [], activites = [], taches = [], devis = [], factures = [], client = null, maquette = null } = donnees
   const historique = [...activites].sort((a, b) => String(b.date).localeCompare(String(a.date)) || b.id - a.id)
   const tachesTriees = [...taches].sort((a, b) => (a.fait - b.fait) || String(a.echeance || '9').localeCompare(String(b.echeance || '9')))
   const dire = (texte, ton = 'ok') => setMessage({ ton, texte })
@@ -289,6 +303,7 @@ export default function FicheEntreprise({ id, tableau }) {
             {client && <a href="#espace-client" className={`${textLink} text-sm`}>Espace client</a>}
             <span>{[e.metier, e.commune].filter(Boolean).join(' · ')}</span>
           </div>
+          {maquette && <LigneMaquette m={maquette} />}
         </div>
         <div className="flex flex-wrap gap-3">
           <button type="button" className={btn.primary} onClick={() => setModale({ type: 'appel' })}>Noter un appel</button>

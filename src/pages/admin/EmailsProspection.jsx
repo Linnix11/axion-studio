@@ -6,7 +6,7 @@
 // Serveur : public/api/crm/_crm_emails.php, _crm_brouillons.php et _crm_envoi_file.php.
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { btn } from '../../components/ui'
+import { btn, textLink } from '../../components/ui'
 import { crm, Modale, Pastille, Vide } from '../../espace/crm'
 import { Alert, Field, card, depuis, input, n } from '../../espace/ui'
 import { petit } from './n8n'
@@ -416,6 +416,12 @@ export default function EmailsProspection() {
                     <span className="block text-sm break-words">{p.objet}</span>
                   </span>
                 </span>
+                {/* Maquette personnalisée : ouverte connecté en administrateur, la vue ne compte pas */}
+                {p.maquette && (
+                  <a href={p.maquette} target="_blank" rel="noopener" className={`${textLink} inline-flex min-h-11 items-center text-sm`}>
+                    Voir la maquette<span className="sr-only"> de {p.nom} (nouvel onglet)</span>
+                  </a>
+                )}
                 {p.en_file
                   ? <Pastille ton="bleu">Dans la file d’envoi</Pastille>
                   : <button type="button" className={btn.ghost} onClick={() => { setEnvoye(null); setProgramme(null); setOuvert(p) }}>Relire et envoyer</button>}

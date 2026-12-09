@@ -1,4 +1,5 @@
-(function () {
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+(function (demarrer) { if (window.axionPerso) window.axionPerso.pret.then(demarrer); else demarrer(); })(function () {
   'use strict';
 
   var html = document.documentElement;
@@ -105,6 +106,19 @@
   var bouton = form.querySelector('[type="submit"]');
   var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+  // Maquette personnalisée : ni prénom ni promesse de l'entreprise fictive dans les messages
+  if (html.classList.contains('perso')) {
+    var fNom = document.getElementById('f-nom');
+    if (fNom) fNom.setAttribute('data-erreur', 'Indiquez votre nom pour que nous sachions qui rappeler.');
+    var merci = modele && modele.content.querySelector('p');
+    if (merci) {
+      merci.textContent = '';
+      var fort = document.createElement('strong');
+      fort.textContent = 'Merci, votre demande est bien arrivée.';
+      merci.appendChild(fort);
+    }
+  }
+
   var unites = function () {
     var liste = [];
     Array.prototype.forEach.call(form.elements, function (el) {
@@ -199,4 +213,4 @@
       statut.focus();
     }, 600);
   });
-})();
+});

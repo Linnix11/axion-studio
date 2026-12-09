@@ -12,8 +12,9 @@
 // POST {"action":"moteur"}
 //   → applique les règles d'automatisation du CRM (à appeler toutes les 15 minutes) et renvoie le bilan.
 //
-// POST {"action":"prospects","csv":"…","fiches":{siren:texte},"scripts":{siren:texte}}
-//   → importe la prospection dans le CRM (envoyé par scripts/envoyer-prospects.mjs après chaque tournée des agents).
+// POST {"action":"prospects","csv":"…","fiches":{siren:texte},"scripts":{siren:texte},"maquettes":{siren:maquette}}
+//   → importe la prospection dans le CRM (envoyé par scripts/envoyer-prospects.mjs après chaque tournée des agents) ;
+//     maquettes personnalisées vérifiées par _crm_maquettes.php, bilan dans « maquettes » : { enregistrees, inchangees, figees, refusees }.
 //
 // POST {"action":"brouillons-a-faire","limite":20}
 //   → prospects « à contacter » avec e-mail et texte prêt (objet, message), sans brouillon déjà créé (workflow n8n « 2. Brouillons »).

@@ -306,7 +306,8 @@ function crm_br_liste(): array {
   $b = crm_br_api_boite();
   $a = crm_br_a_faire(50);
   $enFile = crm_ef_entreprises_en_file();
-  foreach ($a['prospects'] as &$p) $p['en_file'] = isset($enFile[$p['id']]);
+  $maquettes = crm_maq_urls(array_column($a['prospects'], 'id'));   // « Voir la maquette » (l'API ne compte pas les vues de l'administrateur)
+  foreach ($a['prospects'] as &$p) { $p['en_file'] = isset($enFile[$p['id']]); $p['maquette'] = $maquettes[$p['id']] ?? null; }
   unset($p);
   return ['boite' => crm_br_boite(), 'pret' => isset($b['id']), 'message' => $b['erreur'] ?? '',
           'signature' => crm_br_signature_texte(), 'logo' => '/img/logo-email.png'] + $a;

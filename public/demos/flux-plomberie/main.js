@@ -1,5 +1,6 @@
 // Flux Plomberie : démo Axion Studio. Apparitions discrètes, menu mobile, formulaire qui n'envoie rien.
-(function () {
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+(function (demarrer) { if (window.axionPerso) window.axionPerso.pret.then(demarrer); else demarrer(); })(function () {
   'use strict';
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -137,8 +138,8 @@
       form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
       var liste = form.querySelector('.depot__liste'); if (liste) liste.textContent = '';
       ok.innerHTML = '<p class="form__ok-titre">Merci, votre demande est bien arrivée.</p>' +
-        '<p>Nous vous rappelons sous 24&nbsp;h ouvrées pour vous proposer un créneau. Si l’eau coule encore, appelez directement le 06&nbsp;39&nbsp;98&nbsp;32&nbsp;40.</p>' +
+        (root.classList.contains('perso') ? '' : '<p>Nous vous rappelons sous 24&nbsp;h ouvrées pour vous proposer un créneau. Si l’eau coule encore, appelez directement le 06&nbsp;39&nbsp;98&nbsp;32&nbsp;40.</p>') +
         '<p class="form__demo">Démonstration&nbsp;: rien n’a été envoyé, aucune donnée n’a quitté votre appareil.</p>';
     }, 600);
   });
-})();
+});

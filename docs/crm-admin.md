@@ -35,8 +35,9 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 ### Relation (`_crm_relation.php`)
 - `GET /entreprises?q=&type=&statut=` → `[{ ...entreprise, nb_affaires, prochaine_tache }]` ; `POST /entreprises` ; `PUT /entreprises/:id` ;
   `DELETE /entreprises/:id` (refusé si facture émise ou compte de l'espace client lié)
-- `GET /entreprises/:id` → `{ entreprise, contacts, affaires, activites, taches, devis, factures, client }` où `client` = le compte de l'espace
-  client lié (id, compte, derniere_connexion) ou null
+- `GET /entreprises/:id` → `{ entreprise, contacts, affaires, activites, taches, devis, factures, client, maquette }` où `client` = le compte de l'espace
+  client lié (id, compte, derniere_connexion) ou null, et `maquette` = `{ url, dossier, vues, premiere_vue, derniere_vue, maj_le }` ou null
+  (voir « Maquettes personnalisées »)
 - `POST /entreprises/:id/contacts` ; `PUT /contacts/:id` ; `DELETE /contacts/:id`
 - `POST /entreprises/:id/activites` `{ type, resume, resultat, statut_prospection?, rappel_le? }` (crée la tâche de rappel si `rappel_le`)
 - `POST /entreprises/:id/espace-client` : crée le compte de l'espace client à partir de la fiche (réutilise `create_client()` de `_crm.php`,
@@ -48,7 +49,8 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 - `GET /recherche?q=` → `{ entreprises, contacts }`
 - `POST /import/prospects` `{ csv, fiches: { siren: texte }, scripts: { siren: texte } }` : textes envoyés par l'interface (fichiers choisis
   sur le Mac : `prospects.csv`, `fiches/*.md`, `contacts/*.md`) ; dédoublonne par siren ; ne sort jamais une entreprise de `désinscrit` ;
-  renvoie `{ ajoutes, mis_a_jour, inchanges }`
+  renvoie `{ ajoutes, mis_a_jour, inchanges }` ; champ facultatif `maquettes: { siren: objet }` (voir « Maquettes personnalisées »), le bilan
+  reçoit alors `maquettes: { enregistrees, inchangees, figees, refusees: [{ siren, raison }] }`
   (même import par `n8n.php`, action `prospects`, avec le jeton de n8n : envoyé depuis le Mac par `scripts/envoyer-prospects.mjs`)
 
 ### Ventes (`_crm_ventes.php`)
@@ -79,7 +81,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   automatisation n8n d'un client passe en erreur, résumé quotidien par e-mail à 8 h.
 
 ### E-mails de prospection (`_crm_emails.php`, fonctions dans `_crm_brouillons.php`) : onglet « E-mails »
-- `GET /emails-prospection` → `{ boite, pret, message, prospects: [{ id, nom, email, metier, commune, objet, message, en_file }], sans_texte, adresse_differente }` :
+- `GET /emails-prospection` → `{ boite, pret, message, prospects: [{ id, nom, email, metier, commune, objet, message, en_file, maquette }], sans_texte, adresse_differente }` :
   prospects « à contacter » avec une adresse publiée et l'e-mail rédigé par les agents (section « E-mail » du script de contact),
   sans e-mail déjà envoyé, les mieux notés d'abord. `pret` : la clé d'API donne accès à la boîte (sinon `message` dit pourquoi).
 - `POST /emails-prospection/:id/envoyer { objet, message }` → `{ envoye_a }` : envoi par l'API Mail de Hostinger
@@ -118,7 +120,8 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 - Heures prévues recalculées à chaque passage, mise en file et annulation : à l'écart réglé (2 minutes au moins) dans les heures d'envoi, plafond respecté.
 - **Envoi automatique** (`envoi_auto` = oui ; `crm_ef_auto()`, au début de chaque passage, n8n ou onglet) : met d'abord en file (origine `auto`),
   dans l'ordre de `crm_br_a_faire` (les mieux notés d'abord), les e-mails prêts ni envoyés ni en file, avec les contrôles de la mise en file à la
-  main, plus une exigence : au moins un lien de démo, et une démo qui existe (sans lien : « Aucun lien de démo »). Jamais plus que ce que le
+  main, plus deux exigences : au moins un lien de démo, vers une démo qui existe (sans lien : « Aucun lien de démo »), et chaque lien de démo est la
+  **maquette personnalisée de cette entreprise** (`/maquette/<jeton>/` ou `?pour=<jeton>` de sa ligne `crm_maquettes`), sinon « Maquette personnalisée manquante ». Jamais plus que ce que le
   plafond permet d'envoyer dans les 2 jours ouvrés à venir (file comprise, `crm_ef_auto_places()`). Rien en pause. Transaction `BEGIN IMMEDIATE`.
   Activité « E-mail de prospection mis en file automatiquement » sur la fiche. Un refus est gardé dans `crm_envois_auto_refus` (empreinte = adresse,
   objet, message) : réexaminé seulement si le texte de la fiche change. Jamais repris non plus, au même texte : un e-mail annulé par Arthur ou
@@ -139,6 +142,40 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   15 minutes), créé inactif. L'onglet signale quand n8n n'est pas passé depuis 30 minutes.
 - Pas d'en-tête `List-Unsubscribe` (l'API Mail n'accepte pas d'en-têtes personnalisés) : la désinscription reste la réponse « STOP ».
 - Tests : `scripts/test-crm-envoi-file.py` (fausse API Mail, horloge simulée par `CRM_HORLOGE_FICHIER`, uniquement en test).
+
+### Maquettes personnalisées (`_crm_maquettes.php`, API publique `public/api/maquette.php`)
+Chaque e-mail de prospection envoyé automatiquement pointe vers une maquette du site du prospect : `https://axionstudio.fr/maquette/<jeton>/` (adresse propre, réécrite par `.htaccess` vers
+`public/api/maquette-page.php`, qui sert la page de la démo avec des adresses de fichiers absolues, le titre et la description de la maquette,
+et le jeton dans `<meta name="axion-maquette">` ; l'ancienne forme `https://axionstudio.fr/demos/<dossier>/?pour=<jeton>` marche aussi)
+(`<dossier>` : une démo de `public/demos/`, hors `_lib` ; `<jeton>` : 24 caractères hexadécimaux minuscules). La démo (`public/demos/_lib/perso.js`)
+appelle l'API publique et remplit la page ; sans `?pour=` ou avec un jeton inconnu, la démo fictive s'affiche normalement.
+- **Fichier par prospect** : `~/Documents/Axion-prospection/maquettes/<siren>.json` (écrit par l'agent de prospection, jamais dans le dépôt) :
+  `{ version: 1, jeton, dossier, entreprise: { nom, metier, commune, departement?, telephone?, zone }, titre_page, hero: { surtitre, titre, texte },
+  prestations: [{ titre, texte }], atouts: [texte], etapes: [{ titre, texte }], faq: [{ q, r }], cta }`.
+- **Import** : `scripts/envoyer-prospects.mjs` lit `maquettes/*.json` et les envoie dans `maquettes` (`POST /import/prospects` ou n8n `prospects`) ; il affiche
+  « 42 maquettes enregistrées, 1 refusée : » puis `<siren> <raison>` (un JSON illisible est signalé sur le Mac et pas envoyé). Le serveur vérifie
+  strictement chaque fichier et le refuse en entier, avec la raison, s'il ne respecte pas : champs exactement ceux ci-dessus (inconnu ou manquant :
+  refus ; `departement` et `telephone` facultatifs, `telephone` vide accepté), `version` 1, jeton de 24 hexadécimaux minuscules et pas déjà pris par
+  une autre entreprise, dossier existant, texte brut sur une ligne (ni `<`, `>`, entité HTML, lien, adresse e-mail, retour à la ligne ou caractère
+  invisible), longueurs (nom 80, métier 2 à 6 mots et 60, commune 80, département 60, téléphone français, zone 4 à 10 communes de 60, titre_page 120,
+  surtitre 60, titre 70, texte 260, prestations 3 à 6 de 50 / 200, atouts 2 à 4 de 90, étapes 3 à 4 de 50 / 160, FAQ 3 à 4 de 90 / 260, cta 40).
+  L'entreprise doit exister (dans le CSV du même import ou déjà dans le CRM) et ne pas être désinscrite.
+- **Mise à jour** : une maquette déjà enregistrée est remplacée tant qu'aucun e-mail de prospection n'est parti (activité « E-mail de prospection envoyé »
+  ou file `envoi` / `envoyé`) ; ensuite elle est **figée**, jeton compris (compté dans `figees`). Tant qu'un e-mail en file d'attente porte son lien,
+  le contenu peut changer mais pas le jeton ni le dossier (refus). Chaque enregistrement efface le refus mémorisé de l'envoi automatique pour cette
+  fiche (`crm_envois_auto_refus`) : l'e-mail est réexaminé au passage suivant. Historique : « Maquette personnalisée enregistrée / mise à jour (import) ».
+- **Table** `crm_maquettes` : `id, entreprise_id (unique), jeton (unique), dossier, contenu (JSON sans le jeton), cree_le, maj_le, vues, premiere_vue, derniere_vue`.
+- **API publique** `GET /api/maquette.php?t=<jeton>` (sans connexion) → 200 `{ ok: true, dossier, contenu }` ; 404 `{ ok: false }` si le jeton est
+  inconnu ou mal formé ; 405 si ce n'est pas un GET ; 429 au-delà de 60 appels par heure et par adresse IP (`hit_limit`, `client_ip`). En-têtes
+  `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow` (`.htaccess` ne la met pas en cache : ses règles visent `.js`, `.css`, `.woff2`, `.html`
+  et elle ne commence pas par « _ »). Chaque appel compte une ouverture ; la première (transaction `BEGIN IMMEDIATE`, une seule fois) ajoute
+  l'activité « A ouvert sa maquette », la tâche du jour « Appeler <Entreprise> : il a ouvert sa maquette » (priorité haute) et envoie une alerte
+  à `email_alertes` (`send_mail()`, après la réponse). Prospect désinscrit : l'ouverture est notée, sans tâche ni alerte.
+  **Ne comptent pas** : l'administrateur connecté (session active, par exemple « Voir la maquette » depuis le CRM) et les robots (agent utilisateur
+  contenant bot, crawl, spider, headless, lighthouse, preview, scanner…).
+- **Écrans** : onglet E-mails, lien « Voir la maquette » (nouvel onglet) à côté de chaque e-mail qui en a une ; fiche entreprise, ligne
+  « Maquette : ouverte 3 fois, dernière le 12/12 à 10 h 05 » ou « pas encore ouverte », avec un lien « Voir ».
+- Tests : `scripts/test-crm-maquettes.py` (base de test, fausse API Mail, prospects inventés).
 
 ### Réponses aux e-mails de prospection (`_crm_reponses.php`) : onglet « Réponses »
 - Relève de la boîte de réception (`INBOX`) de `arthur.champagne@axionstudio.fr` par l'API Mail de Hostinger, même jeton que l'envoi

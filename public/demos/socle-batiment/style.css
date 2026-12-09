@@ -345,3 +345,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--orange); outline
   .btn, .barre-mobile a { transition: none; }
   .barre-mobile { transition: none; }
 }
+
+/* Maquette personnalisée (../_lib/perso.js, adresse avec ?pour=…) : rien ne change sans elle */
+html.perso .top__brand { white-space: normal; min-width: 0; line-height: 1.15; }
+html.perso .top__brand bdi { min-width: 0; overflow-wrap: anywhere; }
+html.perso .top__tel.perso-vide + .top__menu { margin-left: auto; }
+html.perso .barre-mobile:has(> .perso-vide) { grid-template-columns: 1fr; }
+@media (min-width: 900px) { html.perso .steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; } }
+html.perso .demo-flag > span { text-transform: none; letter-spacing: .02em; }
+html.perso .barre-mobile a { text-align: center; line-height: 1.2; }

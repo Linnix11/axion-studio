@@ -1,4 +1,5 @@
-(function () {
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+(function (demarrer) { if (window.axionPerso) window.axionPerso.pret.then(demarrer); else demarrer(); })(function () {
   'use strict';
 
   var html = document.documentElement;
@@ -99,6 +100,17 @@
   var bouton = form.querySelector('[type="submit"]');
   var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   bouton.disabled = false;
+
+  // Maquette personnalisée : pas de promesse de l'entreprise fictive dans le message de confirmation
+  if (html.classList.contains('perso')) {
+    var merci = modele && modele.content.querySelector('p');
+    if (merci) {
+      merci.textContent = '';
+      var fort = document.createElement('strong');
+      fort.textContent = 'Merci, votre demande est bien arrivée.';
+      merci.appendChild(fort);
+    }
+  }
 
   // Nombre de photos choisies
   var photos = document.getElementById('f-photos');
@@ -206,4 +218,4 @@
       statut.focus();
     }, 600);
   });
-})();
+});

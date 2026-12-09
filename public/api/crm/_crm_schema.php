@@ -148,6 +148,19 @@ function crm_db(): PDO {
       entreprise_id INTEGER PRIMARY KEY REFERENCES crm_entreprises(id) ON DELETE CASCADE,
       empreinte TEXT NOT NULL, raison TEXT NOT NULL DEFAULT '', le INTEGER NOT NULL
     );
+    -- Maquettes personnalisées (_crm_maquettes.php) : une par entreprise, ouverte par /demos/<dossier>/?pour=<jeton>.
+    -- contenu = l'objet JSON importé, sans le jeton. Dates au format 'AAAA-MM-JJ HH:MM:SS' (heure locale).
+    CREATE TABLE IF NOT EXISTS crm_maquettes (
+      id INTEGER PRIMARY KEY,
+      entreprise_id INTEGER NOT NULL UNIQUE REFERENCES crm_entreprises(id) ON DELETE CASCADE,
+      jeton TEXT NOT NULL UNIQUE,                       -- 24 caractères hexadécimaux minuscules
+      dossier TEXT NOT NULL,                            -- démo de public/demos/
+      contenu TEXT NOT NULL,
+      cree_le TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+      maj_le TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+      vues INTEGER NOT NULL DEFAULT 0,                  -- ouvertures par le prospect (jamais celles de l'administrateur)
+      premiere_vue TEXT, derniere_vue TEXT
+    );
     CREATE INDEX IF NOT EXISTS idx_crm_affaires_etape ON crm_affaires(etape);
     CREATE INDEX IF NOT EXISTS idx_crm_activites ON crm_activites(entreprise_id, date);
     CREATE INDEX IF NOT EXISTS idx_crm_taches ON crm_taches(fait, echeance);

@@ -11,9 +11,11 @@
 // Hostinger refuse 3 fois de suite (clé refusée, accès refusé, trop d'envois, panne) : la file se met en pause.
 // Passages : n8n.php, action « envoi-file » (workflow n8n 4, toutes les 2 minutes), et l'onglet E-mails tant qu'il est ouvert (secours).
 // Envoi automatique (Paramètres, « envoi_auto », non par défaut) : chaque passage met d'abord en file les e-mails prêts, avec les mêmes
-// contrôles que la mise en file à la main, sans dépasser ce que le plafond permet d'envoyer dans les 2 jours ouvrés à venir (crm_ef_auto).
+// contrôles que la mise en file à la main, sans dépasser ce que le plafond permet d'envoyer dans les 2 jours ouvrés à venir (crm_ef_auto),
+// et seulement avec le lien de la maquette personnalisée de l'entreprise (crm_maq_controle_auto, _crm_maquettes.php).
 // Contrat : docs/crm-admin.md. Tests : scripts/test-crm-envoi-file.py.
 require_once __DIR__ . '/_crm_brouillons.php';
+require_once __DIR__ . '/_crm_maquettes.php';
 
 const CRM_EF_PAR_JOUR = 30;            // plafond par défaut
 const CRM_EF_PAR_JOUR_MAX = 60;
@@ -181,24 +183,21 @@ function crm_ef_controle_contenu(string $objet, string $message): string {
 }
 
 /** Démos publiées sur le site : dossiers de public/demos (hors _lib) qui ont une page index.html. */
-function crm_ef_demos(): array {
-  static $demos = null;
-  if ($demos !== null) return $demos;
-  $demos = [];
-  foreach (glob(dirname(__DIR__, 2) . '/demos/*', GLOB_ONLYDIR) ?: [] as $dossier) {
-    $nom = basename($dossier);
-    if ($nom[0] !== '_' && $nom[0] !== '.' && is_file("$dossier/index.html")) $demos[$nom] = true;
-  }
-  return $demos;
-}
+function crm_ef_demos(): array { return crm_maq_demos(); }
 
 /**
- * Liens de démo (https://axionstudio.fr/demos/<dossier>/) : chacun doit viser une démo qui existe sur le site.
+ * Liens de démo (https://axionstudio.fr/demos/<dossier>/, avec ou sans « ?pour=<jeton> ») : chacun doit viser une démo qui existe sur le site.
  * $exiger (envoi automatique) : sans aucun lien de démo, l'e-mail ne part pas tout seul. '' si tout va bien, sinon la raison.
  */
 function crm_ef_controle_demo(string $objet, string $message, bool $exiger): string {
   preg_match_all('~(?:https?://)?(?:www\.)?axionstudio\.fr/demos(?:/([^\s/?#<>"\'»),;]*)|(?![\w-]))~iu', $objet . "\n" . $message, $m);
-  if (!$m[0]) return $exiger ? 'Aucun lien de démo dans le message : l’envoi automatique ne part qu’avec une démo vérifiée. Relisez-le et envoyez-le vous-même.' : '';
+  // Adresse propre d'une maquette personnalisée (/maquette/<jeton>/) : le jeton doit exister (le contrôle de l'envoi automatique
+  // vérifie en plus que c'est celui de cette entreprise)
+  preg_match_all('~(?:https?://)?(?:www\.)?axionstudio\.fr/maquette/([0-9a-f]{24})\b~iu', $objet . "\n" . $message, $maq);
+  foreach ($maq[1] as $i => $jeton)
+    if (!crm_maq_un('SELECT 1 AS ok FROM crm_maquettes WHERE jeton = ?', [$jeton]))
+      return "Lien de maquette inconnu ({$maq[0][$i]}) : importez la maquette de ce prospect ou corrigez le lien sur la fiche.";
+  if (!$m[0] && !$maq[0]) return $exiger ? 'Aucun lien de démo dans le message : l’envoi automatique ne part qu’avec une démo vérifiée. Relisez-le et envoyez-le vous-même.' : '';
   foreach ($m[1] as $i => $dossier) {
     $dossier = rtrim($dossier, '.');
     if ($dossier === '' || !isset(crm_ef_demos()[$dossier]))
@@ -216,6 +215,8 @@ function crm_ef_refus(array $p, array $enFile, array $adresses, bool $auto): str
   if (isset($enFile[$p['id']])) return 'Déjà dans la file d’envoi.';
   if (($raison = crm_ef_controle_contenu($p['objet'], $p['message'])) !== '') return $raison;
   if (($raison = crm_ef_controle_demo($p['objet'], $p['message'], $auto)) !== '') return $raison;
+  // Envoi automatique : le lien doit être la maquette personnalisée de CETTE entreprise (jeton et dossier), sinon « Maquette personnalisée manquante »
+  if ($auto && ($raison = crm_maq_controle_auto((int) $p['id'], $p['objet'], $p['message'])) !== '') return $raison;
   $st = crm_db()->prepare("SELECT COALESCE(e.nom, '?') FROM crm_envois_file f LEFT JOIN crm_entreprises e ON e.id = f.entreprise_id
     WHERE f.email = ? AND f.statut IN ('en_attente', 'envoi') LIMIT 1");
   $st->execute([$email]);

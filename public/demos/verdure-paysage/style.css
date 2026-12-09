@@ -318,3 +318,20 @@ a:active { opacity: .75; }
   .anim .reveal:not(.vu) { opacity: 1; transform: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Maquette personnalisée (?pour=…, voir ../_lib/perso.js) : sans effet sur la démo normale */
+html.perso .top__brand { white-space: normal; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
+html.perso .top__tel.perso-vide + .top__menu { margin-left: auto; }
+@media (max-width: 560px) {
+  html.perso .top__brand { font-size: 1.1rem; }
+  /* Place pour le nom du prospect : le bouton d'appel garde son icône, son libellé reste lu par les lecteurs d'écran */
+  html.perso .top__tel { padding: 0 .8rem; }
+  html.perso .top__tel-court { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Prestations d'abord, puis le déroulé d'un chantier sous son propre titre */
+html.perso #creation > .wrap { display: flex; flex-direction: column; }
+html.perso #creation .perso-etapes { order: 1; margin-top: 3rem; }
+html.perso .perso-etapes__titre { font-size: clamp(1.35rem, 3vw, 1.7rem); margin: 0; }
+html.perso .perso-etapes .etapes { margin-bottom: 0; }
+html.perso .barre-devis:has(> .perso-vide) { grid-template-columns: 1fr; }
+html.perso .barre-devis a { white-space: normal; text-align: center; line-height: 1.15; padding: 0 12px; }

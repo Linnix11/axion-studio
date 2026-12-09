@@ -1,5 +1,6 @@
 // Toits Martel : démo Axion Studio. En-tête, menu mobile, apparitions discrètes, formulaire qui n'envoie rien.
-(function () {
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+(function (demarrer) { if (window.axionPerso) window.axionPerso.pret.then(demarrer); else demarrer(); })(function () {
   'use strict';
 
   var html = document.documentElement;
@@ -194,8 +195,11 @@
       bouton.disabled = false;
       bouton.textContent = libelle;
       form.reset();
-      statut.appendChild(modele.content.cloneNode(true));
+      var merci = modele.content.cloneNode(true);
+      // Maquette personnalisée : pas de délai de rappel ni de numéro de l'entreprise fictive
+      if (html.classList.contains('perso')) { var p2 = merci.querySelectorAll('p')[1]; if (p2) p2.parentNode.removeChild(p2); }
+      statut.appendChild(merci);
       statut.focus();
     }, 600);
   });
-})();
+});

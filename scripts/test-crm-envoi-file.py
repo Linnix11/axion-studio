@@ -5,7 +5,8 @@ Démarre `php -S` sur une base neuve, une fausse API Mail de Hostinger (aucun e-
 (fichier lu par le site, variable CRM_HORLOGE_FICHIER), puis vérifie : mise en file, un seul envoi par passage, écart réglable
 (8 minutes par défaut, de 70 % à 130 %, jamais moins de 3 minutes), plafond du jour, heures et jours d'envoi, annulation, contrôles
 refaits juste avant l'envoi, objets refusés, lien de démo inconnu, adresse en double, pause après plusieurs refus de Hostinger,
-et l'envoi automatique (non par défaut, mise en file des e-mails prêts, refus gardés, 2 jours de plafond au plus, coupure).
+et l'envoi automatique (non par défaut, mise en file des e-mails prêts avec leur maquette personnalisée, refus gardés,
+2 jours de plafond au plus, coupure).
 """
 import datetime, http.cookiejar, http.server, json, os, re, socket, sqlite3, subprocess, sys, tempfile, threading, time
 import urllib.parse, urllib.request, urllib.error
@@ -119,6 +120,23 @@ def passage():
 
 SCRIPT = "## 4. E-mail\n\nÀ : {a}\n\nObjet : {objet}\n\nBonjour,\n{corps}\nSi vous ne souhaitez plus recevoir de message, répondez STOP.\n\nArthur"
 ENTETE = 'siren;nom;metier;commune;email_public;score;statut'
+
+
+def jeton(siren):
+    """Jeton de maquette (24 hexadécimaux) tiré du SIREN, pour les tests."""
+    return format(int(siren), '024x')
+
+
+def maquette(siren, dossier='seuil'):
+    """Maquette personnalisée valide (données inventées) : l'envoi automatique ne part qu'avec elle (_crm_maquettes.php)."""
+    paires = lambda a, b: [{a: f'{a} {i}', b: f'Texte {i}.'} for i in range(1, 4)]
+    return {'version': 1, 'jeton': jeton(siren), 'dossier': dossier,
+            'entreprise': {'nom': 'Entreprise inventée', 'metier': 'Plomberie et chauffage', 'commune': 'Ermont', 'zone': ['A', 'B', 'C', 'D']},
+            'titre_page': 'Entreprise inventée · Plomberie à Ermont', 'hero': {'surtitre': 'Plomberie', 'titre': 'Titre', 'texte': 'Texte.'},
+            'prestations': paires('titre', 'texte'), 'atouts': ['Atout 1', 'Atout 2'], 'etapes': paires('titre', 'texte'), 'faq': paires('q', 'r'),
+            'cta': 'Demander un devis'}
+
+
 FICHES = [  # siren, nom, adresse, score, objet, corps
     ('100000001', 'Alpha', 'alpha@exemple.fr', 9, 'Un exemple de site', 'Un exemple : https://axionstudio.fr/demos/flux-plomberie/'),
     ('100000002', 'Bravo', 'bravo@exemple.fr', 8, 'Un exemple de site', 'Un exemple pour vous.'),
@@ -359,9 +377,10 @@ try:
     regler(2026, 12, 29, 10, 0)   # mardi 29 décembre 2026, 10 h
     crm('POST', '/envoi-file/annuler-tout'); crm('POST', '/envoi-file/reprendre')
     DEMO = 'Votre démo : https://axionstudio.fr/demos/seuil/'
+    perso = lambda s_, dossier='seuil': f'Votre maquette : https://axionstudio.fr/demos/{dossier}/?pour={jeton(s_)}'
     AUTO = [(f'2000000{i:02d}', f'Auto {i:02d}', f'auto{i:02d}@exemple.fr', 4, 'Un exemple de site', DEMO) for i in range(1, 13)]
     AUTO += [
-        ('200000101', 'Auto Démo inconnue', 'inconnue@exemple.fr', 5, 'Un exemple de site', 'Votre démo : https://axionstudio.fr/demos/nexiste-pas/'),
+        ('200000101', 'Auto Démo inconnue', 'inconnue@exemple.fr', 5, 'Un exemple de site', perso('200000101', 'nexiste-pas')),
         ('200000102', 'Auto Sans démo', 'sansdemo@exemple.fr', 5, 'Un exemple de site', 'Un exemple pour vous.'),
         ('200000103', 'Auto Majuscules', 'automaj@exemple.fr', 5, 'VOTRE SITE', DEMO),
         ('200000104', 'Auto Adresse', 'alpha@exemple.fr', 5, 'Un exemple de site', DEMO),
@@ -369,11 +388,15 @@ try:
         ('200000106', 'Auto Pas intéressé', 'pasinteresse@exemple.fr', 5, 'Un exemple de site', DEMO),
         ('200000107', 'Auto Sans STOP', 'sansstop@exemple.fr', 5, 'Un exemple de site', DEMO),
     ]
+    # Envoi automatique : chaque e-mail porte le lien de SA maquette personnalisée (jeton et dossier), importée avec lui
+    AUTO = [(s_, nom, a, sc, o, perso(s_) if c_ == DEMO else c_) for s_, nom, a, sc, o, c_ in AUTO]
+    maquettes = {s_: maquette(s_, 'flux-plomberie' if s_ == '200000101' else 'seuil') for s_, nom, *_ in AUTO if nom != 'Auto Sans démo'}
     scripts = {s_: SCRIPT.format(a=a, objet=o, corps=c_) for s_, nom, a, sc, o, c_ in AUTO}
     scripts['200000107'] = scripts['200000107'].replace('Si vous ne souhaitez plus recevoir de message, répondez STOP.', '')
     csv = '\n'.join([ENTETE] + [f'{s_};{nom};plomberie;Ermont;{a};{sc};à contacter' for s_, nom, a, sc, *_ in AUTO])
-    s, r = req(f'{B}/n8n.php', {'action': 'prospects', 'csv': csv, 'fiches': {}, 'scripts': scripts}, headers={'X-Axion-Token': TOK})
-    check('import des prospects de l\'envoi automatique', r.get('ajoutes') == len(AUTO), r)
+    s, r = req(f'{B}/n8n.php', {'action': 'prospects', 'csv': csv, 'fiches': {}, 'scripts': scripts, 'maquettes': maquettes}, headers={'X-Axion-Token': TOK})
+    check('import des prospects de l\'envoi automatique, avec leurs maquettes', r.get('ajoutes') == len(AUTO)
+          and r.get('maquettes', {}).get('enregistrees') == len(maquettes) and not r['maquettes']['refusees'], r)
     ID = {nom: i for nom, i in sql('SELECT nom, id FROM crm_entreprises')}
     sql("UPDATE crm_entreprises SET statut_prospection = 'désinscrit' WHERE id = ?", (ID['Auto Désinscrit'],))
     sql("UPDATE crm_entreprises SET statut_prospection = 'pas intéressé' WHERE id = ?", (ID['Auto Pas intéressé'],))
@@ -452,7 +475,8 @@ try:
     # Coupure dans les Paramètres : plus aucune nouvelle mise en file ; ceux qu'il avait mis et pas partis sont retirés
     crm('PUT', '/parametres', {'envoi_auto': 'non', 'ecart_minutes': '8'})
     s, r = req(f'{B}/n8n.php', {'action': 'prospects', 'csv': ENTETE + '\n200000201;Auto Nouveau;plomberie;Ermont;nouveau@exemple.fr;5;à contacter',
-               'fiches': {}, 'scripts': {'200000201': SCRIPT.format(a='nouveau@exemple.fr', objet='Un exemple de site', corps=DEMO)}}, headers={'X-Axion-Token': TOK})
+               'fiches': {}, 'scripts': {'200000201': SCRIPT.format(a='nouveau@exemple.fr', objet='Un exemple de site', corps=perso('200000201'))},
+               'maquettes': {'200000201': maquette('200000201')}}, headers={'X-Axion-Token': TOK})
     ID = {nom: i for nom, i in sql('SELECT nom, id FROM crm_entreprises')}
     avancer(700)
     e, n, r = passage()

@@ -1,4 +1,6 @@
 // Seuil : démo Axion Studio (entreprise fictive).
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+if (window.axionPerso) await window.axionPerso.pret;
 const NBSP = '\u00a0';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
@@ -6,6 +8,8 @@ const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 const buildState = { target: 0 };
 const root = document.documentElement;
 const header = document.querySelector('.top');
+// Maquette : ni la conseillère ni les biens de l'agence fictive dans les messages.
+const perso = root.classList.contains('perso');
 let lenis = null;
 
 trackHeader();
@@ -85,9 +89,9 @@ function setupHero() {
       },
     })
       .to('.hw', {
-        x: (i) => `${scatter[i].x}vw`,
-        y: (i) => `${scatter[i].y}vh`,
-        rotation: (i) => scatter[i].r,
+        x: (i) => `${scatter[i % scatter.length].x}vw`,
+        y: (i) => `${scatter[i % scatter.length].y}vh`,
+        rotation: (i) => scatter[i % scatter.length].r,
         duration: 1,
       }, 0)
       .to('.hero__portal', { scaleX: () => (window.innerWidth / 140) * 1.2, scaleY: 1.5, duration: 1, ease: 'power2.in' }, 0)
@@ -116,6 +120,8 @@ function setupApproach() {
 /* ---------- Maison : étapes (et 3D sur grand écran) ---------- */
 function setupBuild() {
   const steps = [...document.querySelectorAll('.step')];
+  if (!steps.length) return;
+  steps.forEach((s, i) => s.classList.toggle('is-on', i === 0));
   const root = document.documentElement;
   gsap.matchMedia().add('(min-width: 900px)', () => {
     root.classList.add('pin-build');
@@ -125,7 +131,7 @@ function setupBuild() {
       onUpdate: (self) => {
         const p = self.progress;
         buildState.target = p;
-        const idx = p < 0.2 ? 0 : p < 0.5 ? 1 : p < 0.78 ? 2 : 3;
+        const idx = Math.min(steps.length - 1, p < 0.2 ? 0 : p < 0.5 ? 1 : p < 0.78 ? 2 : 3);
         if (idx !== active) {
           steps[active].classList.remove('is-on');
           steps[idx].classList.add('is-on');
@@ -456,7 +462,7 @@ function setupForm() {
   // Chaque règle renvoie un message (la cause et comment corriger) ou une chaîne vide.
   const rules = new Map([
     [adresse, () => (!estimer() || adresse.value.trim() ? '' : 'Adresse manquante : indiquez au moins la commune de la maison à estimer.')],
-    [nom, () => (nom.value.trim() ? '' : 'Nom manquant : indiquez votre nom pour qu’Hélène sache qui rappeler.')],
+    [nom, () => (nom.value.trim() ? '' : perso ? 'Nom manquant : indiquez votre nom pour que nous sachions qui rappeler.' : 'Nom manquant : indiquez votre nom pour qu’Hélène sache qui rappeler.')],
     [tel, () => {
       const n = tel.value.replace(/\D/g, '').length;
       if (!n) return 'Téléphone manquant : indiquez un numéro où vous rappeler pour fixer le rendez-vous.';
@@ -545,13 +551,13 @@ function setupForm() {
         .map((c) => c.nextElementSibling.textContent.trim());
       const objet = estimer()
         ? `l’estimation de votre maison (${adresse.value.trim()})`
-        : `la visite de «${NBSP}${bien.selectedOptions[0].textContent}${NBSP}»`;
+        : perso ? 'la visite' : `la visite de «${NBSP}${bien.selectedOptions[0].textContent}${NBSP}»`;
       const p1 = document.createElement('p');
       const strong = document.createElement('strong');
       strong.textContent = `Merci, ${nom.value.trim()}. Votre demande est bien arrivée.`;
       p1.append(strong);
       const p2 = document.createElement('p');
-      p2.textContent = `Hélène vous rappelle dans la journée ouvrée pour fixer ${objet}${creneaux.length ? `, de préférence ${creneaux.join(', ')}` : ''}.`;
+      p2.textContent = `${perso ? 'Nous vous rappelons' : 'Hélène vous rappelle dans la journée ouvrée'} pour fixer ${objet}${creneaux.length ? `, de préférence ${creneaux.join(', ')}` : ''}.`;
       const p3 = document.createElement('p');
       p3.textContent = `Ceci est une démonstration${NBSP}: rien n’a été envoyé ni enregistré.`;
       out.append(p1, p2, p3);

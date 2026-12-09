@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Verrance · Vitrier-miroitier à Taverny · Démo Axion Studio</title>
+  <title data-perso="titre_page">Verrance · Vitrier-miroitier à Taverny · Démo Axion Studio</title>
   <meta name="description" content="Verrance, vitrier-miroitier à Taverny (Val-d’Oise) : remplacement de vitre cassée, double vitrage sur menuiserie existante, miroirs, parois de douche et vitrines sur mesure. Site de démonstration réalisé par Axion Studio.">
   <meta name="theme-color" content="#0c1114">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,33 +14,35 @@
   </script>
   <link rel="preload" href="atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../_lib/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261209b">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <link rel="stylesheet" href="style.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/perso.css?v=20261210">
+  <script src="../_lib/perso.js?v=20261210" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
-    <a class="brand" href="#accueil" aria-label="Verrance, retour en haut">
+    <a class="brand" href="#accueil" aria-label="Verrance, retour en haut" data-perso-aria="{nom}, retour en haut">
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
         <rect x="5" y="3" width="22" height="26" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <path d="M27 3v26" stroke="#8fcab4" stroke-width="2.2"/>
         <path d="M9 17 L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M11 22 L23 10" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".55"/>
       </svg>
-      <span>Verrance</span>
+      <span data-perso="entreprise.nom">Verrance</span>
     </a>
     <nav aria-label="Navigation principale">
       <ul id="menu">
-        <li><a href="#atelier">Nos travaux</a></li>
-        <li><a href="#bris">Vitre cassée</a></li>
+        <li><a href="#atelier" data-perso-remplacer="Prestations">Nos travaux</a></li>
+        <li><a href="#bris" data-perso-remplacer="Méthode">Vitre cassée</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="#realisations">Réalisations</a></li>
-        <li class="nav-tel-li"><a class="nav-tel" href="tel:+33199009810">01&nbsp;99&nbsp;00&nbsp;98&nbsp;10</a></li>
+        <li class="nav-tel-li" data-perso-tel-bloc><a class="nav-tel" href="tel:+33199009810" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;98&nbsp;10</a></li>
         <li><a class="nav-cta" href="#devis">Devis</a></li>
       </ul>
     </nav>
-    <a class="hdr-call" href="tel:+33199009810" aria-label="Appeler Verrance au 01 99 00 98 10">
+    <a class="hdr-call" href="tel:+33199009810" aria-label="Appeler Verrance au 01 99 00 98 10" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>
@@ -57,29 +59,29 @@
       <section class="hero" id="accueil" aria-labelledby="hero-title">
         <div class="vitre-fixe" aria-hidden="true"></div>
         <div class="hero-inner">
-          <p class="eyebrow">Vitrier-miroitier à Taverny · <span class="nowrap">Val-d’Oise</span></p>
-          <h1 class="hero-title" id="hero-title">
+          <p class="eyebrow" data-perso="hero.surtitre">Vitrier-miroitier à Taverny · <span class="nowrap">Val-d’Oise</span></p>
+          <h1 class="hero-title" id="hero-title" data-perso="hero.titre" data-perso-mots="w" data-perso-ligne="line">
             <span class="line"><span class="w">Le</span> <span class="w">verre,</span></span>
             <span class="line"><span class="w w-em">à</span> <span class="w w-em">vos</span> <span class="w w-em">cotes,</span></span>
             <span class="line"><span class="w">posé</span> <span class="w">chez</span> <span class="w">vous.</span></span>
           </h1>
-          <p class="hero-sub">Vitre cassée, double vitrage, miroir, paroi de douche ou vitrine. Bertille Vasseur prend les mesures chez vous, découpe à l’atelier de Taverny et pose avec son équipe.</p>
+          <p class="hero-sub" data-perso="hero.texte">Vitre cassée, double vitrage, miroir, paroi de douche ou vitrine. Bertille Vasseur prend les mesures chez vous, découpe à l’atelier de Taverny et pose avec son équipe.</p>
           <p class="hero-cta">
-            <a class="btn btn-light" href="#devis">Demander un devis</a>
+            <a class="btn btn-light" href="#devis" data-perso="cta">Demander un devis</a>
             <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
           </p>
-          <p class="hero-urgence">Vitre cassée&nbsp;? Appelez le <a href="tel:+33639989810">06&nbsp;39&nbsp;98&nbsp;98&nbsp;10</a>, du lundi au samedi.</p>
+          <p class="hero-urgence" data-perso-tel-bloc><span data-perso-remplacer="Une question&#8239;? Appelez le ">Vitre cassée&nbsp;? Appelez le </span><a href="tel:+33639989810" data-perso-tel data-perso-sans-tel="masquer">06&nbsp;39&nbsp;98&nbsp;98&nbsp;10</a><span data-perso-remplacer=".">, du lundi au samedi.</span></p>
         </div>
         <p class="scroll-hint" aria-hidden="true"><span>Faites défiler</span><i></i></p>
       </section>
 
       <section class="geste" id="matiere" aria-labelledby="matiere-title">
         <div class="geste-inner">
-          <p class="kicker">La matière</p>
-          <h2 class="split-title" id="matiere-title">Un verre se lit par la tranche.</h2>
-          <p class="geste-lead">Regardez une vitre par le côté&nbsp;: sa tranche est verte. C’est le fer du sable. Avant chaque coupe, Bertille regarde cette tranche. Elle y lit l’épaisseur, le type de verre, et si un feuilleté est bien un feuilleté.</p>
-          <dl class="gestes">
-            <div><dt>Mesurer</dt><dd>Les cotes se prennent chez vous, en trois points par côté. Un tableau de fenêtre n’est presque jamais d’équerre.</dd></div>
+          <p class="kicker" data-perso-remplacer="L’entreprise">La matière</p>
+          <h2 class="split-title" id="matiere-title" data-perso="entreprise.nom">Un verre se lit par la tranche.</h2>
+          <p class="geste-lead" data-perso-remplacer="{metier} à {commune}. Zone d’intervention&nbsp;: {zone}.">Regardez une vitre par le côté&nbsp;: sa tranche est verte. C’est le fer du sable. Avant chaque coupe, Bertille regarde cette tranche. Elle y lit l’épaisseur, le type de verre, et si un feuilleté est bien un feuilleté.</p>
+          <dl class="gestes" data-perso-liste="atouts">
+            <div data-perso-modele><dt data-perso-masquer>Mesurer</dt><dd data-perso-champ>Les cotes se prennent chez vous, en trois points par côté. Un tableau de fenêtre n’est presque jamais d’équerre.</dd></div>
             <div><dt>Couper</dt><dd>Découpe et façonnage à l’atelier&nbsp;: joint plat, chant poli, biseau. Le verre trempé, lui, est commandé à vos cotes, car il ne se recoupe plus après la trempe.</dd></div>
             <div><dt>Poser</dt><dd>Mastic, parcloses, joints silicone ou pattes&nbsp;: on remet tout en place, on nettoie et on repart avec les débris.</dd></div>
           </dl>
@@ -89,14 +91,14 @@
 
     <section class="atelier" id="atelier" aria-labelledby="atelier-title">
       <div class="bands" aria-hidden="true">
-        <p class="band-row">Vitrage · Miroiterie · Bris de glace · Vitrage · Miroiterie · Bris de glace ·</p>
+        <p class="band-row" data-perso-remplacer="{metier} · {commune} · {metier} · {commune} ·">Vitrage · Miroiterie · Bris de glace · Vitrage · Miroiterie · Bris de glace ·</p>
       </div>
       <div class="wrap">
-        <p class="kicker">Nos travaux</p>
-        <h2 class="split-title" id="atelier-title">Ce qui passe sur notre table de coupe</h2>
-        <div class="atelier-intro">
+        <p class="kicker" data-perso-remplacer="Prestations">Nos travaux</p>
+        <h2 class="split-title" id="atelier-title" data-perso-remplacer="Ce que fait {nom}">Ce qui passe sur notre table de coupe</h2>
+        <div class="atelier-intro" data-perso-masquer>
           <figure class="atelier-photo">
-            <img src="atelier.webp" alt="Atelier aux murs lambrissés de bois clair : grande fenêtre à petits carreaux, table au plateau clair éclairée par le soleil, et une grande vitre dressée sur la droite" width="896" height="512" decoding="async">
+            <img src="atelier.webp" data-perso-alt="" alt="Atelier aux murs lambrissés de bois clair : grande fenêtre à petits carreaux, table au plateau clair éclairée par le soleil, et une grande vitre dressée sur la droite" width="896" height="512" decoding="async">
             <figcaption>L’atelier de Taverny&nbsp;: la table de coupe sous la fenêtre, une grande vitre en attente à droite.</figcaption>
           </figure>
           <div class="atelier-bio">
@@ -106,12 +108,12 @@
             <p class="atelier-statut">Artisan inscrit au répertoire des métiers · assurance responsabilité civile professionnelle · garantie décennale pour les vitrages posés sur le bâti</p>
           </div>
         </div>
-        <div class="services">
-          <article class="service">
-            <span class="service-num" aria-hidden="true">a</span>
-            <h3>Vitre cassée</h3>
-            <p>Carreau fendu, porte-fenêtre brisée, vitre de véranda. On met en sécurité, puis on remplace le verre à l’identique ou en mieux.</p>
-            <ul>
+        <div class="services" data-perso-liste="prestations">
+          <article class="service" data-perso-modele>
+            <span class="service-num" aria-hidden="true" data-perso-champ="numero">a</span>
+            <h3 data-perso-champ="titre">Vitre cassée</h3>
+            <p data-perso-champ="texte">Carreau fendu, porte-fenêtre brisée, vitre de véranda. On met en sécurité, puis on remplace le verre à l’identique ou en mieux.</p>
+            <ul data-perso-masquer>
               <li>Panneau provisoire si le verre doit être commandé</li>
               <li>Facture et photos prêtes pour votre assurance</li>
             </ul>
@@ -161,20 +163,20 @@
       </div>
     </section>
 
-    <section class="methode" id="bris" aria-labelledby="bris-title">
+    <section class="methode" id="bris" aria-labelledby="bris-title" data-perso-bloc>
       <div class="methode-inner">
         <div class="methode-head">
-          <p class="kicker">Bris de glace</p>
-          <h2 class="split-title" id="bris-title">Une vitre a cédé&nbsp;: ce qui se passe ensuite</h2>
-          <p class="methode-note">En semaine, la mise en sécurité se fait le plus souvent dans la journée. Le samedi matin, on traite les urgences.</p>
+          <p class="kicker" data-perso-remplacer="Méthode">Bris de glace</p>
+          <h2 class="split-title" id="bris-title" data-perso-remplacer="Comment se passe un chantier">Une vitre a cédé&nbsp;: ce qui se passe ensuite</h2>
+          <p class="methode-note" data-perso-masquer>En semaine, la mise en sécurité se fait le plus souvent dans la journée. Le samedi matin, on traite les urgences.</p>
           <div class="methode-bar" aria-hidden="true"><i></i></div>
         </div>
-        <ol class="steps">
-          <li class="step">
-            <span class="step-num" aria-hidden="true">01</span>
-            <h3>Vous appelez</h3>
-            <p class="step-delai">Réponse le jour même</p>
-            <p>Dites-nous ce qui est cassé et, si vous pouvez, envoyez une photo par SMS. On vous dit tout de suite si on passe dans la journée.</p>
+        <ol class="steps" data-perso-liste="etapes">
+          <li class="step" data-perso-modele>
+            <span class="step-num" aria-hidden="true" data-perso-champ="numero2">01</span>
+            <h3 data-perso-champ="titre">Vous appelez</h3>
+            <p class="step-delai" data-perso-masquer>Réponse le jour même</p>
+            <p data-perso-champ="texte">Dites-nous ce qui est cassé et, si vous pouvez, envoyez une photo par SMS. On vous dit tout de suite si on passe dans la journée.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">02</span>
@@ -198,7 +200,7 @@
       </div>
     </section>
 
-    <section class="pieces" id="tarifs" aria-labelledby="tarifs-title">
+    <section class="pieces" id="tarifs" aria-labelledby="tarifs-title" data-perso-masquer>
       <div class="pieces-head">
         <p class="kicker">Tarifs</p>
         <h2 class="split-title" id="tarifs-title">Des prix de départ, posés</h2>
@@ -206,15 +208,15 @@
       </div>
       <div class="gallery-track">
         <figure class="piece" style="--ar: 1.375">
-          <img src="fenetre.webp" alt="Fenêtre ancienne en bois peint en blanc, à petits bois, vue de l’intérieur, avec ses vitres neuves donnant sur un jardin et une maison en pierre" width="704" height="512" loading="lazy" decoding="async">
+          <img src="fenetre.webp" data-perso-alt="" alt="Fenêtre ancienne en bois peint en blanc, à petits bois, vue de l’intérieur, avec ses vitres neuves donnant sur un jardin et une maison en pierre" width="704" height="512" loading="lazy" decoding="async">
           <figcaption><span class="tag">Menuiserie conservée</span><strong>Double vitrage dans la fenêtre d’origine</strong><span>Le bois est sain, on garde la fenêtre. Seul le verre change, avec des parcloses neuves.</span><span class="prix">À partir de 180&nbsp;€ le m²</span></figcaption>
         </figure>
         <figure class="piece" style="--ar: 1.375">
-          <img src="miroir.webp" alt="Miroir rond dans un cadre en bois mouluré, accroché au-dessus d’une console en bois à plateau de marbre, entre deux portes en bois ouvertes" width="704" height="512" loading="lazy" decoding="async">
+          <img src="miroir.webp" data-perso-alt="" alt="Miroir rond dans un cadre en bois mouluré, accroché au-dessus d’une console en bois à plateau de marbre, entre deux portes en bois ouvertes" width="704" height="512" loading="lazy" decoding="async">
           <figcaption><span class="tag">Découpe à l’atelier</span><strong>Miroir sur mesure</strong><span>Rond, rectangulaire, en niche ou glissé dans un cadre ancien. Chant poli ou biseauté, collé ou fixé par pattes.</span><span class="prix">À partir de 120&nbsp;€</span></figcaption>
         </figure>
         <figure class="piece" style="--ar: 1.375">
-          <img src="douche.webp" alt="Salle de bains à faïence grise : douche fermée par des parois et une porte en verre clair, avec profilés, charnières, poignées et pommeau de douche en laiton" width="704" height="512" loading="lazy" decoding="async">
+          <img src="douche.webp" data-perso-alt="" alt="Salle de bains à faïence grise : douche fermée par des parois et une porte en verre clair, avec profilés, charnières, poignées et pommeau de douche en laiton" width="704" height="512" loading="lazy" decoding="async">
           <figcaption><span class="tag">Verre trempé 8&nbsp;mm</span><strong>Parois et porte de douche</strong><span>Paroi fixe ou porte pivotante, profilés en laiton, inox ou noir mat. Cotes prises une fois le carrelage terminé.</span><span class="prix">Paroi fixe à partir de 650&nbsp;€</span></figcaption>
         </figure>
         <div class="piece piece--liste">
@@ -233,15 +235,16 @@
     <section class="realisations" id="realisations" aria-labelledby="real-title">
       <div class="wrap">
         <p class="kicker">Réalisations</p>
-        <h2 class="split-title" id="real-title">Posés ces derniers mois</h2>
-        <ul class="real-liste">
+        <h2 class="split-title" id="real-title" data-perso-remplacer="Vos chantiers récents, avec photos, apparaîtront ici.">Posés ces derniers mois</h2>
+        <p class="pieces-note" data-perso-seul>Chaque réalisation pourra être présentée avec ses photos, sa commune et la nature des travaux.</p>
+        <ul class="real-liste" data-perso-masquer>
           <li><strong>Vitrine de boulangerie en feuilleté de sécurité</strong><span>Herblay · février 2026 · mise en sécurité le soir même, vitrine posée 6 jours après</span></li>
           <li><strong>Double vitrage dans six fenêtres en chêne des années 1930</strong><span>Saint-Leu-la-Forêt · avril 2026 · 2 jours de pose</span></li>
           <li><strong>Paroi de douche fixe, profilé laiton</strong><span>Bessancourt · juin 2026 · 2 semaines de la prise de cotes à la pose</span></li>
           <li><strong>Miroir rond de 100&nbsp;cm au-dessus d’une console</strong><span>Beauchamp · septembre 2026 · 10 jours</span></li>
         </ul>
       </div>
-      <div class="wrap avis">
+      <div class="wrap avis" data-perso-masquer>
         <h3 class="avis-titre">Quelques mots après la pose</h3>
         <ul class="avis-liste">
           <li>
@@ -262,26 +265,36 @@
       </div>
     </section>
 
+    <section class="perso-faq" id="questions" aria-labelledby="faq-title" data-perso-seul data-perso-bloc>
+      <div class="wrap">
+        <p class="kicker">Questions fréquentes</p>
+        <h2 class="split-title" id="faq-title">Vos questions avant de nous appeler</h2>
+        <div class="perso-faq-liste" data-perso-liste="faq">
+          <details data-perso-modele><summary data-perso-champ="q">Question</summary><p data-perso-champ="r">Réponse</p></details>
+        </div>
+      </div>
+    </section>
+
     <section class="devis" id="devis" aria-labelledby="devis-title">
       <div class="wrap devis-grid">
         <div class="devis-intro">
           <p class="kicker">Votre demande</p>
-          <h2 class="split-title" id="devis-title">Une vitre à changer, un miroir à poser&nbsp;?</h2>
-          <p>Dites-nous ce qu’il faut vitrer et où. Des dimensions approximatives suffisent&nbsp;: les cotes exactes sont prises sur place, avant la commande du verre.</p>
-          <p>Réponse sous 24&nbsp;h ouvrées. Pour une vitre cassée, appelez plutôt&nbsp;: <a href="tel:+33639989810">06&nbsp;39&nbsp;98&nbsp;98&nbsp;10</a> ou <a href="tel:+33199009810">01&nbsp;99&nbsp;00&nbsp;98&nbsp;10</a>.</p>
+          <h2 class="split-title" id="devis-title" data-perso-remplacer="Parlons de votre projet">Une vitre à changer, un miroir à poser&nbsp;?</h2>
+          <p data-perso-remplacer="Décrivez votre projet en quelques lignes. Des dimensions approximatives suffisent pour commencer.">Dites-nous ce qu’il faut vitrer et où. Des dimensions approximatives suffisent&nbsp;: les cotes exactes sont prises sur place, avant la commande du verre.</p>
+          <p data-perso-tel-bloc><span data-perso-remplacer="Vous préférez appeler&#8239;? ">Réponse sous 24&nbsp;h ouvrées. Pour une vitre cassée, appelez plutôt&nbsp;: </span><a href="tel:+33639989810" data-perso-tel data-perso-sans-tel="masquer">06&nbsp;39&nbsp;98&nbsp;98&nbsp;10</a><span data-perso-masquer> ou <a href="tel:+33199009810">01&nbsp;99&nbsp;00&nbsp;98&nbsp;10</a></span>.</p>
         </div>
         <form class="devis-form" novalidate>
           <p class="form-requis"><span aria-hidden="true">*</span> Champ obligatoire</p>
           <div class="field field-wide">
             <label for="f-type">Votre besoin <span class="req" aria-hidden="true">*</span></label>
-            <select id="f-type" name="type" required>
+            <select id="f-type" name="type" required data-perso-options="prestations">
               <option value="">Choisir…</option>
               <option>Vitre cassée, mise en sécurité</option>
               <option>Double vitrage sur fenêtre existante</option>
               <option>Miroir sur mesure</option>
               <option>Paroi de douche ou crédence</option>
               <option>Vitrine, porte ou garde-corps</option>
-              <option>Autre</option>
+              <option data-perso-garder>Autre</option>
             </select>
           </div>
           <div class="field">
@@ -317,7 +330,7 @@
           <div class="field field-wide field-check">
             <label class="check" for="f-ok">
               <input id="f-ok" name="consentement" type="checkbox" required>
-              <span>J’accepte que Verrance utilise ces informations pour répondre à ma demande.&nbsp;<span class="req" aria-hidden="true">*</span></span>
+              <span>J’accepte que <bdi data-perso="entreprise.nom">Verrance</bdi> utilise ces informations pour répondre à ma demande.&nbsp;<span class="req" aria-hidden="true">*</span></span>
             </label>
           </div>
           <div class="field-wide form-actions">
@@ -333,9 +346,9 @@
       <div class="wrap legal-grid">
         <div>
           <h2 id="mentions-title">Mentions légales</h2>
-          <p>Verrance est une entreprise fictive, créée pour une démonstration&nbsp;: l’atelier, Bertille Vasseur, son équipe, les réalisations, les tarifs et les avis présentés sont des exemples. Les qualifications et assurances citées sont fictives, comme l’entreprise. Les numéros de téléphone appartiennent aux plages réservées par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
+          <p data-perso-remplacer="Maquette préparée par Axion Studio pour {nom}, non publiée. Les textes sont des propositions à valider ensemble et les photos sont des images d’illustration.">Verrance est une entreprise fictive, créée pour une démonstration&nbsp;: l’atelier, Bertille Vasseur, son équipe, les réalisations, les tarifs et les avis présentés sont des exemples. Les qualifications et assurances citées sont fictives, comme l’entreprise. Les numéros de téléphone appartiennent aux plages réservées par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
           <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
-          <p>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
+          <p data-perso-remplacer="Photos&nbsp;: images d’illustration.">SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
         </div>
         <div id="confidentialite">
           <h2>Confidentialité</h2>
@@ -348,45 +361,45 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <p class="footer-brand">Verrance</p>
-        <p>Vitrier-miroitier&nbsp;: vitrage, miroiterie, bris de glace.</p>
-        <p>6 allée du Petit-Vivier, 95150 Taverny<br>Atelier ouvert sur rendez-vous</p>
-        <p>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
+        <p class="footer-brand" data-perso="entreprise.nom">Verrance</p>
+        <p data-perso-remplacer="{metier} à {commune} ({departement}).">Vitrier-miroitier&nbsp;: vitrage, miroiterie, bris de glace.</p>
+        <p data-perso-masquer>6 allée du Petit-Vivier, 95150 Taverny<br>Atelier ouvert sur rendez-vous</p>
+        <p data-perso-masquer>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <p class="footer-title">Contact</p>
-        <p class="footer-contact"><a href="tel:+33199009810">01&nbsp;99&nbsp;00&nbsp;98&nbsp;10</a><br><a href="tel:+33639989810">06&nbsp;39&nbsp;98&nbsp;98&nbsp;10</a><br><a href="mailto:contact@verrance.example">contact@verrance.example</a></p>
+        <p class="footer-contact"><a href="tel:+33199009810" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;98&nbsp;10</a><br><a href="tel:+33639989810" data-perso-masquer>06&nbsp;39&nbsp;98&nbsp;98&nbsp;10</a><br><a href="mailto:contact@verrance.example" data-perso-masquer>contact@verrance.example</a><a href="#devis" data-perso-seul>Formulaire de demande de devis</a></p>
       </div>
       <nav aria-label="Plan du site">
         <p class="footer-title">Navigation</p>
         <ul class="footer-nav">
-          <li><a href="#atelier">Nos travaux</a></li>
-          <li><a href="#bris">Vitre cassée</a></li>
+          <li><a href="#atelier" data-perso-remplacer="Prestations">Nos travaux</a></li>
+          <li><a href="#bris" data-perso-remplacer="Méthode">Vitre cassée</a></li>
           <li><a href="#tarifs">Tarifs</a></li>
           <li><a href="#realisations">Réalisations</a></li>
           <li><a href="#devis">Demander un devis</a></li>
         </ul>
       </nav>
-      <div>
+      <div data-perso-masquer>
         <p class="footer-title">Horaires</p>
         <p class="horaires">Du lundi au vendredi, 8&nbsp;h – 18&nbsp;h<br>Samedi, 9&nbsp;h – 12&nbsp;h, urgences seulement</p>
       </div>
       <div>
         <p class="footer-title">Communes desservies</p>
-        <p>Taverny, Bessancourt, Saint-Leu-la-Forêt, Beauchamp, Frépillon, Herblay, Montigny-lès-Cormeilles, Pierrelaye</p>
+        <p data-perso-remplacer="{zone}.">Taverny, Bessancourt, Saint-Leu-la-Forêt, Beauchamp, Frépillon, Herblay, Montigny-lès-Cormeilles, Pierrelaye</p>
         <p class="footer-liens"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
       </div>
     </div>
-    <p class="wrap footer-demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
+    <p class="wrap footer-demo" data-perso-remplacer="Maquette réalisée par Axion Studio, non publiée. Images d’illustration.">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
 
   <script src="../_lib/gsap.min.js"></script>
   <script src="../_lib/ScrollTrigger.min.js"></script>
   <script src="../_lib/SplitText.min.js"></script>
   <script src="../_lib/lenis.min.js"></script>
-  <script type="module" src="main.js?v=20261209b"></script>
+  <script type="module" src="main.js?v=20261210"></script>
   <div class="barre">
-    <a class="barre-tel" href="tel:+33639989810" aria-label="Appeler Verrance au 06 39 98 98 10">
+    <a class="barre-tel" href="tel:+33639989810" aria-label="Appeler Verrance au 06 39 98 98 10" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>

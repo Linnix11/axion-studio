@@ -1,0 +1,38 @@
+/* Maquettes personnalisées (perso.js) : rien ne s'applique sans « ?pour=<jeton> » dans l'adresse. */
+
+/* Le temps du chargement (300 ms au plus), le contenu personnalisable reste invisible, sans changer la mise en page. */
+html.perso-chargement [data-perso],
+html.perso-chargement [data-perso-remplacer],
+html.perso-chargement [data-perso-liste],
+html.perso-chargement [data-perso-tel],
+html.perso-chargement [data-perso-masquer],
+html.perso-chargement [data-perso-options],
+html.perso-chargement .demo-flag,
+html.perso-chargement .demo-badge,
+html.perso-chargement .fin-demo { visibility: hidden !important; }
+
+/* Mode maquette : ce qui est propre à l'entreprise fictive disparaît */
+html.perso [data-perso-masquer],
+html.perso .perso-vide { display: none !important; }
+/* … et ce qui n'existe qu'en mode maquette reste caché le reste du temps */
+html:not(.perso) [data-perso-seul] { display: none !important; }
+
+/* Encart de contact d'Arthur, sous le pied de page */
+.perso-contact {
+  position: relative; z-index: 1;
+  padding: 28px 20px 88px;
+  background: #111; color: #fff; border-top: 2px solid #fff;
+  font: 400 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0; text-transform: none; text-align: center;
+}
+.perso-contact__in { max-width: 760px; margin: 0 auto; }
+.perso-contact p { margin: 0; color: #fff; font: inherit; }
+.perso-contact .perso-contact__titre { margin-bottom: 6px; font-weight: 700; font-size: 18px; }
+.perso-contact__ligne { overflow-wrap: anywhere; }
+.perso-contact__ligne span { white-space: normal; }
+.perso-contact a { color: #fff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.perso-contact a[href^="mailto:"] { white-space: normal; }
+.perso-contact a:hover { color: #ffbf47; }
+.perso-contact a:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+@media (max-width: 1000px) { .perso-contact { padding-bottom: 150px; } }
+@media print { .perso-contact { padding-bottom: 28px; } }

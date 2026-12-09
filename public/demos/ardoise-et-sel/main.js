@@ -1,3 +1,5 @@
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+if (window.axionPerso) await window.axionPerso.pret;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5,6 +7,8 @@ const wide = window.matchMedia('(min-width: 900px)');
 // État partagé entre le défilement et la scène 3D (chargée plus tard).
 const sceneState = { scrollTarget: 0, visible: true };
 const header = document.querySelector('.top');
+// Maquette : jours, horaires et numéro de l'entreprise fictive ne s'appliquent pas.
+const perso = root.classList.contains('perso');
 let lenis = null;
 
 trackHeader();
@@ -155,16 +159,16 @@ function initForm() {
   // Chaque règle renvoie un message (la cause et comment corriger) ou une chaîne vide.
   const rules = new Map([
     [date, () => {
-      if (!date.value) return 'Date manquante : choisissez un jour, du mardi au samedi.';
+      if (!date.value) return perso ? 'Date manquante : choisissez un jour.' : 'Date manquante : choisissez un jour, du mardi au samedi.';
       const jour = parse(date.value).getDay();
-      if (jour === 0 || jour === 1) return 'Le restaurant est fermé le dimanche et le lundi : choisissez un jour du mardi au samedi.';
+      if (!perso && (jour === 0 || jour === 1)) return 'Le restaurant est fermé le dimanche et le lundi : choisissez un jour du mardi au samedi.';
       if (date.value < date.min) return 'Cette date est passée : choisissez aujourd’hui ou un jour suivant.';
       if (date.value > date.max) return 'Les réservations ouvrent 60 jours à l’avance : choisissez une date plus proche.';
       return '';
     }],
     [heure, () => {
       if (!heure.value) return 'Heure manquante : choisissez un horaire, le midi ou le soir.';
-      if (slotPassed()) return 'Ce créneau est trop proche pour réserver en ligne : choisissez plus tard ou appelez le 01 99 00 87 90.';
+      if (slotPassed()) return perso ? 'Ce créneau est trop proche pour réserver en ligne : choisissez un horaire plus tard.' : 'Ce créneau est trop proche pour réserver en ligne : choisissez plus tard ou appelez le 01 99 00 87 90.';
       return '';
     }],
     [nom, () => (nom.value.trim() ? '' : 'Nom manquant : indiquez le nom de la réservation.')],
@@ -200,7 +204,7 @@ function initForm() {
 
   // Samedi : service du soir seulement.
   const syncSamedi = () => {
-    const samedi = date.value && parse(date.value).getDay() === 6;
+    const samedi = !perso && date.value && parse(date.value).getDay() === 6;
     midi.disabled = Boolean(samedi);
     if (samedi && heure.selectedOptions[0] && heure.selectedOptions[0].parentElement === midi) heure.value = '';
   };
@@ -246,7 +250,7 @@ function initForm() {
       const strong = document.createElement('strong');
       strong.textContent = `Merci ${nom.value.trim()}, votre demande est bien notée.`;
       const recap = document.createElement('span');
-      recap.textContent = ` ${n} couvert${n > 1 ? 's' : ''}, le ${jour} à ${heure.value}. Nous vous confirmons la table par téléphone ou par e-mail dans la journée.`;
+      recap.textContent = ` ${n} couvert${n > 1 ? 's' : ''}, le ${jour} à ${heure.value}.` + (perso ? '' : ' Nous vous confirmons la table par téléphone ou par e-mail dans la journée.');
       const demo = document.createElement('span');
       demo.className = 'resa__demo';
       demo.textContent = 'Ceci est une démonstration : rien n’a été envoyé ni enregistré.';
@@ -436,7 +440,8 @@ function initMotion() {
 
   const words = gsap.utils.toArray('.hero__words .w');
   const trait = document.querySelector('.ardoise__trait path');
-  const traitLen = trait.getTotalLength();
+  let traitLen = 0;
+  try { traitLen = trait.getTotalLength(); } catch { /* carte masquée en mode maquette */ }
   gsap.set(trait, { strokeDasharray: traitLen, strokeDashoffset: traitLen });
 
   const mm = gsap.matchMedia();
@@ -488,6 +493,7 @@ function initMotion() {
   mm.add('(min-width: 900px) and (min-height: 700px)', () => {
     // Producteurs : défilement horizontal court.
     const section = document.querySelector('.producteurs');
+    if (!section.offsetParent) return undefined; // section masquée (maquette) : pas d'épinglage
     const piste = section.querySelector('.piste');
     section.classList.add('is-horizontal');
     const distance = () => Math.max(0, piste.scrollWidth - window.innerWidth);

@@ -1,5 +1,6 @@
 // Calibre Électricité : démo Axion Studio. Apparitions discrètes, menu mobile, formulaire qui n'envoie rien.
-(function () {
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+(function (demarrer) { if (window.axionPerso) window.axionPerso.pret.then(demarrer); else demarrer(); })(function () {
   'use strict';
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -145,8 +146,8 @@
       form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
       var liste = form.querySelector('.depot__liste'); if (liste) liste.textContent = '';
       statut.innerHTML = '<strong>Merci, votre demande est bien prise en compte.</strong>' +
-        '<p>Nous vous rappelons sous 24&nbsp;h ouvrées pour convenir d’une visite. Pour une panne urgente, appelez le 06&nbsp;39&nbsp;98&nbsp;21&nbsp;10.</p>' +
+        (root.classList.contains('perso') ? '' : '<p>Nous vous rappelons sous 24&nbsp;h ouvrées pour convenir d’une visite. Pour une panne urgente, appelez le 06&nbsp;39&nbsp;98&nbsp;21&nbsp;10.</p>') +
         '<p class="demo-sent">Démonstration&nbsp;: rien n’a été envoyé, aucune donnée n’a quitté votre appareil.</p>';
     }, 600);
   });
-})();
+});

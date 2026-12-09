@@ -142,7 +142,7 @@ try:
                                                               'statut_prospection': 'rappeler', 'rappel_le': '2030-01-15 10:30', 'contact_id': C1})
     check('appel noté', s == 200 and r.get('type') == 'appel' and r.get('contact_id') == C1, r)
     s, r = admin.crm('GET', f'/entreprises/{E1}')
-    check('fiche : clés du contrat', set(r) == {'entreprise', 'contacts', 'affaires', 'activites', 'taches', 'devis', 'factures', 'client'}, list(r))
+    check('fiche : clés du contrat', set(r) == {'entreprise', 'contacts', 'affaires', 'activites', 'taches', 'devis', 'factures', 'client', 'maquette'}, list(r))
     check('fiche : statut mis à jour', r['entreprise']['statut_prospection'] == 'rappeler', r['entreprise'])
     check('fiche : tâche de rappel créée', any(t['titre'] == 'Rappeler Garage Dupont' and t['echeance'] == '2030-01-15 10:30:00' for t in r['taches']), r['taches'])
     check('fiche : historique (statut, contact nommé)', any('appelé → rappeler' in a['resume'] for a in r['activites'])

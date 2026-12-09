@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Ardoise &amp; Sel · Restaurant de saison à Saint-Leu-la-Forêt · Démo Axion Studio</title>
+  <title data-perso="titre_page">Ardoise &amp; Sel · Restaurant de saison à Saint-Leu-la-Forêt · Démo Axion Studio</title>
   <meta name="description" content="Ardoise &amp; Sel, restaurant de saison à Saint-Leu-la-Forêt : cuisine du marché au feu de bois, carte courte, producteurs voisins. Site de démonstration réalisé par Axion Studio.">
   <meta name="theme-color" content="#111214">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
   <link rel="stylesheet" href="../_lib/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261209b">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <link rel="stylesheet" href="style.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/perso.css?v=20261210">
   <script defer src="../_lib/gsap.min.js"></script>
   <script defer src="../_lib/ScrollTrigger.min.js"></script>
   <script defer src="../_lib/SplitText.min.js"></script>
   <script defer src="../_lib/lenis.min.js"></script>
-  <script type="module" src="main.js?v=20261209b"></script>
+  <script defer src="../_lib/perso.js?v=20261210"></script>
+  <script type="module" src="main.js?v=20261210"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
     <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-flag__sortie" href="/realisations">Quitter la démo</a></p>
-    <a class="top__brand" href="#accueil">Ardoise <span>&amp;</span> Sel</a>
+    <a class="top__brand" href="#accueil" data-perso="entreprise.nom">Ardoise <span>&amp;</span> Sel</a>
     <nav class="top__nav" id="menu" aria-label="Navigation principale">
       <a href="#maison">La maison</a>
       <a href="#carte">La carte</a>
@@ -31,7 +33,7 @@
       <a href="#infos">Infos pratiques</a>
       <a class="top__cta" href="#reserver">Réserver</a>
     </nav>
-    <a class="top__tel" href="tel:+33199008790" aria-label="Appeler le restaurant au 01 99 00 87 90">
+    <a class="top__tel" href="tel:+33199008790" aria-label="Appeler le restaurant au 01 99 00 87 90" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>
@@ -44,7 +46,7 @@
     <section class="hero" id="accueil" aria-labelledby="hero-titre">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__words" aria-hidden="true">
+      <div class="hero__words" aria-hidden="true" data-perso-masquer>
         <span class="w" style="--x:6%;--y:14%">marché</span>
         <span class="w" style="--x:68%;--y:10%">braise</span>
         <span class="w w--s" style="--x:78%;--y:58%">sel</span>
@@ -55,18 +57,18 @@
       </div>
       <div class="hero__inner">
         <div class="hero__texte">
-          <p class="hero__kicker">Restaurant de saison · <span class="nowrap">Saint-Leu-la-Forêt</span></p>
-          <h1 class="hero__title" id="hero-titre">Ardoise <em>&amp;</em> Sel</h1>
-          <p class="hero__lead">Vingt-huit couverts, un four à bois et une carte de cinq ou six plats, réécrite chaque semaine selon le marché.</p>
-          <p class="hero__horaires">Du mardi au samedi · midi et soir · fermé le samedi midi</p>
+          <p class="hero__kicker" data-perso="hero.surtitre">Restaurant de saison · <span class="nowrap">Saint-Leu-la-Forêt</span></p>
+          <h1 class="hero__title" id="hero-titre" data-perso="entreprise.nom">Ardoise <em>&amp;</em> Sel</h1>
+          <p class="hero__lead" data-perso="hero.texte">Vingt-huit couverts, un four à bois et une carte de cinq ou six plats, réécrite chaque semaine selon le marché.</p>
+          <p class="hero__horaires" data-perso-masquer>Du mardi au samedi · midi et soir · fermé le samedi midi</p>
           <div class="hero__actions">
-            <a class="btn" href="#reserver">Réserver une table</a>
-            <a class="btn btn--ghost" href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a>
+            <a class="btn" href="#reserver" data-perso="cta">Réserver une table</a>
+            <a class="btn btn--ghost" href="tel:+33199008790" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a>
           </div>
         </div>
         <figure class="hero__photo">
           <img src="img-1.webp" alt="La salle : tables en bois, chaises bistrot, mur en pierre apparente et suspensions allumées" width="896" height="512" fetchpriority="high" decoding="async">
-          <figcaption>La salle, une heure avant le service du soir. Le mur en pierre est d’origine.</figcaption>
+          <figcaption data-perso-masquer>La salle, une heure avant le service du soir. Le mur en pierre est d’origine.</figcaption>
         </figure>
       </div>
       <p class="hero__scroll" aria-hidden="true"><span></span>Défiler</p>
@@ -76,12 +78,12 @@
       <div class="maison__big" aria-hidden="true">saison</div>
       <div class="wrap">
         <p class="eyebrow">La maison</p>
-        <h2 class="maison__titre" id="maison-titre">Ici, la carte tient sur une ardoise. Elle change quand le marché change, et ce qui n’est pas de saison n’entre pas en cuisine.</h2>
-        <ol class="principes">
-          <li>
-            <span class="principes__num" aria-hidden="true">01</span>
-            <h3>Le marché d’abord</h3>
-            <p>Le lundi, on goûte, on choisit, on discute. La carte s’écrit ensuite, avec ce qui est bon cette semaine&#8239;; pas avec ce qui était prévu.</p>
+        <h2 class="maison__titre" id="maison-titre" data-perso="hero.titre">Ici, la carte tient sur une ardoise. Elle change quand le marché change, et ce qui n’est pas de saison n’entre pas en cuisine.</h2>
+        <ol class="principes" data-perso-liste="prestations">
+          <li data-perso-modele>
+            <span class="principes__num" aria-hidden="true" data-perso-champ="numero2">01</span>
+            <h3 data-perso-champ="titre">Le marché d’abord</h3>
+            <p data-perso-champ="texte">Le lundi, on goûte, on choisit, on discute. La carte s’écrit ensuite, avec ce qui est bon cette semaine&#8239;; pas avec ce qui était prévu.</p>
           </li>
           <li>
             <span class="principes__num" aria-hidden="true">02</span>
@@ -94,16 +96,16 @@
             <p>Quelques plats, pas plus. Une petite carte, c’est moins de perte, des produits frais et une cuisine qu’on maîtrise jusqu’au dernier service.</p>
           </li>
         </ol>
-        <div class="maison__bas">
-          <div class="maison__equipe">
-            <p>Bastien Morvelle tient les fourneaux et le four à bois&nbsp;; Inès Carrade accueille en salle et choisit les vins, presque tous en biodynamie ou en agriculture biologique. Vingt-huit couverts, une cuisine ouverte sur la salle et, l’été, six tables en terrasse.</p>
+        <div class="maison__bas" data-perso-bloc>
+          <div class="maison__equipe" data-perso-liste="atouts">
+            <p data-perso-modele>Bastien Morvelle tient les fourneaux et le four à bois&nbsp;; Inès Carrade accueille en salle et choisit les vins, presque tous en biodynamie ou en agriculture biologique. Vingt-huit couverts, une cuisine ouverte sur la salle et, l’été, six tables en terrasse.</p>
             <p class="maison__signe">Bastien &amp; Inès</p>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="defile" aria-hidden="true">
+    <div class="defile" aria-hidden="true" data-perso-masquer>
       <p class="defile__ligne">poireaux brûlés <i>·</i> beurre noisette <i>·</i> sarrasin <i>·</i> coing rôti <i>·</i> lieu de ligne <i>·</i> châtaignes <i>·</i></p>
     </div>
 
@@ -111,13 +113,13 @@
       <div class="wrap">
         <div class="carte__intro">
           <p class="eyebrow">En ce moment</p>
-          <h2 id="carte-titre">La carte de saison</h2>
-          <p>Elle tient sur l’ardoise et bouge chaque semaine, au rythme des arrivages. Voici celle de cette semaine.</p>
+          <h2 id="carte-titre" data-perso-remplacer="La carte">La carte de saison</h2>
+          <p data-perso-remplacer="Votre carte, avec vos plats et vos prix, apparaîtra ici.">Elle tient sur l’ardoise et bouge chaque semaine, au rythme des arrivages. Voici celle de cette semaine.</p>
         </div>
-        <div class="carte__grid">
+        <div class="carte__grid" data-perso-masquer>
           <div class="carte__cote">
             <figure class="carte__plat">
-              <img src="img-2.webp" alt="Joue de bœuf braisée et carottes rôties au miel, nappées d’un jus brun brillant, dans une assiette en grès gris" width="512" height="512" loading="lazy" decoding="async">
+              <img src="img-2.webp" data-perso-alt="Plat dressé dans une assiette en grès" alt="Joue de bœuf braisée et carottes rôties au miel, nappées d’un jus brun brillant, dans une assiette en grès gris" width="512" height="512" loading="lazy" decoding="async">
               <figcaption>Joue de bœuf braisée toute la nuit, carottes rôties au miel. Le plat qui ne quitte pas la carte de l’hiver.</figcaption>
             </figure>
             <dl class="formules">
@@ -165,7 +167,7 @@
       </div>
     </section>
 
-    <section class="producteurs" id="producteurs" aria-labelledby="prod-titre">
+    <section class="producteurs" id="producteurs" data-perso-masquer aria-labelledby="prod-titre">
       <div class="producteurs__pin">
         <div class="wrap producteurs__tete">
           <p class="eyebrow">Ceux qui nous livrent</p>
@@ -174,7 +176,7 @@
         </div>
         <div class="piste">
           <figure class="prod-photo">
-            <img src="img-3.webp" alt="Cagettes en bois remplies de poireaux fraîchement arrachés, posées au bord d’un champ par un matin gris" width="704" height="512" loading="lazy" decoding="async">
+            <img src="img-3.webp" data-perso-alt="Cagettes de légumes au bord d’un champ" alt="Cagettes en bois remplies de poireaux fraîchement arrachés, posées au bord d’un champ par un matin gris" width="704" height="512" loading="lazy" decoding="async">
             <figcaption>Le lundi matin aux Jardins de Malvaux, dans le Vexin&nbsp;: la récolte qui fera la carte de la semaine.</figcaption>
           </figure>
           <article class="prod">
@@ -211,7 +213,7 @@
       </div>
     </section>
 
-    <section class="avis" aria-labelledby="avis-titre">
+    <section class="avis" aria-labelledby="avis-titre" data-perso-masquer>
       <div class="wrap">
         <p class="eyebrow">Ils sont venus</p>
         <h2 id="avis-titre">Retours de table</h2>
@@ -240,16 +242,17 @@
           <p class="eyebrow">Infos pratiques</p>
           <h2 id="infos-titre">Nous trouver</h2>
           <dl class="infos__liste">
-            <div><dt>Adresse</dt><dd>14 rue des Cendriers<br>95320 Saint-Leu-la-Forêt</dd></div>
-            <div><dt>Téléphone</dt><dd><a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a></dd></div>
-            <div><dt>E-mail</dt><dd><a href="mailto:contact@ardoise-et-sel.example">contact@ardoise-et-sel.example</a></dd></div>
-            <div><dt>Horaires</dt><dd>Mardi au vendredi&nbsp;: 12&nbsp;h – 14&nbsp;h et 19&nbsp;h&nbsp;30 – 22&nbsp;h<br>Samedi&nbsp;: 19&nbsp;h&nbsp;30 – 22&nbsp;h&nbsp;30<br>Fermé le dimanche et le lundi</dd></div>
-            <div><dt>Accès</dt><dd>Gare de Saint-Leu-la-Forêt (ligne&nbsp;H) à 8&nbsp;minutes à pied. Stationnement facile le soir dans les rues voisines. Salle de plain-pied.</dd></div>
-            <div><dt>Groupes</dt><dd>Au-delà de 6 personnes, appelez-nous. La salle se privatise le samedi midi et le dimanche, de 16 à 28&nbsp;personnes.</dd></div>
-            <div><dt>Bons cadeaux</dt><dd>Un repas pour deux ou un montant libre, en vente au restaurant ou par téléphone. Valables un an.</dd></div>
+            <div><dt data-perso-remplacer="Commune">Adresse</dt><dd data-perso-remplacer="{commune} ({departement})">14 rue des Cendriers<br>95320 Saint-Leu-la-Forêt</dd></div>
+            <div data-perso-tel-bloc><dt>Téléphone</dt><dd><a href="tel:+33199008790" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a></dd></div>
+            <div data-perso-masquer><dt>E-mail</dt><dd><a href="mailto:contact@ardoise-et-sel.example">contact@ardoise-et-sel.example</a></dd></div>
+            <div data-perso-masquer><dt>Horaires</dt><dd>Mardi au vendredi&nbsp;: 12&nbsp;h – 14&nbsp;h et 19&nbsp;h&nbsp;30 – 22&nbsp;h<br>Samedi&nbsp;: 19&nbsp;h&nbsp;30 – 22&nbsp;h&nbsp;30<br>Fermé le dimanche et le lundi</dd></div>
+            <div data-perso-masquer><dt>Accès</dt><dd>Gare de Saint-Leu-la-Forêt (ligne&nbsp;H) à 8&nbsp;minutes à pied. Stationnement facile le soir dans les rues voisines. Salle de plain-pied.</dd></div>
+            <div data-perso-masquer><dt>Groupes</dt><dd>Au-delà de 6 personnes, appelez-nous. La salle se privatise le samedi midi et le dimanche, de 16 à 28&nbsp;personnes.</dd></div>
+            <div data-perso-masquer><dt>Bons cadeaux</dt><dd>Un repas pour deux ou un montant libre, en vente au restaurant ou par téléphone. Valables un an.</dd></div>
+            <div data-perso-seul><dt>Aux alentours</dt><dd data-perso-remplacer="{zone}.">Communes voisines</dd></div>
           </dl>
         </div>
-        <figure class="infos__plan">
+        <figure class="infos__plan" data-perso-masquer>
           <svg viewBox="0 0 400 400" role="img" aria-labelledby="plan-titre">
             <title id="plan-titre">Plan d’accès simplifié&nbsp;: de la gare de Saint-Leu-la-Forêt au restaurant, environ 8 minutes à pied</title>
             <g class="plan__rues">
@@ -266,6 +269,12 @@
           </svg>
           <figcaption>Plan simplifié. Environ 8&nbsp;minutes à pied depuis la gare.</figcaption>
         </figure>
+        <div class="perso-faq" data-perso-seul data-perso-bloc>
+          <h3>Questions fréquentes</h3>
+          <div data-perso-liste="faq">
+            <details data-perso-modele><summary data-perso-champ="q">Question</summary><p data-perso-champ="r">Réponse</p></details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -274,15 +283,18 @@
         <div class="reserver__texte">
           <p class="eyebrow">À table</p>
           <h2 id="resa-titre">Réserver une table</h2>
-          <p>Choisissez un jour, une heure et le nombre de couverts. La salle est petite&nbsp;: mieux vaut prévenir. Pour ce soir, le plus simple est de nous appeler au <a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a>.</p>
-          <p class="reserver__info">Le restaurant est fermé le dimanche, le lundi et le samedi midi.<span class="nojs"> Le formulaire s’active avec JavaScript.</span></p>
+          <p data-perso-remplacer="Choisissez un jour, une heure et le nombre de couverts. La demande est transmise au restaurant, qui confirme la table.">Choisissez un jour, une heure et le nombre de couverts. La salle est petite&nbsp;: mieux vaut prévenir. Pour ce soir, le plus simple est de nous appeler au <a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a>.</p>
+          <ol class="perso-etapes" data-perso-seul data-perso-liste="etapes">
+            <li data-perso-modele><strong data-perso-champ="titre">Étape</strong> <span data-perso-champ="texte">Texte</span></li>
+          </ol>
+          <p class="reserver__info" data-perso-masquer>Le restaurant est fermé le dimanche, le lundi et le samedi midi.<span class="nojs"> Le formulaire s’active avec JavaScript.</span></p>
         </div>
         <form class="resa" id="resa-form" novalidate>
           <p class="resa__requis"><span aria-hidden="true">*</span> Champ obligatoire</p>
           <div class="champ">
             <label for="f-date">Date <span class="req" aria-hidden="true">*</span></label>
             <input id="f-date" name="date" type="date" required aria-describedby="f-date-aide">
-            <p class="champ__aide" id="f-date-aide">Du mardi au samedi</p>
+            <p class="champ__aide" id="f-date-aide" data-perso-masquer>Du mardi au samedi</p>
           </div>
           <div class="champ">
             <label for="f-heure">Heure <span class="req" aria-hidden="true">*</span></label>
@@ -329,9 +341,9 @@
       <div class="wrap legal__grid">
         <div>
           <h2 id="mentions-titre">Mentions légales</h2>
-          <p>Ardoise &amp; Sel est une entreprise fictive, créée pour une démonstration&nbsp;: le restaurant, son adresse, son équipe, ses producteurs, sa carte et les avis présentés sont des exemples. Le numéro de téléphone appartient à une plage réservée par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
+          <p data-perso-remplacer="Maquette préparée par Axion Studio pour {nom}, non publiée. Les textes sont des propositions à valider ensemble et les photos sont des images d’illustration.">Ardoise &amp; Sel est une entreprise fictive, créée pour une démonstration&nbsp;: le restaurant, son adresse, son équipe, ses producteurs, sa carte et les avis présentés sont des exemples. Le numéro de téléphone appartient à une plage réservée par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
           <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
-          <p>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Les photos et le plan sont des images d’illustration.</p>
+          <p data-perso-masquer>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Les photos et le plan sont des images d’illustration.</p>
         </div>
         <div id="confidentialite">
           <h2>Confidentialité</h2>
@@ -344,16 +356,17 @@
   <footer class="pied">
     <div class="wrap pied__grid">
       <div class="pied__col">
-        <p class="pied__nom">Ardoise <span>&amp;</span> Sel</p>
-        <p>Restaurant de saison, cuisine du marché au feu de bois.</p>
-        <p>14 rue des Cendriers<br>95320 Saint-Leu-la-Forêt</p>
-        <p>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
+        <p class="pied__nom" data-perso="entreprise.nom">Ardoise <span>&amp;</span> Sel</p>
+        <p data-perso-remplacer="{metier} à {commune} ({departement}).">Restaurant de saison, cuisine du marché au feu de bois.</p>
+        <p data-perso-masquer>14 rue des Cendriers<br>95320 Saint-Leu-la-Forêt</p>
+        <p data-perso-masquer>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div class="pied__col">
         <p class="pied__titre">Contact</p>
-        <p class="pied__contact"><a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a><br><a href="mailto:contact@ardoise-et-sel.example">contact@ardoise-et-sel.example</a></p>
+        <p class="pied__contact" data-perso-masquer><a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a><br><a href="mailto:contact@ardoise-et-sel.example">contact@ardoise-et-sel.example</a></p>
+        <p class="pied__contact" data-perso-seul><a href="tel:+33199008790" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a><br><a href="#reserver">Réserver en ligne</a></p>
       </div>
-      <div class="pied__col">
+      <div class="pied__col" data-perso-masquer>
         <p class="pied__titre">Horaires</p>
         <p>Mardi au vendredi, midi et soir<br>Samedi soir<br>Fermé dimanche et lundi</p>
       </div>
@@ -368,16 +381,16 @@
         </ul>
       </nav>
       <div class="pied__col">
-        <p class="pied__titre">À la carte aussi</p>
-        <p>Bons cadeaux, privatisation de la salle, repas de groupe sur devis.</p>
+        <p class="pied__titre" data-perso-remplacer="Informations">À la carte aussi</p>
+        <p data-perso-masquer>Bons cadeaux, privatisation de la salle, repas de groupe sur devis.</p>
         <p class="pied__liens"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
       </div>
     </div>
-    <p class="wrap pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
+    <p class="wrap pied__demo" data-perso-remplacer="Maquette réalisée par Axion Studio, non publiée. Images d’illustration.">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
 
   <div class="barre">
-    <a class="barre__tel" href="tel:+33199008790" aria-label="Appeler le restaurant au 01 99 00 87 90">
+    <a class="barre__tel" href="tel:+33199008790" aria-label="Appeler le restaurant au 01 99 00 87 90" data-perso-tel="garder" data-perso-sans-tel="masquer">
       <svg class="ico-tel" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>

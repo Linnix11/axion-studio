@@ -332,3 +332,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--ardoise); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .anim .reveal:not(.is-in) { opacity: 1; transform: none; }
 }
+
+/* Maquette personnalisée (../_lib/perso.js, adresse avec ?pour=…) : rien ne change sans elle */
+html.perso .top__brand { min-width: 0; }
+html.perso .top__nom { white-space: normal; overflow-wrap: anywhere; }
+html.perso .barre:has(> .perso-vide) { grid-template-columns: 1fr; }

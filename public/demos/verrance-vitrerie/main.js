@@ -1,7 +1,11 @@
 // Verrance : concept de démonstration Axion Studio (entreprise fictive).
 // GSAP, ScrollTrigger, SplitText et Lenis sont chargés en scripts classiques (globals).
 
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant tout découpage ou animation.
+if (window.axionPerso) await window.axionPerso.pret;
+
 const root = document.documentElement;
+const perso = root.classList.contains('perso');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 // État partagé entre le défilement et la scène 3D (chargée plus tard).
@@ -126,7 +130,7 @@ function setupForm() {
   const rules = new Map([
     [type, () => (type.value ? '' : `Besoin non choisi${nb}: choisissez-le dans la liste, ou « Autre ».`)],
     [lieu, () => (lieu.value.trim() ? '' : `Adresse manquante${nb}: indiquez au moins la commune où se trouve la vitre ou le chantier.`)],
-    [nom, () => (nom.value.trim() ? '' : `Nom manquant${nb}: indiquez votre nom pour que Bertille sache qui rappeler.`)],
+    [nom, () => (nom.value.trim() ? '' : (perso ? `Nom manquant${nb}: indiquez votre nom pour que l’on sache qui rappeler.` : `Nom manquant${nb}: indiquez votre nom pour que Bertille sache qui rappeler.`))],
     [tel, () => {
       const n = tel.value.replace(/\D/g, '').length;
       if (!n) return email.value.trim() ? '' : `Téléphone ou e-mail manquant${nb}: indiquez au moins l’un des deux pour recevoir la réponse.`;
@@ -136,7 +140,7 @@ function setupForm() {
       if (!email.value.trim()) return '';
       return email.validity.valid ? '' : `Adresse e-mail incomplète${nb}: vérifiez le « @ » et la fin de l’adresse (par exemple .fr).`;
     }],
-    [consentement, () => (consentement.checked ? '' : `Case non cochée${nb}: cochez-la pour que Verrance puisse utiliser ces informations et vous répondre.`)],
+    [consentement, () => (consentement.checked ? '' : (perso ? `Case non cochée${nb}: cochez-la pour que ces informations puissent être utilisées pour vous répondre.` : `Case non cochée${nb}: cochez-la pour que Verrance puisse utiliser ces informations et vous répondre.`))],
   ]);
   const errors = new Map();
   for (const field of rules.keys()) {
@@ -201,7 +205,7 @@ function setupForm() {
       btn.textContent = label;
       const p1 = document.createElement('p');
       const strong = document.createElement('strong');
-      strong.textContent = `Merci ${nom.value.trim()}, votre demande est bien arrivée à l’atelier.`;
+      strong.textContent = perso ? `Merci ${nom.value.trim()}, votre demande est bien arrivée.` : `Merci ${nom.value.trim()}, votre demande est bien arrivée à l’atelier.`;
       p1.append(strong);
       const p2 = document.createElement('p');
       p2.textContent = tel.value.trim()
@@ -209,7 +213,8 @@ function setupForm() {
         : 'Bertille vous répond par e-mail sous 24 h ouvrées pour en parler et fixer la prise de cotes.';
       const p3 = document.createElement('p');
       p3.textContent = `Ceci est une démonstration${nb}: rien n’a été envoyé ni enregistré.`;
-      status.append(p1, p2, p3);
+      if (perso) status.append(p1, p3);
+      else status.append(p1, p2, p3);
       status.classList.add('is-visible');
       status.focus({ preventScroll: true });
       status.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -256,6 +261,7 @@ function buildScroll() {
 
   // Titres de section : lignes qui montent derrière un masque
   document.querySelectorAll('.split-title').forEach((title) => {
+    if (!title.getClientRects().length) return;
     SplitText.create(title, {
       type: 'lines',
       mask: 'lines',
@@ -318,7 +324,9 @@ function buildScroll() {
       scrollTrigger: { trigger: '.hero', start: sousEntete, end: '+=20%', scrub: true },
     });
 
-    // Méthode : les quatre étapes se succèdent sur une hauteur d'écran.
+    // Méthode : les étapes se succèdent sur une hauteur d'écran (si la section est affichée).
+    const affiche = (sel) => { const el = document.querySelector(sel); return !!el && el.getClientRects().length > 0; };
+    if (affiche('.methode')) {
     root.classList.add('pin-methode');
     const steps = gsap.utils.toArray('.step');
     gsap.set(steps.slice(1), { opacity: 0, y: 30 });
@@ -334,8 +342,10 @@ function buildScroll() {
         .to(step, { opacity: 1, y: 0, duration: 0.45 }, i + 0.3);
     });
     methodTl.fromTo('.methode-bar i', { scaleX: 0.25 }, { scaleX: 1, ease: 'none', duration: steps.length - 0.25 }, 0.25);
+    }
 
-    // Galerie : défilement horizontal court.
+    // Galerie : défilement horizontal court (si la section est affichée).
+    if (affiche('.pieces')) {
     root.classList.add('pin-pieces');
     const track = document.querySelector('.gallery-track');
     const distance = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
@@ -346,6 +356,7 @@ function buildScroll() {
         trigger: '.pieces', start: sousEntete, end: () => '+=' + distance(), pin: true, scrub: 0.6, invalidateOnRefresh: true,
       },
     });
+    }
     return () => root.classList.remove('pin-methode', 'pin-pieces');
   });
 

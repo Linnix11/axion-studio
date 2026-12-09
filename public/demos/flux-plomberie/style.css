@@ -334,3 +334,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--eau); outline: 3
   .btn, .reveal, .top__nav a, .choix label, .depot { transition: none !important; }
   .reveal.reveal--attente { opacity: 1; transform: none; }
 }
+
+/* Maquette personnalisée (../_lib/perso.js, adresse avec ?pour=…) : rien ne change sans elle */
+html.perso .top__brand { min-width: 0; }
+html.perso .top__nom { white-space: normal; overflow-wrap: anywhere; }
+html.perso #depannage .grid--2 { grid-template-columns: 1fr; }
+html.perso .barre:has(> .perso-vide) { grid-template-columns: 1fr; }

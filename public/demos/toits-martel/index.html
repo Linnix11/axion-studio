@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Toits Martel · Couvreur-zingueur à Saint-Prix (95)</title>
+  <title data-perso="titre_page">Toits Martel · Couvreur-zingueur à Saint-Prix (95)</title>
   <meta name="description" content="Toits Martel, couvreur-zingueur à Saint-Prix : réfection de toiture, fuites, zinguerie, isolation des combles. Site de démonstration Axion Studio, entreprise fictive.">
   <meta name="theme-color" content="#1f2a33">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="style.css?v=20261209b">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
-  <script defer src="main.js?v=20261209b"></script>
+  <link rel="stylesheet" href="style.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261210">
+  <link rel="stylesheet" href="../_lib/perso.css?v=20261210">
+  <script defer src="../_lib/perso.js?v=20261210"></script>
+  <script defer src="main.js?v=20261210"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -21,7 +23,7 @@
     <div class="wrap top__in">
       <a class="top__brand" href="#accueil">
         <svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 14 16 3l14 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M7 13v9h18v-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <span class="top__nom">Toits Martel <small>Couvreur-zingueur · Saint-Prix</small></span>
+        <span class="top__nom"><bdi data-perso="entreprise.nom">Toits Martel</bdi> <small data-perso-remplacer="{metier} · {commune}">Couvreur-zingueur · Saint-Prix</small></span>
       </a>
       <nav class="top__nav" id="menu" aria-label="Navigation principale">
         <a href="#urgences">Urgences</a>
@@ -29,11 +31,11 @@
         <a href="#tarifs">Tarifs</a>
         <a href="#realisations">Réalisations</a>
         <a href="#faq">Questions</a>
-        <a class="top__tel" href="tel:+33199004350">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a>
-        <a class="btn btn--small" href="#devis">Demander un devis</a>
+        <a class="top__tel" href="tel:+33199004350" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a>
+        <a class="btn btn--small" href="#devis" data-perso="cta">Demander un devis</a>
       </nav>
       <div class="top__mobile">
-        <a class="btn btn--small top__appel" href="tel:+33639984350"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a12 12 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 1.6-2z"/></svg>Appeler</a>
+        <a class="btn btn--small top__appel" href="tel:+33639984350" data-perso-tel="garder" data-perso-sans-tel="masquer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a12 12 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 1.6-2z"/></svg>Appeler</a>
         <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span>Menu</span>
@@ -46,27 +48,27 @@
     <section class="hero" id="accueil" aria-labelledby="hero-titre">
       <div class="wrap hero__in">
         <div class="hero__texte">
-          <p class="kicker">Couvreur-zingueur à Saint-Prix · Val-d’Oise</p>
-          <h1 id="hero-titre">Couvreur à <span class="nowrap">Saint-Prix</span> depuis 2008&nbsp;: fuites, ardoise, tuile, zinc.</h1>
-          <p class="lead">Réfection de toiture, recherche et réparation de fuites, zinguerie, isolation des combles, démoussage. Olivier Martel monte voir le toit, chiffre le devis et suit le chantier jusqu’au dernier coup de balai.</p>
+          <p class="kicker" data-perso="hero.surtitre">Couvreur-zingueur à Saint-Prix · Val-d’Oise</p>
+          <h1 id="hero-titre" data-perso="hero.titre">Couvreur à <span class="nowrap">Saint-Prix</span> depuis 2008&nbsp;: fuites, ardoise, tuile, zinc.</h1>
+          <p class="lead" data-perso="hero.texte">Réfection de toiture, recherche et réparation de fuites, zinguerie, isolation des combles, démoussage. Olivier Martel monte voir le toit, chiffre le devis et suit le chantier jusqu’au dernier coup de balai.</p>
           <div class="hero__actions">
-            <a class="btn" href="#devis">Demander un devis</a>
-            <a class="btn btn--ghost" href="tel:+33639984350">Une fuite&#8239;? 06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</a>
+            <a class="btn" href="#devis" data-perso="cta">Demander un devis</a>
+            <a class="btn btn--ghost" href="tel:+33639984350" data-perso-tel="garder" data-perso-sans-tel="masquer"><span data-perso-tel-texte="Appeler le ">Une fuite&#8239;? 06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</span></a>
           </div>
-          <ul class="hero__faits">
-            <li><strong>Depuis 2008</strong> à Saint-Prix</li>
+          <ul class="hero__faits" data-perso-liste="atouts">
+            <li data-perso-modele><strong>Depuis 2008</strong> à Saint-Prix</li>
             <li><strong>Urgence</strong> rappel le jour même</li>
             <li><strong>Visites de devis</strong> à partir du 15&nbsp;décembre</li>
           </ul>
         </div>
         <figure class="hero__photo">
           <img src="img-1.webp" alt="Maison en pierre aux volets en bois, avant-toit à chevrons apparents, vue depuis la cour sous un ciel gris" width="896" height="512" decoding="async" fetchpriority="high">
-          <figcaption>Toiture et avant-toit repris à Margency, novembre&nbsp;2026</figcaption>
+          <figcaption data-perso-masquer>Toiture et avant-toit repris à Margency, novembre&nbsp;2026</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section section--alerte" id="urgences" aria-labelledby="urg-titre">
+    <section class="section section--alerte" id="urgences" data-perso-masquer aria-labelledby="urg-titre">
       <div class="wrap">
         <p class="kicker">Urgences</p>
         <h2 id="urg-titre">Une fuite, une tuile envolée après un coup de vent&#8239;?</h2>
@@ -87,12 +89,12 @@
     <section class="section" id="prestations" aria-labelledby="presta-titre">
       <div class="wrap">
         <p class="kicker">Prestations</p>
-        <h2 id="presta-titre">Ce que nous faisons</h2>
-        <p class="intro">Tuile mécanique, tuile plate, ardoise naturelle et zinc&nbsp;: les couvertures des maisons du Val-d’Oise, du pavillon des années&nbsp;60 à la maison en meulière.</p>
-        <ul class="presta">
-          <li class="reveal">
-            <h3>Réfection de toiture</h3>
-            <p>Dépose de l’ancienne couverture, contrôle de la charpente et des liteaux, pose d’un écran sous toiture, nouvelle couverture en tuiles ou en ardoises.</p>
+        <h2 id="presta-titre" data-perso-remplacer="Nos prestations à {commune} et alentours">Ce que nous faisons</h2>
+        <p class="intro" data-perso-masquer>Tuile mécanique, tuile plate, ardoise naturelle et zinc&nbsp;: les couvertures des maisons du Val-d’Oise, du pavillon des années&nbsp;60 à la maison en meulière.</p>
+        <ul class="presta" data-perso-liste="prestations">
+          <li class="reveal" data-perso-modele>
+            <h3 data-perso-champ="titre">Réfection de toiture</h3>
+            <p data-perso-champ="texte">Dépose de l’ancienne couverture, contrôle de la charpente et des liteaux, pose d’un écran sous toiture, nouvelle couverture en tuiles ou en ardoises.</p>
           </li>
           <li class="reveal">
             <h3>Recherche et réparation de fuites</h3>
@@ -115,11 +117,11 @@
             <p>Avant un achat, après une tempête ou par précaution&nbsp;: un état des lieux écrit, avec photos, de ce qui presse et de ce qui peut attendre.</p>
           </li>
         </ul>
-        <p class="materiaux"><strong>Matériaux posés&nbsp;:</strong> ardoise naturelle d’Espagne ou d’Angers, tuiles Edilians et Terreal, zinc VMZinc, fenêtres de toit Velux.</p>
+        <p class="materiaux" data-perso-masquer><strong>Matériaux posés&nbsp;:</strong> ardoise naturelle d’Espagne ou d’Angers, tuiles Edilians et Terreal, zinc VMZinc, fenêtres de toit Velux.</p>
       </div>
     </section>
 
-    <section class="section section--zone" id="tarifs" aria-labelledby="tarifs-titre">
+    <section class="section section--zone" id="tarifs" data-perso-masquer aria-labelledby="tarifs-titre">
       <div class="wrap">
         <p class="kicker">Tarifs</p>
         <h2 id="tarifs-titre">Des prix clairs, détaillés dans le devis</h2>
@@ -139,12 +141,12 @@
       <div class="wrap zone">
         <div>
           <p class="kicker">Zone d’intervention</p>
-          <h2 id="zone-titre">Saint-Prix et les communes voisines, pour pouvoir revenir vite</h2>
-          <p>Nous travaillons dans un rayon limité autour de notre atelier de Saint-Prix. C’est un choix&nbsp;: rester assez près pour une urgence, pour un contrôle après la pluie ou pour une petite reprise sans vous facturer une demi-journée de route.</p>
-          <p>Votre commune est un peu plus loin&nbsp;? Indiquez votre code postal dans la demande de devis&nbsp;: nous vous répondons honnêtement, et si c’est trop loin, nous vous le disons.</p>
+          <h2 id="zone-titre" data-perso-remplacer="{commune} et les communes voisines">Saint-Prix et les communes voisines, pour pouvoir revenir vite</h2>
+          <p data-perso-remplacer="{nom} intervient à {commune} et dans les communes voisines, pour les réparations comme pour les chantiers plus importants.">Nous travaillons dans un rayon limité autour de notre atelier de Saint-Prix. C’est un choix&nbsp;: rester assez près pour une urgence, pour un contrôle après la pluie ou pour une petite reprise sans vous facturer une demi-journée de route.</p>
+          <p data-perso-remplacer="Votre commune n’est pas dans la liste&#8239;? Indiquez votre code postal dans la demande de devis.">Votre commune est un peu plus loin&nbsp;? Indiquez votre code postal dans la demande de devis&nbsp;: nous vous répondons honnêtement, et si c’est trop loin, nous vous le disons.</p>
         </div>
         <figure class="zone__fig">
-        <svg class="zone__carte" viewBox="0 0 360 306" role="img" aria-labelledby="zone-svg-titre">
+        <svg data-perso-masquer class="zone__carte" viewBox="0 0 360 306" role="img" aria-labelledby="zone-svg-titre">
           <title id="zone-svg-titre">Carte schématique&nbsp;: Saint-Prix au centre, avec Montlignon, Saint-Leu-la-Forêt, Taverny, Bessancourt, Chauvry, Bouffémont, Domont, Andilly, Montmorency, Eaubonne, Ermont et Le Plessis-Bouchard autour</title>
           <circle cx="180" cy="160" r="125" class="zone__ext"/>
           <text x="180" y="302" text-anchor="middle" class="zone__txt zone__txt--petit">Rayon d’intervention</text>
@@ -165,22 +167,22 @@
           <path d="M168 164 180 152l12 12v12h-24z" class="zone__atelier"/>
           <text x="180" y="192" text-anchor="middle" class="zone__txt">Saint-Prix</text>
         </svg>
-        <figcaption class="zone__liste"><strong>Autour de Saint-Prix&nbsp;:</strong> Montlignon, Saint-Leu-la-Forêt, Taverny, Bessancourt, Chauvry, Bouffémont, Domont, Andilly, Montmorency, Eaubonne, Ermont et Le Plessis-Bouchard.</figcaption>
+        <figcaption class="zone__liste"><strong data-perso-remplacer="Communes desservies&nbsp;:">Autour de Saint-Prix&nbsp;:</strong> <bdi data-perso-remplacer="{zone}.">Montlignon, Saint-Leu-la-Forêt, Taverny, Bessancourt, Chauvry, Bouffémont, Domont, Andilly, Montmorency, Eaubonne, Ermont et Le Plessis-Bouchard.</bdi></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section section--zone" id="chantier" aria-labelledby="chantier-titre">
+    <section class="section section--zone" id="chantier" aria-labelledby="chantier-titre" data-perso-bloc>
       <div class="wrap">
         <p class="kicker">Comment se passe un chantier</p>
-        <h2 id="chantier-titre">De la visite au dernier coup de balai</h2>
-        <ol class="etapes">
-          <li class="reveal"><span class="etapes__num" aria-hidden="true">1</span><h3>La visite</h3><p>Nous montons voir, prenons des photos et des mesures. Vous voyez ce que nous avons vu, sans jargon.</p></li>
+        <h2 id="chantier-titre" data-perso-remplacer="De la visite à la fin du chantier">De la visite au dernier coup de balai</h2>
+        <ol class="etapes" data-perso-liste="etapes">
+          <li class="reveal" data-perso-modele><span class="etapes__num" aria-hidden="true" data-perso-champ="numero">1</span><h3 data-perso-champ="titre">La visite</h3><p data-perso-champ="texte">Nous montons voir, prenons des photos et des mesures. Vous voyez ce que nous avons vu, sans jargon.</p></li>
           <li class="reveal"><span class="etapes__num" aria-hidden="true">2</span><h3>Le devis détaillé</h3><p>Chaque poste chiffré à part&nbsp;: dépose, matériaux, zinguerie, échafaudage, évacuation des déchets. Vous savez ce que vous payez.</p></li>
           <li class="reveal"><span class="etapes__num" aria-hidden="true">3</span><h3>Le chantier</h3><p>Une date annoncée à l’avance, un échafaudage sécurisé, le toit protégé chaque soir. Nous vous tenons au courant si la météo décale le planning.</p></li>
           <li class="reveal"><span class="etapes__num" aria-hidden="true">4</span><h3>Le nettoyage</h3><p>Gouttières vidées, jardin et cour ramassés, déchets triés et évacués. Nous faisons le tour avec vous avant de partir.</p></li>
         </ol>
-        <div class="apropos">
+        <div class="apropos" data-perso-masquer>
           <div>
             <h3>Qui sommes-nous</h3>
             <p>Olivier Martel est couvreur-zingueur depuis 1999. Il a créé Toits Martel à Saint-Prix en 2008 et travaille avec deux compagnons. C’est lui qui fait la visite, chiffre le devis et suit le chantier jusqu’au nettoyage.</p>
@@ -200,8 +202,8 @@
     <section class="section" id="realisations" aria-labelledby="real-titre">
       <div class="wrap">
         <p class="kicker">Réalisations</p>
-        <h2 id="real-titre">Toitures refaites et réparées cette année</h2>
-        <div class="real">
+        <h2 id="real-titre" data-perso-remplacer="Vos chantiers récents, avec photos, apparaîtront ici.">Toitures refaites et réparées cette année</h2>
+        <div class="real" data-perso-masquer>
           <figure class="realfig reveal">
             <div class="photo photo--43">
             <img src="img-3.webp" alt="Pan de toiture en tuiles plates brunes vu depuis l’échafaudage, chatière reposée, jardin en contrebas" width="704" height="512" loading="lazy" decoding="async">
@@ -215,7 +217,7 @@
             <figcaption><span class="refs__type">Zinguerie</span><strong>Gouttières remplacées et planches de rive reprises</strong><span class="refs__meta">Saint-Leu-la-Forêt · mai 2026 · 2 jours</span></figcaption>
           </figure>
         </div>
-        <ul class="refs">
+        <ul class="refs" data-perso-masquer>
           <li class="reveal">
             <p class="refs__type">Réfection en ardoise</p>
             <h3>Pan nord refait en ardoise naturelle, noue et faîtage en zinc</h3>
@@ -235,7 +237,7 @@
       </div>
     </section>
 
-    <section class="section section--zone" id="avis" aria-labelledby="avis-titre">
+    <section class="section section--zone" id="avis" data-perso-masquer aria-labelledby="avis-titre">
       <div class="wrap">
         <p class="kicker">Avis clients</p>
         <h2 id="avis-titre">Après leur chantier, ils racontent</h2>
@@ -265,13 +267,14 @@
       </div>
     </section>
 
-    <section class="section" id="faq" aria-labelledby="faq-titre">
+    <section class="section" id="faq" aria-labelledby="faq-titre" data-perso-bloc>
       <div class="wrap faq">
         <p class="kicker">Questions fréquentes</p>
-        <h2 id="faq-titre">Toiture, assurance, mairie&nbsp;: les réponses</h2>
-        <details>
-          <summary>Faut-il refaire tout le toit dès qu’il y a une fuite&#8239;?</summary>
-          <p>Non, rarement. La plupart des fuites viennent d’un point précis&nbsp;: une tuile cassée ou glissée, un solin, une noue, le pied d’une cheminée. Nous réparons ce point. Une réfection complète ne se discute que si la couverture est en fin de vie un peu partout, et nous vous montrons pourquoi.</p>
+        <h2 id="faq-titre" data-perso-remplacer="Vos questions, nos réponses">Toiture, assurance, mairie&nbsp;: les réponses</h2>
+        <div data-perso-liste="faq">
+        <details data-perso-modele>
+          <summary data-perso-champ="q">Faut-il refaire tout le toit dès qu’il y a une fuite&#8239;?</summary>
+          <p data-perso-champ="r">Non, rarement. La plupart des fuites viennent d’un point précis&nbsp;: une tuile cassée ou glissée, un solin, une noue, le pied d’une cheminée. Nous réparons ce point. Une réfection complète ne se discute que si la couverture est en fin de vie un peu partout, et nous vous montrons pourquoi.</p>
         </details>
         <details>
           <summary>Combien de temps dure une réfection de toiture&#8239;?</summary>
@@ -293,6 +296,7 @@
           <summary>Isoler les combles, ça change vraiment quelque chose&#8239;?</summary>
           <p>Une grande partie de la chaleur d’une maison mal isolée s’échappe par le toit. Isoler les combles est souvent l’un des travaux les plus efficaces pour le confort, l’hiver comme l’été. Pour les aides possibles, renseignez-vous auprès d’un conseiller France Rénov’ avant de signer le devis.</p>
         </details>
+        </div>
       </div>
     </section>
 
@@ -303,25 +307,25 @@
           <h2 id="devis-titre">Décrivez votre toit</h2>
           <p>Décrivez votre toit et votre besoin. Des photos prises du sol suffisent souvent pour une première idée&nbsp;: ne montez pas sur le toit pour les prendre.</p>
           <ul class="coord">
-            <li><span>Bureau</span> <a href="tel:+33199004350">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a></li>
-            <li><span>Urgence</span> <a href="tel:+33639984350">06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</a>, le portable d’Olivier</li>
-            <li><span>E-mail</span> <a href="mailto:contact@toits-martel.example">contact@toits-martel.example</a></li>
-            <li><span>Horaires</span> du lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h</li>
-            <li><span>Atelier</span> 22 chemin des Ardoisiers, 95390 Saint-Prix</li>
+            <li data-perso-tel-bloc><span data-perso-remplacer="Téléphone">Bureau</span> <a href="tel:+33199004350" data-perso-tel data-perso-sans-tel="masquer">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a></li>
+            <li data-perso-masquer><span>Urgence</span> <a href="tel:+33639984350">06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</a>, le portable d’Olivier</li>
+            <li data-perso-masquer><span>E-mail</span> <a href="mailto:contact@toits-martel.example">contact@toits-martel.example</a></li>
+            <li data-perso-masquer><span>Horaires</span> du lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h</li>
+            <li><span data-perso-remplacer="Secteur">Atelier</span> <bdi data-perso-remplacer="{commune} et alentours">22 chemin des Ardoisiers, 95390 Saint-Prix</bdi></li>
           </ul>
         </div>
         <form class="form" id="form-devis" novalidate>
           <p class="form__requis">Les champs marqués d’un astérisque (<span class="requis">*</span>) sont obligatoires.</p>
           <div class="champ">
             <label for="f-type">Type de travaux <span class="requis" aria-hidden="true">*</span></label>
-            <select id="f-type" name="type" required data-erreur="Choisissez le type de travaux dans la liste (ou « Diagnostic, autre »).">
+            <select id="f-type" name="type" required data-perso-options="prestations" data-erreur="Choisissez le type de travaux dans la liste (ou « Diagnostic, autre »).">
               <option value="">Choisir…</option>
               <option>Réparation de fuite</option>
               <option>Réfection de toiture</option>
               <option>Zinguerie, gouttières</option>
               <option>Isolation des combles</option>
               <option>Démoussage, traitement</option>
-              <option>Diagnostic, autre</option>
+              <option data-perso-garder>Diagnostic, autre</option>
             </select>
           </div>
           <fieldset class="champ" data-erreur="Indiquez si c’est urgent : « Oui » s’il y a une fuite ou un dégât, sinon « Non ».">
@@ -379,18 +383,19 @@
   <footer class="pied">
     <div class="wrap pied__grid">
       <div>
-        <p class="pied__nom">Toits Martel</p>
-        <p>Couvreur-zingueur à Saint-Prix. Couverture, zinguerie, fuites et isolation des combles.</p>
-        <p>22 chemin des Ardoisiers<br>95390 Saint-Prix<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
+        <p class="pied__nom" data-perso="entreprise.nom">Toits Martel</p>
+        <p data-perso-remplacer="{metier} à {commune} ({departement}).">Couvreur-zingueur à Saint-Prix. Couverture, zinguerie, fuites et isolation des combles.</p>
+        <p data-perso-masquer>22 chemin des Ardoisiers<br>95390 Saint-Prix<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <h2 class="pied__titre">Contact</h2>
-        <p class="pied__contact"><a href="tel:+33199004350">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a><br>Urgence&nbsp;: <a href="tel:+33639984350">06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</a><br><a href="mailto:contact@toits-martel.example">contact@toits-martel.example</a></p>
-        <p>Lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h<br>Urgences intempéries&nbsp;: rappel le jour même, samedi compris</p>
+        <p class="pied__contact" data-perso-seul><span data-perso-tel-bloc><a href="#devis" data-perso-tel data-perso-sans-tel="masquer">Téléphone</a><br></span><a href="#devis">Formulaire de demande de devis</a></p>
+        <p class="pied__contact" data-perso-masquer><a href="tel:+33199004350">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a><br>Urgence&nbsp;: <a href="tel:+33639984350">06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</a><br><a href="mailto:contact@toits-martel.example">contact@toits-martel.example</a></p>
+        <p data-perso-masquer>Lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h<br>Urgences intempéries&nbsp;: rappel le jour même, samedi compris</p>
       </div>
       <div>
         <h2 class="pied__titre">Communes desservies</h2>
-        <p>Saint-Prix, Montlignon, Saint-Leu-la-Forêt, Taverny, Bessancourt, Chauvry, Béthemont-la-Forêt, Bouffémont, Domont, Andilly, Montmorency, Margency, Eaubonne, Ermont, Le Plessis-Bouchard.</p>
+        <p data-perso-remplacer="{zone}.">Saint-Prix, Montlignon, Saint-Leu-la-Forêt, Taverny, Bessancourt, Chauvry, Béthemont-la-Forêt, Bouffémont, Domont, Andilly, Montmorency, Margency, Eaubonne, Ermont, Le Plessis-Bouchard.</p>
       </div>
       <div>
         <h2 class="pied__titre">Informations</h2>
@@ -400,7 +405,7 @@
             <li><a href="#prestations">Prestations</a></li>
             <li><a href="#tarifs">Tarifs</a></li>
             <li><a href="#realisations">Réalisations</a></li>
-            <li><a href="#devis">Demander un devis</a></li>
+            <li><a href="#devis" data-perso="cta">Demander un devis</a></li>
             <li><a href="#mentions">Mentions légales</a></li>
             <li><a href="#confidentialite">Confidentialité</a></li>
           </ul>
@@ -411,7 +416,7 @@
     <div class="wrap legal">
       <section id="mentions" aria-labelledby="mentions-titre">
         <h2 id="mentions-titre">Mentions légales</h2>
-        <p>Toits Martel est une entreprise fictive, créée pour une démonstration. Son dirigeant, ses coordonnées (adresse inventée, numéros réservés par l’Arcep aux œuvres de fiction, adresse e-mail en .example), ses tarifs, ses avis, ses réalisations et ses qualifications (Qualibat, RGE, garantie décennale) sont fictifs.</p>
+        <p data-perso-remplacer="Maquette préparée par Axion Studio pour {nom}, non publiée. Les textes sont des propositions à valider ensemble et les photos sont des images d’illustration.">Toits Martel est une entreprise fictive, créée pour une démonstration. Son dirigeant, ses coordonnées (adresse inventée, numéros réservés par l’Arcep aux œuvres de fiction, adresse e-mail en .example), ses tarifs, ses avis, ses réalisations et ses qualifications (Qualibat, RGE, garantie décennale) sont fictifs.</p>
         <p>Site édité par Axion Studio&nbsp;: voir les <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>. Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Images d’illustration.</p>
       </section>
       <section id="confidentialite" aria-labelledby="confidentialite-titre">
@@ -420,12 +425,12 @@
       </section>
     </div>
 
-    <p class="wrap pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
+    <p class="wrap pied__demo" data-perso-remplacer="Maquette réalisée par Axion Studio, non publiée. Images d’illustration.">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
 
   <div class="barre" role="group" aria-label="Actions rapides">
-    <a class="btn" href="tel:+33639984350">Fuite&#8239;? Appeler</a>
-    <a class="btn btn--clair" href="#devis">Devis gratuit</a>
+    <a class="btn" href="tel:+33639984350" data-perso-remplacer="Appeler" data-perso-tel="garder" data-perso-sans-tel="masquer">Fuite&#8239;? Appeler</a>
+    <a class="btn btn--clair" href="#devis" data-perso="cta">Devis gratuit</a>
   </div>
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>
 </body>

@@ -1,5 +1,6 @@
 // Socle Bâtiment : démo Axion Studio. Apparitions discrètes, menu mobile, formulaire qui n'envoie rien.
-(function () {
+// Maquette personnalisée (?pour=…) : on attend que perso.js ait rempli la page avant de démarrer.
+(function (demarrer) { if (window.axionPerso) window.axionPerso.pret.then(demarrer); else demarrer(); })(function () {
   'use strict';
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -136,8 +137,9 @@
       btn.textContent = btnTexte;
       form.reset();
       form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-      done.innerHTML = '<p><strong>Merci, votre projet est bien arrivé.</strong> Rodolphe Vasquel vous rappelle sous 24&nbsp;h ouvrées pour convenir d’une visite.</p>' +
+      done.innerHTML = '<p><strong>Merci, votre projet est bien arrivé.</strong>' +
+        (root.classList.contains('perso') ? '' : ' Rodolphe Vasquel vous rappelle sous 24&nbsp;h ouvrées pour convenir d’une visite.') + '</p>' +
         '<p class="form__demo">Démonstration&nbsp;: rien n’a été envoyé, aucune donnée n’a quitté votre appareil.</p>';
     }, 600);
   });
-})();
+});
