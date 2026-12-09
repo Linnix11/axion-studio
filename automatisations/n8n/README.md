@@ -3,17 +3,26 @@
 > Un troisième workflow, **Suivi des automatisations clients** (`axion-3-suivi-clients.json`), envoie toutes les 15 minutes
 > l'état des workflows à l'espace client du site. Mise en route : `docs/espace-client.md`.
 >
-> Un quatrième workflow, **Axion 4 · Réponses aux e-mails** (`axion-4-reponses-emails.json`), demande au site toutes les 15 minutes
-> de lire les réponses aux e-mails de prospection (`n8n.php`, action `reponses`). C'est le site qui lit la boîte de
-> arthur.champagne@axionstudio.fr, par l'API Mail de Hostinger, **en lecture seule** (rien n'est supprimé, déplacé ni marqué comme lu) :
-> une réponse « STOP » (ou « désinscrire », « ne plus me contacter »…) passe la fiche du CRM en « désinscrit » et annule ses tâches ;
-> toute autre réponse arrive dans l'onglet **Réponses** de l'administration, avec une tâche « Répondre à … » pour le jour même ;
-> les réponses automatiques et les inconnus sont ignorés. Seul accès n8n : « Espace client Axion (X-Axion-Token) ».
-> Il est créé **inactif** : activez-le dans n8n une fois le site publié. Il faut la clé `hostinger_mail_token` dans `axion-config.php`
-> (la même que pour l'envoi). Installer ou mettre à jour ce seul workflow :
+> Un quatrième workflow, **Axion 4 · E-mails (envoi espacé et réponses)** (`axion-4-reponses-emails.json`, anciennement
+> « Axion 4 · Réponses aux e-mails ») fait deux choses :
+> - **toutes les 5 minutes**, il demande au site d'envoyer **au plus un** e-mail de la file d'envoi (`n8n.php`, action `envoi-file`) :
+>   les e-mails cochés dans l'onglet **E-mails** de l'administration partent un par un, du lundi au vendredi (hors jours fériés)
+>   de 9 h à 18 h, 3 à 5 minutes après le précédent, sans dépasser le plafond du jour (Paramètres du CRM, 15 par défaut).
+>   En dehors de ces moments, le site ne fait rien. Si Hostinger refuse 3 fois de suite, la file se met en pause (bouton
+>   « Reprendre l'envoi » dans l'onglet). Tant que l'onglet E-mails est ouvert, il fait aussi avancer la file (secours) ;
+>   il signale quand n8n n'est pas passé depuis 30 minutes ;
+> - **toutes les 15 minutes**, il demande au site de lire les réponses aux e-mails de prospection (`n8n.php`, action `reponses`).
+>   C'est le site qui lit la boîte de arthur.champagne@axionstudio.fr, par l'API Mail de Hostinger, **en lecture seule** (rien n'est
+>   supprimé, déplacé ni marqué comme lu) : une réponse « STOP » (ou « désinscrire », « ne plus me contacter »…) passe la fiche du CRM
+>   en « désinscrit » et annule ses tâches ; toute autre réponse arrive dans l'onglet **Réponses** de l'administration, avec une tâche
+>   « Répondre à … » pour le jour même ; les réponses automatiques et les inconnus sont ignorés.
+>
+> Seul accès n8n : « Espace client Axion (X-Axion-Token) ». Il est **inactif** : activez-le dans n8n une fois le site publié (sinon
+> l'action `envoi-file` n'existe pas encore en ligne). Il faut la clé `hostinger_mail_token` dans `axion-config.php`
+> (la même que pour l'envoi un par un). Installer ou mettre à jour ce seul workflow (le nom changé est retrouvé tout seul) :
 > `N8N_URL=https://n8n-ic2h.srv2151065.hstgr.cloud SEULEMENT=axion-4-reponses-emails.json node mettre-a-jour.mjs`.
-> Généré par `python3 source/build.py axion-4-reponses-emails.json`. Côté site : `public/api/crm/_crm_reponses.php`,
-> testé par `python3 scripts/test-crm-reponses.py`.
+> Généré par `python3 source/build.py axion-4-reponses-emails.json`. Côté site : `public/api/crm/_crm_envoi_file.php` et
+> `_crm_reponses.php`, testés par `python3 scripts/test-crm-envoi-file.py` et `python3 scripts/test-crm-reponses.py`.
 
 Deux workflows de prospection :
 
@@ -106,7 +115,9 @@ Après l'import, ouvrez chaque nœud marqué d'un triangle et choisissez l'accè
 Les workflows appliquent déjà :
 - les entreprises qui ont refusé la prospection commerciale dans l'annuaire SIRENE sont écartées ;
 - l'e-mail dit qui écrit, d'où vient l'adresse, et comment ne plus être contacté (répondre « STOP ») ;
-- 20 e-mails par jour au maximum, espacés de 2 à 4 minutes.
+- e-mails envoyés depuis l'administration : un toutes les 3 à 5 minutes, en semaine de 9 h à 18 h, 15 par jour au plus au début
+  (réglable dans les Paramètres du CRM, 40 au maximum : montez à 25 à 30 après deux semaines sans souci) ; jamais deux e-mails à
+  la même adresse ; objets en majuscules ou avec « gratuit », « urgent », « !!! », « € », « promo » et messages de plus de 2 liens refusés.
 
 À faire de votre côté :
 - **Quand quelqu'un répond « STOP »** à un e-mail envoyé depuis l'administration, le workflow 4 passe sa fiche en `désinscrit`

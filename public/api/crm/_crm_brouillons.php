@@ -32,16 +32,21 @@ function crm_br_extraire(string $script): ?array {
   return ['a' => $a, 'objet' => mb_substr($objet, 0, 200), 'message' => mb_substr($message, 0, 8000)];
 }
 
-/** Prospects « à contacter » avec une adresse e-mail et un e-mail rédigé, sans brouillon déjà créé. Les mieux notés d'abord. */
-function crm_br_a_faire(int $limite): array {
-  $limite = max(1, min(50, $limite));
+/**
+ * Prospects « à contacter » avec une adresse e-mail et un e-mail rédigé, sans brouillon déjà créé. Les mieux notés d'abord.
+ * $ids : seulement ces fiches (mise en file d'envoi, _crm_envoi_file.php).
+ */
+function crm_br_a_faire(int $limite, array $ids = []): array {
+  $ids = array_values(array_unique(array_map('intval', $ids)));
+  $limite = $ids ? count($ids) : max(1, min(50, $limite));
+  $filtre = $ids ? ' AND e.id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')' : '';
   $st = crm_db()->prepare("SELECT e.id, e.nom, e.email, e.metier, e.commune, e.score,
       (SELECT a.resultat FROM crm_activites a WHERE a.entreprise_id = e.id AND a.type = 'note' AND a.resume = ? ORDER BY a.id LIMIT 1) AS script
     FROM crm_entreprises e
     WHERE e.type = 'prospect' AND e.statut_prospection = 'à contacter' AND e.email <> ''
-      AND NOT EXISTS (SELECT 1 FROM crm_activites b WHERE b.entreprise_id = e.id AND b.type = 'email' AND b.resume IN (?, ?))
+      AND NOT EXISTS (SELECT 1 FROM crm_activites b WHERE b.entreprise_id = e.id AND b.type = 'email' AND b.resume IN (?, ?))$filtre
     ORDER BY COALESCE(e.score, 0) DESC, e.id");
-  $st->execute([CRM_BR_NOTE, CRM_BR_FAIT, CRM_BR_ENVOYE]);
+  $st->execute(array_merge([CRM_BR_NOTE, CRM_BR_FAIT, CRM_BR_ENVOYE], $ids));
   $prets = []; $sansTexte = 0; $adresseDifferente = 0;
   foreach ($st->fetchAll() as $e) {
     $br = crm_br_extraire((string) $e['script']);
@@ -246,6 +251,20 @@ function crm_br_faire(int $limite): array {
 // pour la boîte arthur.champagne@axionstudio.fr. Le jeton n'est jamais renvoyé ni journalisé.
 const CRM_MAIL_API = 'https://api.mail.hostinger.com';
 
+/** Refus d'une route (crm_erreur) rattrapé au lieu de terminer la requête : envoi depuis la file (_crm_envoi_file.php). */
+class CrmRefus extends RuntimeException {
+  public function __construct(public int $statut, string $message, public array $champs = []) { parent::__construct($message); }
+}
+
+/** Lance $fn en rattrapant ses refus : ['ok' => true] + son résultat, ou ['erreur' => message, 'statut' => code HTTP, 'champs' => …]. */
+function crm_br_essayer(callable $fn): array {
+  $avant = $GLOBALS['crm_erreur_lever'] ?? false;
+  $GLOBALS['crm_erreur_lever'] = true;
+  try { return ['ok' => true] + (array) $fn(); }
+  catch (CrmRefus $e) { return ['erreur' => $e->getMessage(), 'statut' => $e->statut, 'champs' => $e->champs]; }
+  finally { $GLOBALS['crm_erreur_lever'] = $avant; }
+}
+
 function crm_br_api_jeton(): string {
   return trim((string) (crm_config()['hostinger_mail_token'] ?? getenv('HOSTINGER_MAIL_TOKEN') ?: ''));
 }
@@ -261,6 +280,7 @@ function crm_br_api(string $methode, string $chemin, ?array $corps = null): arra
   if ($corps !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
   $brut = curl_exec($ch);
   $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  $GLOBALS['crm_br_api_code'] = $brut === false ? 0 : $code;   // dernier code reçu : la file d'envoi s'en sert pour se mettre en pause
   if ($brut === false) return [0, []];
   return [$code, json_decode((string) $brut, true) ?: []];
 }
@@ -280,15 +300,24 @@ function crm_br_api_boite(): array {
   return ['erreur' => "La clé d'API ne donne pas accès à $boite" . ($adresses ? ' (boîtes autorisées : ' . implode(', ', array_filter($adresses)) . ')' : '') . '.'];
 }
 
-/** Onglet E-mails : la boîte, si l'envoi est possible, et les e-mails prêts à relire. */
+/** Onglet E-mails : la boîte, si l'envoi est possible, et les e-mails prêts à relire (en_file : déjà dans la file d'envoi). */
 function crm_br_liste(): array {
+  require_once __DIR__ . '/_crm_envoi_file.php';
   $b = crm_br_api_boite();
+  $a = crm_br_a_faire(50);
+  $enFile = crm_ef_entreprises_en_file();
+  foreach ($a['prospects'] as &$p) $p['en_file'] = isset($enFile[$p['id']]);
+  unset($p);
   return ['boite' => crm_br_boite(), 'pret' => isset($b['id']), 'message' => $b['erreur'] ?? '',
-          'signature' => crm_br_signature_texte(), 'logo' => '/img/logo-email.png'] + crm_br_a_faire(50);
+          'signature' => crm_br_signature_texte(), 'logo' => '/img/logo-email.png'] + $a;
 }
 
-/** Envoie l'e-mail relu (objet et texte éventuellement corrigés) à l'adresse du CRM, puis le note. Un seul envoi par entreprise. */
-function crm_br_envoyer(int $id, array $corps): array {
+/**
+ * Envoie l'e-mail relu (objet et texte éventuellement corrigés) à l'adresse du CRM, puis le note. Un seul envoi par entreprise,
+ * et jamais deux e-mails à la même adresse (même partagée par deux fiches). $file : élément de la file d'envoi (null : envoi à la main).
+ */
+function crm_br_envoyer(int $id, array $corps, ?int $file = null): array {
+  require_once __DIR__ . '/_crm_envoi_file.php';
   $pdo = crm_db();
   $st = $pdo->prepare("SELECT id, nom, email, statut_prospection FROM crm_entreprises WHERE id = ? AND type = 'prospect'");
   $st->execute([$id]);
@@ -299,6 +328,7 @@ function crm_br_envoyer(int $id, array $corps): array {
   $deja = $pdo->prepare("SELECT 1 FROM crm_activites WHERE entreprise_id = ? AND type = 'email' AND resume = ?");
   $deja->execute([$id, CRM_BR_ENVOYE]);
   if ($deja->fetchColumn()) crm_erreur(409, 'Un e-mail a déjà été envoyé à ce prospect.');
+  if (crm_ef_adresse_deja_contactee($e['email'], $id, $file)) crm_erreur(409, 'Un e-mail a déjà été envoyé à cette adresse (elle figure aussi sur une autre fiche).');
   $objet = text($corps['objet'] ?? '', 200);
   $message = trim(str_replace(["\r\n", "\r"], "\n", (string) ($corps['message'] ?? '')));
   $champs = [];
@@ -322,5 +352,6 @@ function crm_br_envoyer(int $id, array $corps): array {
   $pdo->prepare("UPDATE crm_taches SET fait = 1, fait_le = datetime('now','localtime') WHERE entreprise_id = ? AND fait = 0 AND titre = 'Relire et envoyer le brouillon e-mail'")->execute([$id]);
   $pdo->prepare("INSERT INTO crm_taches (titre, echeance, priorite, entreprise_id) VALUES (?, date('now','localtime','+7 day'), 2, ?)")
       ->execute(['Relancer par e-mail si pas de réponse (une seule relance)', $id]);
+  crm_ef_noter_envoi($id, $e['email'], $objet, $message, $file);
   return ['ok' => true, 'envoye_a' => $e['email']];
 }

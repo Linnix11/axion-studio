@@ -27,6 +27,11 @@
 //   → lit les réponses aux e-mails de prospection dans la boîte de réception (API Mail de Hostinger, lecture seule ; workflow n8n 4,
 //     toutes les 15 minutes). « STOP » : fiche désinscrite ; autre réponse : onglet Réponses + tâche. Réponse : { lus, stop, reponses, ignores }
 //     ou 502 { erreur } si la clé d'API manque ou ne donne pas accès à la boîte.
+//
+// POST {"action":"envoi-file"}
+//   → un passage de la file d'envoi espacé des e-mails de prospection (_crm_envoi_file.php ; workflow n8n 4, toutes les 5 minutes) :
+//     au plus UN e-mail, seulement un jour ouvré entre 9 h et 18 h (Paris), 3 à 5 minutes après le précédent, sous le plafond du jour.
+//     Réponse : { etat, message, envoye } ; etat : pause | vide | hors_horaires | plafond | attente | envoye | erreur | hostinger.
 
 require __DIR__ . '/_crm.php';
 
@@ -131,6 +136,20 @@ if (in_array($action, ['brouillons-a-faire', 'brouillon-cree', 'brouillons'], tr
   }
   $r = crm_br_cree((int) ($d['id'] ?? 0), (string) ($d['objet'] ?? ''));
   reply($r['ok'] ? 200 : 404, $r);
+}
+
+if ($action === 'envoi-file') {
+  require_once __DIR__ . '/_crm_schema.php';
+  require_once __DIR__ . '/_crm_envoi_file.php';   // sans crm_route ici : seules les fonctions sont chargées
+  if (!function_exists('crm_erreur')) {
+    // Les refus de crm_br_envoyer() sont rattrapés par la file (crm_br_essayer) : l'e-mail passe en erreur, avec la raison
+    function crm_erreur(int $statut, string $message, array $champs = []): void {
+      if (!empty($GLOBALS['crm_erreur_lever'])) throw new CrmRefus($statut, $message, $champs);
+      reply($statut, ['ok' => false, 'error' => $statut === 422 ? 'validation' : 'crm', 'message' => $message, 'fields' => (object) $champs]);
+    }
+  }
+  crm_db();
+  reply(200, ['ok' => true] + crm_ef_passage('n8n'));
 }
 
 if ($action === 'reponses') {

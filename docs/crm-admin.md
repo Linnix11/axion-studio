@@ -13,7 +13,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   automatiquement pour chaque client de l'espace client (`client_id`).
 - **API** : `public/api/crm/crm.php?p=/chemin` (GET, POST, PUT, DELETE, JSON), administrateur seulement ; toute écriture porte
   l'en-tête `X-Requested-With: axion`. Routes déclarées par `crm_route($methode, '/chemin/:id', fn($params, $query, $corps) => [...])`
-  dans `_crm_relation.php`, `_crm_ventes.php`, `_crm_auto.php`, `_crm_emails.php` et `_crm_reponses.php`. Erreur : `crm_erreur(422, 'Message clair', ['champ' => '…'])`.
+  dans `_crm_relation.php`, `_crm_ventes.php`, `_crm_auto.php`, `_crm_emails.php` (avec `_crm_envoi_file.php`) et `_crm_reponses.php`. Erreur : `crm_erreur(422, 'Message clair', ['champ' => '…'])`.
   Les fichiers commençant par « _ » sont refusés depuis le web (`public/.htaccess`).
 - **Interface** : `src/pages/EspaceAdmin.jsx` (coquille, onglets, garde l'existant) et `src/pages/admin/*.jsx` (un fichier par écran).
   Navigation par l'adresse : `?vue=entreprises&id=12` (pas de nouvelles adresses : le site est statique). Appels : `crm.get/post/put/del`
@@ -53,7 +53,8 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 
 ### Ventes (`_crm_ventes.php`)
 - `GET /parametres` ; `PUT /parametres` : nom_entreprise, dirigeant, forme_juridique (EI), adresse, siret, email, telephone, iban,
-  mention_tva, delai_paiement_jours, penalites_retard, indemnite_recouvrement, escompte, webhook_n8n, email_alertes, resume_quotidien (oui/non)
+  mention_tva, delai_paiement_jours, penalites_retard, indemnite_recouvrement, escompte, webhook_n8n, email_alertes, resume_quotidien (oui/non),
+  emails_par_jour (plafond de la file d'envoi des e-mails de prospection, 1 à 40, 15 par défaut)
 - Devis : `GET /devis?statut=` ; `POST /devis` ; `GET /devis/:id` ; `PUT /devis/:id` (brouillon) ; `DELETE` (brouillon) ;
   `POST /devis/:id/envoyer` (DE-AAAA-NNNN) ; `POST /devis/:id/accepter` (affaire gagnée, entreprise client, facture d'acompte en brouillon) ;
   `POST /devis/:id/refuser` `{ raison }`
@@ -77,16 +78,49 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   automatisation n8n d'un client passe en erreur, résumé quotidien par e-mail à 8 h.
 
 ### E-mails de prospection (`_crm_emails.php`, fonctions dans `_crm_brouillons.php`) : onglet « E-mails »
-- `GET /emails-prospection` → `{ boite, pret, message, prospects: [{ id, nom, email, metier, commune, objet, message }], sans_texte, adresse_differente }` :
+- `GET /emails-prospection` → `{ boite, pret, message, prospects: [{ id, nom, email, metier, commune, objet, message, en_file }], sans_texte, adresse_differente }` :
   prospects « à contacter » avec une adresse publiée et l'e-mail rédigé par les agents (section « E-mail » du script de contact),
   sans e-mail déjà envoyé, les mieux notés d'abord. `pret` : la clé d'API donne accès à la boîte (sinon `message` dit pourquoi).
 - `POST /emails-prospection/:id/envoyer { objet, message }` → `{ envoye_a }` : envoi par l'API Mail de Hostinger
   (`POST https://api.mail.hostinger.com/api/v1/mailboxes/{resourceId}/send`), depuis `arthur.champagne@axionstudio.fr`, à l'adresse de la fiche
-  seulement. Refusé si « STOP » manque (422), si le prospect est désinscrit / pas intéressé ou déjà contacté par e-mail (409), si Hostinger
-  refuse (502, rien d'envoyé). Ensuite : activité « E-mail de prospection envoyé » (texte envoyé) et tâche de relance unique à J+7.
+  seulement. Refusé si « STOP » manque (422), si le prospect est désinscrit / pas intéressé ou déjà contacté par e-mail, ou si son adresse
+  a déjà reçu un e-mail depuis une autre fiche (409), si Hostinger refuse (502, rien d'envoyé). Ensuite : activité « E-mail de prospection
+  envoyé » (texte envoyé), tâche de relance unique à J+7, envoi noté dans `crm_envois_file` (origine `manuel`, compte dans le plafond du jour ;
+  un e-mail du même prospect resté en file est annulé).
 - Réglage dans `axion-config.php` : `'hostinger_mail_token'` (hPanel → Agentic Mail → API access, boîte d'Arthur, actions SMTP/IMAP).
   L'API Mail ne sait pas créer de brouillon (spec OpenAPI 1.4.0) : la relecture se fait dans l'onglet. Le dépôt de vrais brouillons par IMAP
   (`n8n.php`, action `brouillons`, workflow n8n 2) reste possible avec `'crm_imap_password'`. Tests : `scripts/test-crm-emails.py`.
+
+### Envoi groupé et espacé (`_crm_envoi_file.php`) : onglet « E-mails », « Envoyer les e-mails sélectionnés »
+- Arthur coche des e-mails (« Tout sélectionner », compteur), clique « Envoyer les e-mails sélectionnés » ; une fenêtre dit combien partiront,
+  à quel rythme et quand partiront les derniers, et liste ceux qui ne partiront pas (avec la raison). La relecture un par un reste disponible.
+  Un e-mail déjà en file ne peut pas être recoché (`en_file`).
+- Table `crm_envois_file` (`_crm_schema.php`) : entreprise, adresse (minuscules), objet et message **figés à la mise en file**, statut
+  `en_attente` | `envoi` (en cours) | `envoyé` | `annulé` | `erreur`, origine `file` | `manuel`, `prevu_le`, `envoye_le` (horodatages Unix), erreur.
+  État interne dans `crm_parametres` (clés « _ », jamais renvoyées) : `_envoi_prochain`, `_envoi_echecs`, `_envoi_pause`, `_envoi_n8n_le`.
+- Mise en file refusée (par e-mail, les autres passent) : plus prêt (déjà contacté, désinscrit, sans texte), déjà en file, objet en majuscules
+  ou contenant « gratuit », « urgent », « !!! », « € », « promo », message de plus de 2 liens, adresse déjà en file / déjà contactée /
+  présente deux fois dans la sélection (jamais deux e-mails à la même adresse, même si deux fiches la partagent).
+- **Passage** (`crm_ef_passage()`) : au plus UN e-mail, et seulement si : pas en pause ; jour ouvré (lundi à vendredi, hors jours fériés
+  français, Pâques compris) entre 9 h et 18 h, heure de Paris ; écart depuis le dernier envoi écoulé (plage 9 h-18 h divisée par le plafond,
+  ±30 % au hasard, 3 minutes au moins : 15 par jour donnent un e-mail toutes les 36 minutes environ) ; plafond du jour (`emails_par_jour`, envois à la main compris) pas atteint ; heure prévue passée. L'élément est réservé
+  dans une transaction `BEGIN IMMEDIATE` (deux passages simultanés n'envoient jamais deux e-mails). Juste avant l'envoi, `crm_br_envoyer()`
+  est rappelée telle quelle (refus rattrapés par `crm_br_essayer()` : `crm_erreur()` lève `CrmRefus` au lieu de répondre) : désinscrit,
+  pas intéressé, déjà contacté, « STOP » absent, adresse déjà contactée → élément en `erreur` avec la raison, le suivant part au passage d'après.
+  Hostinger : données refusées (4xx sauf 401/403/429) → élément en erreur ; clé refusée, accès refusé, 429, 5xx ou injoignable → l'e-mail reste
+  en attente, et au 3e refus d'affilée la file se met en **pause** (tout de suite si la clé manque ou ne donne pas accès à la boîte).
+  Un envoi resté « en cours » plus de 10 minutes passe en erreur, jamais renvoyé d'office.
+- Heures prévues recalculées à chaque passage, mise en file et annulation : à l'écart moyen dans les heures d'envoi, plafond respecté.
+- Routes : `GET /envoi-file` → `{ maintenant, par_jour, envoyes_aujourdhui, en_attente: [{ id, entreprise_id, nom, email, objet, prevu_le,
+  prevu_texte, statut }], envoyes, erreurs (14 derniers jours), pause: { raison, depuis } | null, horaires, reprise, n8n_dernier, n8n_en_retard }` ;
+  `POST /envoi-file { ids, simuler? }` → `{ acceptes, refuses: [{ id, nom, raison }], debut_prevu, fin_prevue, par_jour, resume }` ;
+  `POST /envoi-file/:id/annuler` (409 si plus en attente) ; `POST /envoi-file/annuler-tout` ; `POST /envoi-file/reprendre` (lève la pause) ;
+  `POST /envoi-file/passage` (secours : l'onglet E-mails l'appelle chaque minute tant que des e-mails attendent ; ne fait rien si ce n'est pas l'heure).
+- n8n : `n8n.php`, action `envoi-file` (jeton `X-Axion-Token`) → `{ etat, message, envoye }` (etat : pause, vide, hors_horaires, plafond, attente,
+  envoye, erreur, hostinger). Workflow « Axion 4 · E-mails (envoi espacé et réponses) », toutes les 5 minutes (relève des réponses toutes les
+  15 minutes), créé inactif. L'onglet signale quand n8n n'est pas passé depuis 30 minutes.
+- Pas d'en-tête `List-Unsubscribe` (l'API Mail n'accepte pas d'en-têtes personnalisés) : la désinscription reste la réponse « STOP ».
+- Tests : `scripts/test-crm-envoi-file.py` (fausse API Mail, horloge simulée par `CRM_HORLOGE_FICHIER`, uniquement en test).
 
 ### Réponses aux e-mails de prospection (`_crm_reponses.php`) : onglet « Réponses »
 - Relève de la boîte de réception (`INBOX`) de `arthur.champagne@axionstudio.fr` par l'API Mail de Hostinger, même jeton que l'envoi
@@ -115,7 +149,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   `POST /reponses-prospection/:id/traiter` (coche aussi la tâche « Répondre à … ») ; `POST /reponses-prospection/:id/sans-suite`
   (statut `pas intéressé` sauf si désinscrit, tâches ouvertes annulées, activité).
 - n8n : `n8n.php`, action `reponses` (jeton `X-Axion-Token`) → `{ lus, stop, reponses, ignores, restants, depuis }`, ou 502 `{ erreur }`.
-  Workflow « Axion 4 · Réponses aux e-mails » (`automatisations/n8n/axion-4-reponses-emails.json`), toutes les 15 minutes, créé inactif.
+  Workflow « Axion 4 · E-mails (envoi espacé et réponses) » (`automatisations/n8n/axion-4-reponses-emails.json`), relève toutes les 15 minutes, créé inactif.
 - Tests : `scripts/test-crm-reponses.py` (fausse API Mail).
 
 ## Écrans (`src/pages/admin/`)

@@ -127,6 +127,21 @@ function crm_db(): PDO {
       lus INTEGER NOT NULL DEFAULT 0, stop INTEGER NOT NULL DEFAULT 0, reponses INTEGER NOT NULL DEFAULT 0, ignores INTEGER NOT NULL DEFAULT 0,
       complet INTEGER NOT NULL DEFAULT 1, erreur TEXT NOT NULL DEFAULT ''
     );
+    -- File d'envoi espacé des e-mails de prospection (_crm_envoi_file.php) : un e-mail par passage, jamais de rafale.
+    -- Les envois faits un par un depuis l'onglet E-mails y sont aussi notés (origine « manuel ») : ils comptent dans le plafond du jour.
+    CREATE TABLE IF NOT EXISTS crm_envois_file (
+      id INTEGER PRIMARY KEY,
+      entreprise_id INTEGER REFERENCES crm_entreprises(id) ON DELETE CASCADE,
+      email TEXT NOT NULL,                              -- adresse en minuscules, au moment de la mise en file
+      objet TEXT NOT NULL, message TEXT NOT NULL,       -- figés au moment de la mise en file
+      statut TEXT NOT NULL DEFAULT 'en_attente',        -- en_attente | envoi (en cours) | envoyé | annulé | erreur
+      origine TEXT NOT NULL DEFAULT 'file',             -- file | manuel
+      prevu_le INTEGER, envoye_le INTEGER,              -- horodatages Unix (heure prévue, approximative ; heure d'envoi)
+      erreur TEXT NOT NULL DEFAULT '',
+      cree_le INTEGER NOT NULL, maj_le INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_crm_envois_file ON crm_envois_file(statut, prevu_le);
+    CREATE INDEX IF NOT EXISTS idx_crm_envois_file_email ON crm_envois_file(email);
     CREATE INDEX IF NOT EXISTS idx_crm_affaires_etape ON crm_affaires(etape);
     CREATE INDEX IF NOT EXISTS idx_crm_activites ON crm_activites(entreprise_id, date);
     CREATE INDEX IF NOT EXISTS idx_crm_taches ON crm_taches(fait, echeance);

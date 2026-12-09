@@ -15,6 +15,8 @@ if ($methode !== 'GET' && ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'axion')
 
 /** Erreur lisible par l'interface : message en français et champs à corriger. */
 function crm_erreur(int $statut, string $message, array $champs = []): void {
+  // File d'envoi (_crm_envoi_file.php) : le refus est rattrapé par crm_br_essayer() au lieu de terminer la requête
+  if (!empty($GLOBALS['crm_erreur_lever'])) throw new CrmRefus($statut, $message, $champs);
   reply($statut, ['ok' => false, 'error' => $statut === 422 ? 'validation' : 'crm', 'message' => $message, 'fields' => (object) $champs]);
 }
 

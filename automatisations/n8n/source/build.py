@@ -177,20 +177,29 @@ for a_, b_ in [("Chaque jour ouvré à 9 h 40","Créer les brouillons (site Axio
     link(c, a_, b_)
 wf2 = {"name": "Axion – 2. Brouillons des e-mails de prospection", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
 
-# ───────────────────────── Workflow 4 : réponses aux e-mails de prospection ─────────────────────────
-# Le site lit lui-même la boîte de réception (API Mail de Hostinger, lecture seule) : « STOP » → fiche désinscrite,
-# autre réponse → onglet Réponses de l'administration + tâche « Répondre à … ». n8n ne fait que lancer la relève.
+# ───────────────────────── Workflow 4 : e-mails de prospection (envoi espacé et réponses) ─────────────────────────
+# Toutes les 5 minutes : un passage de la file d'envoi (n8n.php, action « envoi-file ») ; le site envoie AU PLUS un e-mail, et seulement
+# un jour ouvré entre 9 h et 18 h, 3 à 5 minutes après le précédent, sous le plafond du jour (sinon il ne fait rien).
+# Toutes les 15 minutes : le site lit lui-même la boîte de réception (API Mail de Hostinger, lecture seule) : « STOP » → fiche
+# désinscrite, autre réponse → onglet Réponses de l'administration + tâche « Répondre à … ». n8n ne fait que lancer ces passages.
 n, c = [], {}
-n.append(node("Toutes les 15 minutes", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "minutes", "minutesInterval": 15}]}}, [0, 200]))
-n.append(node("Tester maintenant", "n8n-nodes-base.manualTrigger", 1, {}, [0, 400]))
+n.append(node("Toutes les 5 minutes", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "minutes", "minutesInterval": 5}]}}, [0, 100]))
+n.append(node("Toutes les 15 minutes", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "minutes", "minutesInterval": 15}]}}, [0, 300]))
+n.append(node("Tester maintenant", "n8n-nodes-base.manualTrigger", 1, {}, [0, 500]))
+n.append(node("Envoyer un e-mail de la file (site Axion)", "n8n-nodes-base.httpRequest", 4.2, {
+    "method": "POST", "url": CRM_URL, **API_CRM,
+    "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"envoi-file"}',
+    "options": {"timeout": 60000}}, [300, 100],
+    notes=f"Au plus UN e-mail par passage, en semaine de 9 h à 18 h, 3 à 5 minutes après le précédent, sous le plafond du jour. Réponse{NB}: etat, message, envoye.", notesInFlow=True))
 n.append(node("Lire les réponses (site Axion)", "n8n-nodes-base.httpRequest", 4.2, {
     "method": "POST", "url": CRM_URL, **API_CRM,
     "sendBody": True, "specifyBody": "json", "jsonBody": '{"action":"reponses"}',
-    "options": {"timeout": 180000}}, [260, 300],
+    "options": {"timeout": 180000}}, [300, 400],
     notes=f"Lecture seule : rien n'est supprimé, déplacé ni marqué comme lu dans la boîte. Réponse{NB}: lus, stop, reponses, ignores. Erreur 502 si la clé d'API Hostinger manque.", notesInFlow=True))
-for a_, b_ in [("Toutes les 15 minutes","Lire les réponses (site Axion)"),("Tester maintenant","Lire les réponses (site Axion)")]:
+for a_, b_ in [("Toutes les 5 minutes","Envoyer un e-mail de la file (site Axion)"),("Toutes les 15 minutes","Lire les réponses (site Axion)"),
+               ("Tester maintenant","Lire les réponses (site Axion)"),("Tester maintenant","Envoyer un e-mail de la file (site Axion)")]:
     link(c, a_, b_)
-wf4 = {"name": "Axion 4 · Réponses aux e-mails", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
+wf4 = {"name": "Axion 4 · E-mails (envoi espacé et réponses)", "nodes": n, "connections": c, "active": False, "settings": {"executionOrder": "v1"}, "pinData": {}}
 
 import sys
 TOUS = [("axion-1-collecte-prospects.json", wf1), ("axion-2-envoi-emails.json", wf2), ("axion-4-reponses-emails.json", wf4)]

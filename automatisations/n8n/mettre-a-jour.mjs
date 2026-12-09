@@ -86,8 +86,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const reserve = axion.flatMap(w => w.nodes)
   for (const fichier of FICHIERS) {
     const nouveau = SOURCE.startsWith('http') ? await (await fetch(SOURCE + fichier + '?v=' + Date.now())).json() : JSON.parse(readFileSync(join(SOURCE, fichier), 'utf8'))
-    const prefixe = nouveau.name.split('.')[0]                       // « Axion – 1 » ou « Axion – 2 »
-    const ancien = existants.find(w => w.name === nouveau.name) || existants.find(w => w.name.startsWith(prefixe))
+    // « Axion – 1 », « Axion – 2 », « Axion 4 » : retrouve aussi un workflow renommé depuis (ex. « Axion 4 · Réponses aux e-mails »)
+    const prefixe = nouveau.name.split(/[.·]/)[0].trim()
+    const ancien = existants.find(w => w.name === nouveau.name) || existants.find(w => w.name.split(/[.·]/)[0].trim() === prefixe)
     const complet = ancien ? await api('GET', `/workflows/${ancien.id}`) : null
     const corps = fusionner(nouveau, complet, reserve)
     const manquants = sansAcces(corps.nodes)

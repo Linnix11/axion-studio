@@ -24,6 +24,7 @@ const CRM_V_PARAMETRES_DEFAUT = [
   'webhook_n8n' => '',
   'email_alertes' => 'contact@axionstudio.fr',
   'resume_quotidien' => 'oui',
+  'emails_par_jour' => '15',   // file d'envoi des e-mails de prospection (_crm_envoi_file.php) : plafond par jour, 40 au plus
 ];
 const CRM_V_OBLIGATOIRES = ['nom_entreprise' => 'Nom de l\'entreprise', 'dirigeant' => 'Nom du dirigeant', 'adresse' => 'Adresse', 'siret' => 'SIRET'];
 const CRM_V_NATURES = ['acompte', 'solde', 'simple'];
@@ -233,6 +234,9 @@ function crm_ventes_routes(): void {
         if ($valeur !== '' && !preg_match('/^\d{14}$/', $valeur)) { $champs[$cle] = 'Le SIRET compte 14 chiffres'; continue; }
       } elseif ($cle === 'delai_paiement_jours') {
         if (!preg_match('/^\d+$/', $valeur) || (int) $valeur > 60) { $champs[$cle] = 'Nombre de jours entre 0 et 60 (plafond légal)'; continue; }
+        $valeur = (string) (int) $valeur;
+      } elseif ($cle === 'emails_par_jour') {
+        if (!preg_match('/^\d+$/', $valeur) || (int) $valeur < 1 || (int) $valeur > 40) { $champs[$cle] = 'Nombre entre 1 et 40'; continue; }
         $valeur = (string) (int) $valeur;
       } elseif ($cle === 'resume_quotidien') {
         if (!in_array($valeur, ['oui', 'non'], true)) { $champs[$cle] = 'oui ou non'; continue; }

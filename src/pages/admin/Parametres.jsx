@@ -36,6 +36,8 @@ export const CHAMPS_PARAMETRES = [
     aide: 'Adresse qui reçoit les e-mails des automatisations (relances, erreurs, résumé). Vide : l’adresse de l’administrateur.' },
   { groupe: 'Alertes et n8n', cle: 'resume_quotidien', libelle: 'Résumé quotidien par e-mail', choix: ['oui', 'non'], defaut: 'oui',
     aide: '« oui » : chaque matin vers 8 h, un e-mail avec les tâches du jour, les retards et les devis en attente.' },
+  { groupe: 'E-mails de prospection', cle: 'emails_par_jour', libelle: 'E-mails envoyés par jour, au plus', type: 'number', defaut: '15',
+    aide: 'Pour l’envoi des e-mails cochés dans l’onglet E-mails (un toutes les 3 à 5 minutes, en semaine de 9 h à 18 h). Montez progressivement pour ne pas être classé comme spam : 15 par jour les deux premières semaines, puis 25 à 30. Maximum 40.' },
   { groupe: 'Alertes et n8n', cle: 'webhook_n8n', libelle: 'Webhook n8n (facultatif)', type: 'url', large: true,
     aide: 'Adresse d’un webhook n8n (https://…) qui reçoit les événements des règles « webhook ». Laissez vide si vous ne vous en servez pas.' },
 ]
