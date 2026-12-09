@@ -544,6 +544,22 @@ export const realisations = [
     apercu: { fond: '#2a1d14', accent: '#c8935a', texte: '#f3e6d6', mot: 'Veine' },
   },
   {
+    dossier: 'verrance-vitrerie',
+    groupe: 'immersif',
+    nom: 'Verrance',
+    type: 'Vitrier-miroitier',
+    metier: 'artisans-batiment',
+    texte: 'Le verre et ses reflets, pour un vitrier qui veut montrer la précision de son travail.',
+    inclus: [
+      'Plaque de verre en 3D sur grand écran, dont le reflet glisse au défilement',
+      'Demande de devis : chez un vrai client, elle crée la fiche client',
+      'Version sans animation pour qui les a désactivées',
+    ],
+    lien: '/demos/verrance-vitrerie/',
+    demo: true,
+    apercu: { fond: '#161c20', accent: '#9fc7bd', texte: '#e8eef0', mot: 'Reflet' },
+  },
+  {
     dossier: 'seuil',
     groupe: 'immersif',
     nom: 'Seuil',

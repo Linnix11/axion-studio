@@ -31,6 +31,7 @@ On reprend le **genre**, jamais les sites eux-mêmes : textes, noms, mises en pa
 |---|---|---|---|
 | `ardoise-et-sel` | Ardoise & Sel, restaurant de saison | Commerces et restaurants | Chaleureuse, nuit, braises ; 3D : particules de braise et fumée |
 | `atelier-veine` | Atelier Veine, ébéniste | Artisans du bâtiment | Matière, lumière rasante ; 3D : planche de bois dont les veines bougent au défilement |
+| `verrance-vitrerie` | Verrance, vitrier-miroitier | Artisans du bâtiment | Verre et reflets ; 3D : plaque de verre dont le reflet glisse au défilement |
 | `seuil` | Seuil, agence immobilière de caractère | Agences immobilières | Calme, architecture ; 3D : volumes de maison qui s'assemblent au défilement |
 
 ## Page Réalisations (`/realisations`, site React)
