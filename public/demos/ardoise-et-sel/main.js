@@ -1,13 +1,20 @@
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
+const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = window.matchMedia('(min-width: 900px)');
 // État partagé entre le défilement et la scène 3D (chargée plus tard).
 const sceneState = { scrollTarget: 0, visible: true };
+const header = document.querySelector('.top');
+let lenis = null;
 
-initMenu();
+trackHeader();
+const menu = initMenu();
+initAnchors();
+initCurrent();
 initForm();
 
-if (!reduce && gsap && ScrollTrigger && SplitText) initMotion();
+// Les animations ne démarrent que si GSAP est là et l'onglet dessine : sinon tout reste affiché.
+if (!reduce && gsap && ScrollTrigger && SplitText) whenCanAnimate(initMotion);
 
 // 3D : seulement sur grand écran, après le premier affichage.
 if (!reduce && wide.matches) {
@@ -25,24 +32,95 @@ function afterLoad(cb) {
   else window.addEventListener('load', idle, { once: true });
 }
 
+// N'appelle cb qu'une fois que le navigateur dessine vraiment des images (onglet au premier plan) :
+// tant que ce n'est pas le cas, rien n'est caché ni animé et la page reste entièrement lisible.
+function whenCanAnimate(cb) {
+  requestAnimationFrame(() => requestAnimationFrame(cb));
+}
+
+/* ------------------------------------------------------------------ */
+/* En-tête : sa hauteur sert aux ancres (scroll-margin-top)             */
+/* ------------------------------------------------------------------ */
+function trackHeader() {
+  if (!header) return;
+  const set = () => root.style.setProperty('--hdr', `${header.offsetHeight}px`);
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(header);
+}
+
 /* ------------------------------------------------------------------ */
 /* Menu mobile                                                          */
 /* ------------------------------------------------------------------ */
 function initMenu() {
   const btn = document.querySelector('.top__menu');
-  const header = document.querySelector('.top');
   const nav = document.getElementById('menu');
-  if (!btn || !header || !nav) return;
-  const set = (open) => {
+  if (!btn || !header || !nav) return null;
+  const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+  const set = (open, refocus = false) => {
+    if (open === isOpen()) return;
     btn.setAttribute('aria-expanded', String(open));
     header.classList.toggle('is-open', open);
+    root.classList.toggle('menu-ouvert', open); // la page ne défile pas derrière
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+    if (open) nav.querySelector('a')?.focus();
+    else if (refocus) btn.focus();
   };
-  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  btn.addEventListener('click', () => set(!isOpen(), true));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
+  document.addEventListener('click', (e) => { if (isOpen() && !header.contains(e.target)) set(false); });
+  header.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) set(false); });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', () => set(false));
+  return { close: () => set(false) };
+}
+
+/* ------------------------------------------------------------------ */
+/* Ancres : défilement (doux sauf mouvement réduit) puis focus          */
+/* ------------------------------------------------------------------ */
+function initAnchors() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (menu) menu.close();
+    // Section épinglée par GSAP : on vise le début de son espace d'épinglage, pas sa position du moment.
+    const box = target.parentElement && target.parentElement.classList.contains('pin-spacer') ? target.parentElement : target;
+    const y = Math.max(0, box.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0));
+    if (lenis) lenis.scrollTo(y, { duration: 1 });
+    else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    const focusable = target.matches('main, h1, h2') ? target : (target.querySelector('h1, h2') || target);
+    if (!focusable.hasAttribute('tabindex')) focusable.setAttribute('tabindex', '-1');
+    focusable.focus({ preventScroll: true });
   });
-  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+}
+
+/* ------------------------------------------------------------------ */
+/* Lien de la section en cours mis en évidence                          */
+/* ------------------------------------------------------------------ */
+function initCurrent() {
+  const nav = document.getElementById('menu');
+  if (!nav) return;
+  const pairs = [...nav.querySelectorAll('a[href^="#"]')]
+    .map((a) => [document.getElementById(a.hash.slice(1)), a])
+    .filter(([section]) => section);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    let current = null;
+    for (const [section, a] of pairs) if (section.getBoundingClientRect().top <= line) current = a;
+    for (const [, a] of pairs) {
+      if (a === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 }
 
 /* ------------------------------------------------------------------ */
@@ -52,9 +130,7 @@ function initMenu() {
 function initForm() {
   const form = document.getElementById('resa-form');
   if (!form) return;
-  const date = form.elements.date;
-  const heure = form.elements.heure;
-  const aide = document.getElementById('f-date-aide');
+  const { date, heure, nom, tel, email } = form.elements;
   const midi = heure.querySelector('optgroup[data-service="midi"]');
   const status = form.querySelector('.resa__statut');
   const btn = form.querySelector('button[type="submit"]');
@@ -67,20 +143,7 @@ function initForm() {
   date.max = iso(max);
   btn.disabled = false;
 
-  const AIDE = 'Du mardi au samedi';
-  const labels = { date: 'la date', heure: 'l’heure', couverts: 'le nombre de couverts', nom: 'votre nom', tel: 'votre téléphone', email: 'votre e-mail' };
   const parse = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
-
-  // Renvoie un message d'erreur pour la date, ou une chaîne vide.
-  const dateError = () => {
-    if (!date.value) return '';
-    const d = parse(date.value);
-    const jour = d.getDay();
-    if (jour === 0 || jour === 1) return 'Le restaurant est fermé le dimanche et le lundi.';
-    if (date.value < date.min) return 'Cette date est passée.';
-    if (date.value > date.max) return 'Les réservations sont ouvertes à 60 jours.';
-    return '';
-  };
   const slotPassed = () => {
     if (!date.value || !heure.value || date.value !== iso(new Date())) return false;
     const [h, m] = heure.value.match(/\d+/g).map(Number);
@@ -88,59 +151,109 @@ function initForm() {
     slot.setHours(h, m, 0, 0);
     return slot.getTime() - Date.now() < 60 * 60 * 1000;
   };
-  const syncDate = () => {
-    const err = dateError();
-    aide.textContent = err || AIDE;
-    aide.classList.toggle('is-erreur', Boolean(err));
-    if (err) date.setAttribute('aria-invalid', 'true');
-    else date.removeAttribute('aria-invalid');
-    // Samedi : service du soir seulement.
+
+  // Chaque règle renvoie un message (la cause et comment corriger) ou une chaîne vide.
+  const rules = new Map([
+    [date, () => {
+      if (!date.value) return 'Date manquante : choisissez un jour, du mardi au samedi.';
+      const jour = parse(date.value).getDay();
+      if (jour === 0 || jour === 1) return 'Le restaurant est fermé le dimanche et le lundi : choisissez un jour du mardi au samedi.';
+      if (date.value < date.min) return 'Cette date est passée : choisissez aujourd’hui ou un jour suivant.';
+      if (date.value > date.max) return 'Les réservations ouvrent 60 jours à l’avance : choisissez une date plus proche.';
+      return '';
+    }],
+    [heure, () => {
+      if (!heure.value) return 'Heure manquante : choisissez un horaire, le midi ou le soir.';
+      if (slotPassed()) return 'Ce créneau est trop proche pour réserver en ligne : choisissez plus tard ou appelez le 01 99 00 87 90.';
+      return '';
+    }],
+    [nom, () => (nom.value.trim() ? '' : 'Nom manquant : indiquez le nom de la réservation.')],
+    [tel, () => {
+      const n = tel.value.replace(/\D/g, '').length;
+      if (!n) return 'Téléphone manquant : indiquez un numéro où vous joindre en cas d’imprévu.';
+      return n >= 10 ? '' : 'Numéro incomplet : saisissez les 10 chiffres du numéro (les espaces sont acceptés).';
+    }],
+    [email, () => {
+      if (!email.value.trim()) return 'E-mail manquant : indiquez une adresse pour recevoir la confirmation.';
+      return email.validity.valid ? '' : 'Adresse e-mail incomplète : vérifiez le « @ » et la fin de l’adresse (par exemple .fr).';
+    }],
+  ]);
+  const errors = new Map();
+  for (const field of rules.keys()) {
+    const p = document.createElement('p');
+    p.className = 'champ__erreur';
+    p.id = `${field.id}-erreur`;
+    p.hidden = true;
+    field.closest('.champ').append(p);
+    field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' '));
+    errors.set(field, p);
+  }
+  const show = (field, msg) => {
+    const p = errors.get(field);
+    p.textContent = msg;
+    p.hidden = !msg;
+    if (msg) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !msg;
+  };
+  const check = (field) => show(field, rules.get(field)());
+
+  // Samedi : service du soir seulement.
+  const syncSamedi = () => {
     const samedi = date.value && parse(date.value).getDay() === 6;
     midi.disabled = Boolean(samedi);
     if (samedi && heure.selectedOptions[0] && heure.selectedOptions[0].parentElement === midi) heure.value = '';
   };
-  date.addEventListener('change', syncDate);
 
-  form.addEventListener('input', (e) => {
-    if (e.target !== date && e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
-  });
+  for (const field of rules.keys()) {
+    const choix = field.tagName === 'SELECT' || field.type === 'date';
+    // Contrôle à la sortie du champ (ou au choix pour une liste ou une date), pas à chaque touche.
+    field.addEventListener(choix ? 'change' : 'blur', () => {
+      if (field === date) syncSamedi();
+      if (choix || field.value.trim() || field.getAttribute('aria-invalid') === 'true') check(field);
+      if (field === date && heure.getAttribute('aria-invalid') === 'true') check(heure);
+    });
+    // Une erreur corrigée disparaît dès que le champ redevient valide.
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true' && !rules.get(field)()) show(field, '');
+    });
+  }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    syncDate();
-    const invalid = [];
-    for (const name of Object.keys(labels)) {
-      const field = form.elements[name];
-      let ok = field.checkValidity() && field.value.trim() !== '';
-      if (name === 'date') ok = ok && !dateError();
-      if (name === 'tel') ok = ok && field.value.replace(/\D/g, '').length >= 10;
-      if (ok) { if (name !== 'date') field.removeAttribute('aria-invalid'); }
-      else { field.setAttribute('aria-invalid', 'true'); invalid.push(field); }
-    }
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    syncSamedi();
+    const invalid = [...rules.keys()].filter((field) => !check(field));
     status.textContent = '';
+    status.classList.toggle('is-erreur', invalid.length > 0);
     if (invalid.length) {
-      const err = dateError();
-      status.textContent = `À compléter ou corriger\u00a0: ${invalid.map((f) => labels[f.name]).join(', ')}.${err ? ` ${err}` : ''}`;
+      status.textContent = invalid.length > 1
+        ? `${invalid.length} champs sont à compléter ou à corriger : le détail est indiqué sous chacun.`
+        : 'Un champ est à compléter ou à corriger : le détail est indiqué dessous.';
       invalid[0].focus();
       return;
     }
-    if (slotPassed()) {
-      heure.setAttribute('aria-invalid', 'true');
-      status.textContent = 'Ce créneau est trop proche pour une réservation en ligne\u00a0: appelez-nous au 01 99 00 87 90.';
-      heure.focus();
-      return;
-    }
-    const jour = parse(date.value).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-    const n = Number(form.elements.couverts.value);
-
-    const strong = document.createElement('strong');
-    strong.textContent = `Merci ${form.elements.nom.value.trim()}, votre demande est bien notée.`;
-    const recap = document.createElement('span');
-    recap.textContent = ` ${n} couvert${n > 1 ? 's' : ''}, le ${jour} à ${heure.value}. Nous vous confirmons la table par téléphone ou par e-mail dans la journée.`;
-    const demo = document.createElement('span');
-    demo.className = 'resa__demo';
-    demo.textContent = 'Démo\u00a0: rien n’a été envoyé.';
-    status.append(strong, recap, demo);
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Envoi…';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = label;
+      const jour = parse(date.value).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      const n = Number(form.elements.couverts.value);
+      const strong = document.createElement('strong');
+      strong.textContent = `Merci ${nom.value.trim()}, votre demande est bien notée.`;
+      const recap = document.createElement('span');
+      recap.textContent = ` ${n} couvert${n > 1 ? 's' : ''}, le ${jour} à ${heure.value}. Nous vous confirmons la table par téléphone ou par e-mail dans la journée.`;
+      const demo = document.createElement('span');
+      demo.className = 'resa__demo';
+      demo.textContent = 'Ceci est une démonstration : rien n’a été envoyé ni enregistré.';
+      status.append(strong, recap, demo);
+      status.focus({ preventScroll: true });
+      status.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }, 600);
   });
 }
 
@@ -311,7 +424,6 @@ function initMotion() {
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   // Défilement fluide discret, seulement à la souris (pas au doigt).
-  let lenis = null;
   const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   if (Lenis && !touch) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.13, syncTouch: false });
@@ -319,37 +431,8 @@ function initMotion() {
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-
-  // Ancres : défilement puis focus sur la section (clavier).
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (!target) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { duration: 1, offset: -70 });
-      else target.scrollIntoView();
-      const focusable = target.matches('main') ? target : (target.querySelector('h1, h2') || target);
-      if (!focusable.hasAttribute('tabindex')) focusable.setAttribute('tabindex', '-1');
-      focusable.focus({ preventScroll: true });
-    });
-  });
-
-  // En-tête : se cache en descendant, revient en remontant.
-  const top = document.querySelector('.top');
-  const hideTop = gsap.to(top, { yPercent: -110, duration: 0.4, ease: 'power2.out', paused: true });
-  ScrollTrigger.create({
-    start: 200,
-    end: 'max',
-    onUpdate: (self) => {
-      if (self.direction !== 1) { hideTop.reverse(); return; }
-      hideTop.play();
-      // Le menu ouvert se referme avec l'en-tête.
-      const menuBtn = top.querySelector('.top__menu');
-      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') menuBtn.click();
-    },
-    onLeaveBack: () => hideTop.reverse(),
-  });
-  top.addEventListener('focusin', () => hideTop.reverse());
+  // Les épinglages commencent sous l'en-tête collant.
+  const sousEntete = () => `top ${header ? header.offsetHeight : 0}px`;
 
   const words = gsap.utils.toArray('.hero__words .w');
   const trait = document.querySelector('.ardoise__trait path');
@@ -373,7 +456,7 @@ function initMotion() {
     gsap.timeline({
       scrollTrigger: {
         trigger: '.hero',
-        start: 'top top',
+        start: sousEntete,
         end: '+=50%',
         pin: true,
         scrub: 0.6,
@@ -413,7 +496,7 @@ function initMotion() {
       ease: 'none',
       scrollTrigger: {
         trigger: section,
-        start: 'top top',
+        start: sousEntete,
         end: () => `+=${distance()}`,
         pin: true,
         scrub: 0.6,

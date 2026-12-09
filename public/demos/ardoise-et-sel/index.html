@@ -10,19 +10,19 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
   <link rel="stylesheet" href="../_lib/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
   <script defer src="../_lib/gsap.min.js"></script>
   <script defer src="../_lib/ScrollTrigger.min.js"></script>
   <script defer src="../_lib/SplitText.min.js"></script>
   <script defer src="../_lib/lenis.min.js"></script>
-  <script type="module" src="main.js?v=20261209"></script>
+  <script type="module" src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
-    <p class="demo-flag">Démo · entreprise fictive<a class="demo-flag__sortie" href="/realisations">Quitter la démo</a></p>
+    <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-flag__sortie" href="/realisations">Quitter la démo</a></p>
     <a class="top__brand" href="#accueil">Ardoise <span>&amp;</span> Sel</a>
     <nav class="top__nav" id="menu" aria-label="Navigation principale">
       <a href="#maison">La maison</a>
@@ -32,7 +32,7 @@
       <a class="top__cta" href="#reserver">Réserver</a>
     </nav>
     <a class="top__tel" href="tel:+33199008790" aria-label="Appeler le restaurant au 01 99 00 87 90">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <svg class="ico-tel" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>
     <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu">
@@ -278,13 +278,14 @@
           <p class="reserver__info">Le restaurant est fermé le dimanche, le lundi et le samedi midi.<span class="nojs"> Le formulaire s’active avec JavaScript.</span></p>
         </div>
         <form class="resa" id="resa-form" novalidate>
+          <p class="resa__requis"><span aria-hidden="true">*</span> Champ obligatoire</p>
           <div class="champ">
-            <label for="f-date">Date</label>
+            <label for="f-date">Date <span class="req" aria-hidden="true">*</span></label>
             <input id="f-date" name="date" type="date" required aria-describedby="f-date-aide">
             <p class="champ__aide" id="f-date-aide">Du mardi au samedi</p>
           </div>
           <div class="champ">
-            <label for="f-heure">Heure</label>
+            <label for="f-heure">Heure <span class="req" aria-hidden="true">*</span></label>
             <select id="f-heure" name="heure" required>
               <option value="">Choisir</option>
               <optgroup label="Midi" data-service="midi">
@@ -296,21 +297,21 @@
             </select>
           </div>
           <div class="champ">
-            <label for="f-couverts">Couverts</label>
+            <label for="f-couverts">Couverts <span class="req" aria-hidden="true">*</span></label>
             <select id="f-couverts" name="couverts" required>
               <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
             </select>
           </div>
           <div class="champ champ--large">
-            <label for="f-nom">Nom</label>
+            <label for="f-nom">Nom <span class="req" aria-hidden="true">*</span></label>
             <input id="f-nom" name="nom" type="text" autocomplete="name" required>
           </div>
           <div class="champ champ--demi">
-            <label for="f-tel">Téléphone</label>
+            <label for="f-tel">Téléphone <span class="req" aria-hidden="true">*</span></label>
             <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
           </div>
           <div class="champ champ--demi">
-            <label for="f-email">E-mail</label>
+            <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
             <input id="f-email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="champ champ--large">
@@ -318,7 +319,7 @@
             <textarea id="f-note" name="note" rows="3"></textarea>
           </div>
           <button class="btn resa__btn" type="submit" disabled>Demander la table</button>
-          <p class="resa__statut" role="status" aria-live="polite"></p>
+          <p class="resa__statut" role="status" aria-live="polite" tabindex="-1"></p>
           <p class="resa__rgpd">Vos coordonnées servent uniquement à confirmer votre réservation et à vous prévenir en cas d’imprévu. Elles ne sont ni cédées ni utilisées pour de la publicité. <a href="#confidentialite">Confidentialité</a></p>
         </form>
       </div>
@@ -350,20 +351,38 @@
       </div>
       <div class="pied__col">
         <p class="pied__titre">Contact</p>
-        <p><a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a><br><a href="mailto:contact@ardoise-et-sel.example">contact@ardoise-et-sel.example</a></p>
+        <p class="pied__contact"><a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a><br><a href="mailto:contact@ardoise-et-sel.example">contact@ardoise-et-sel.example</a></p>
       </div>
       <div class="pied__col">
         <p class="pied__titre">Horaires</p>
         <p>Mardi au vendredi, midi et soir<br>Samedi soir<br>Fermé dimanche et lundi</p>
       </div>
+      <nav class="pied__col" aria-label="Plan du site">
+        <p class="pied__titre">Navigation</p>
+        <ul class="pied__nav">
+          <li><a href="#maison">La maison</a></li>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#producteurs">Producteurs</a></li>
+          <li><a href="#infos">Infos pratiques</a></li>
+          <li><a href="#reserver">Réserver</a></li>
+        </ul>
+      </nav>
       <div class="pied__col">
         <p class="pied__titre">À la carte aussi</p>
         <p>Bons cadeaux, privatisation de la salle, repas de groupe sur devis.</p>
-        <p><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+        <p class="pied__liens"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
       </div>
     </div>
     <p class="wrap pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
+
+  <div class="barre">
+    <a class="barre__tel" href="tel:+33199008790" aria-label="Appeler le restaurant au 01 99 00 87 90">
+      <svg class="ico-tel" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span>Appeler</span>
+    </a>
+    <a class="barre__cta" href="#reserver">Réserver</a>
+  </div>
 
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>
 </body>

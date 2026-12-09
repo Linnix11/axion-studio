@@ -4,11 +4,18 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 // Progression de la section « maison », partagée avec la scène 3D (chargée plus tard).
 const buildState = { target: 0 };
+const root = document.documentElement;
+const header = document.querySelector('.top');
+let lenis = null;
 
-setupMenu();
+trackHeader();
+const menu = setupMenu();
+setupAnchors();
+setupCurrent();
 setupForm();
 
-if (!reduced && gsap && ScrollTrigger && SplitText) init();
+// Les animations ne démarrent que si GSAP est là et l'onglet dessine : sinon tout reste affiché.
+if (!reduced && gsap && ScrollTrigger && SplitText) whenCanAnimate(init);
 
 // 3D : seulement sur grand écran, après le premier affichage.
 if (!reduced && gsap && ScrollTrigger && window.matchMedia('(min-width: 900px)').matches) {
@@ -20,6 +27,15 @@ if (!reduced && gsap && ScrollTrigger && window.matchMedia('(min-width: 900px)')
     } catch { /* le dessin SVG reste */ }
   });
 }
+
+// N'appelle cb qu'une fois que le navigateur dessine vraiment des images (onglet au premier plan) :
+// tant que ce n'est pas le cas, rien n'est caché ni animé et la page reste entièrement lisible.
+function whenCanAnimate(cb) {
+  requestAnimationFrame(() => requestAnimationFrame(cb));
+}
+
+// Les épinglages commencent sous l'en-tête collant.
+const sousEntete = () => `top ${header ? header.offsetHeight : 0}px`;
 
 function afterLoad(cb) {
   const idle = () => ('requestIdleCallback' in window ? window.requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 200));
@@ -45,12 +61,12 @@ function init() {
 /* ---------- Défilement fluide discret, seulement à la souris ---------- */
 function setupLenis() {
   const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-  if (!Lenis || touch) return null;
-  const lenis = new Lenis({ autoRaf: false, lerp: 0.13, syncTouch: false, anchors: { offset: -90 } });
+  if (!Lenis || touch) return;
+  // Les ancres sont gérées par setupAnchors (décalage de l'en-tête et focus).
+  lenis = new Lenis({ autoRaf: false, lerp: 0.13, syncTouch: false });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
-  return lenis;
 }
 
 /* ---------- Accueil : le seuil s'ouvre (grand écran, épinglage court) ---------- */
@@ -65,7 +81,7 @@ function setupHero() {
     gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: '.hero', start: 'top top', end: '+=60%', scrub: 0.6, pin: true, invalidateOnRefresh: true,
+        trigger: '.hero', start: sousEntete, end: '+=60%', scrub: 0.6, pin: true, invalidateOnRefresh: true,
       },
     })
       .to('.hw', {
@@ -105,7 +121,7 @@ function setupBuild() {
     root.classList.add('pin-build');
     let active = 0;
     const st = ScrollTrigger.create({
-      trigger: '.build', start: 'top top', end: 'bottom bottom',
+      trigger: '.build', start: sousEntete, end: 'bottom bottom',
       onUpdate: (self) => {
         const p = self.progress;
         buildState.target = p;
@@ -349,22 +365,81 @@ function setupHouse(THREE) {
   frame(0);
 }
 
+/* ---------- En-tête : sa hauteur sert aux ancres (scroll-margin-top) ---------- */
+function trackHeader() {
+  if (!header) return;
+  const set = () => root.style.setProperty('--hdr', `${header.offsetHeight}px`);
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(header);
+}
+
 /* ---------- Menu mobile ---------- */
 function setupMenu() {
-  const header = document.querySelector('.top');
   const btn = document.querySelector('.top__menu');
   const list = document.getElementById('menu');
-  if (!header || !btn || !list) return;
-  const set = (open) => {
+  if (!header || !btn || !list) return null;
+  const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+  const set = (open, refocus = false) => {
+    if (open === isOpen()) return;
     btn.setAttribute('aria-expanded', String(open));
     header.classList.toggle('is-open', open);
+    root.classList.toggle('menu-ouvert', open); // la page ne défile pas derrière
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+    if (open) list.querySelector('a')?.focus();
+    else if (refocus) btn.focus();
   };
-  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  btn.addEventListener('click', () => set(!isOpen(), true));
   list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
+  document.addEventListener('click', (e) => { if (isOpen() && !header.contains(e.target)) set(false); });
+  header.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) set(false); });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', () => set(false));
+  return { close: () => set(false) };
+}
+
+/* ---------- Ancres : défilement (doux sauf mouvement réduit) puis focus ---------- */
+function setupAnchors() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (menu) menu.close();
+    // Section épinglée par GSAP : on vise le début de son espace d'épinglage, pas sa position du moment.
+    const box = target.parentElement && target.parentElement.classList.contains('pin-spacer') ? target.parentElement : target;
+    const y = Math.max(0, box.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0));
+    if (lenis) lenis.scrollTo(y, { duration: 1 });
+    else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+    const focusable = target.matches('main, h1, h2') ? target : (target.querySelector('h1, h2') || target);
+    if (!focusable.hasAttribute('tabindex')) focusable.setAttribute('tabindex', '-1');
+    focusable.focus({ preventScroll: true });
   });
-  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+}
+
+/* ---------- Lien de la section en cours mis en évidence ---------- */
+function setupCurrent() {
+  const list = document.getElementById('menu');
+  if (!list) return;
+  const pairs = [...list.querySelectorAll('a[href^="#"]')]
+    .map((a) => [document.getElementById(a.hash.slice(1)), a])
+    .filter(([section]) => section);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    let current = null;
+    for (const [section, a] of pairs) if (section.getBoundingClientRect().top <= line) current = a;
+    for (const [, a] of pairs) {
+      if (a === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 }
 
 /* ---------- Formulaire : rien n'est envoyé (démo) ---------- */
@@ -372,61 +447,116 @@ function setupForm() {
   const form = document.getElementById('form');
   if (!form) return;
   const out = form.querySelector('.form__result');
+  out.tabIndex = -1;
+  const btn = form.querySelector('button[type="submit"]');
   const { nom, tel, email, bien, adresse } = form.elements;
   const estim = form.querySelector('.field--estim');
+  const estimer = () => form.elements.motif.value === 'estimer';
 
-  // Estimation : l'adresse devient utile et le bien concerné est « ma maison ».
+  // Chaque règle renvoie un message (la cause et comment corriger) ou une chaîne vide.
+  const rules = new Map([
+    [adresse, () => (!estimer() || adresse.value.trim() ? '' : 'Adresse manquante : indiquez au moins la commune de la maison à estimer.')],
+    [nom, () => (nom.value.trim() ? '' : 'Nom manquant : indiquez votre nom pour qu’Hélène sache qui rappeler.')],
+    [tel, () => {
+      const n = tel.value.replace(/\D/g, '').length;
+      if (!n) return 'Téléphone manquant : indiquez un numéro où vous rappeler pour fixer le rendez-vous.';
+      return n >= 10 ? '' : 'Numéro incomplet : saisissez les 10 chiffres du numéro (les espaces sont acceptés).';
+    }],
+    [email, () => {
+      if (!email.value.trim()) return 'E-mail manquant : indiquez une adresse pour recevoir la confirmation.';
+      return email.validity.valid ? '' : 'Adresse e-mail incomplète : vérifiez le « @ » et la fin de l’adresse (par exemple .fr).';
+    }],
+  ]);
+  const errors = new Map();
+  for (const field of rules.keys()) {
+    const p = document.createElement('p');
+    p.className = 'field__err';
+    p.id = `${field.id}-erreur`;
+    p.hidden = true;
+    field.closest('.field').append(p);
+    field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' '));
+    errors.set(field, p);
+  }
+  const show = (field, msg) => {
+    const p = errors.get(field);
+    p.textContent = msg;
+    p.hidden = !msg;
+    if (msg) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !msg;
+  };
+  const check = (field) => show(field, rules.get(field)());
+
+  // Estimation : l'adresse devient utile (et obligatoire) et le bien concerné est « ma maison ».
+  const syncEstim = (on) => {
+    estim.hidden = !on;
+    adresse.required = on;
+    if (!on) show(adresse, '');
+  };
   const syncMotif = () => {
-    const estimer = form.elements.motif.value === 'estimer';
-    estim.hidden = !estimer;
-    if (estimer) bien.value = 'mien';
+    const on = estimer();
+    syncEstim(on);
+    if (on) bien.value = 'mien';
     else if (bien.value === 'mien') bien.value = 'aulnes';
   };
   form.querySelectorAll('input[name="motif"]').forEach((r) => r.addEventListener('change', syncMotif));
   bien.addEventListener('change', () => {
-    const estimer = bien.value === 'mien';
-    form.querySelector(`input[name="motif"][value="${estimer ? 'estimer' : 'visiter'}"]`).checked = true;
-    estim.hidden = !estimer;
+    const on = bien.value === 'mien';
+    form.querySelector(`input[name="motif"][value="${on ? 'estimer' : 'visiter'}"]`).checked = true;
+    syncEstim(on);
   });
   syncMotif();
 
+  for (const field of rules.keys()) {
+    // Contrôle à la sortie du champ, pas à chaque touche.
+    field.addEventListener('blur', () => {
+      if (field.value.trim() || field.getAttribute('aria-invalid') === 'true') check(field);
+    });
+    // Une erreur corrigée disparaît dès que le champ redevient valide.
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true' && !rules.get(field)()) show(field, '');
+    });
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (btn.getAttribute('aria-busy') === 'true') return;
     out.textContent = '';
-    const estimer = form.elements.motif.value === 'estimer';
-    const checks = [
-      [nom, Boolean(nom.value.trim()), 'votre nom'],
-      [tel, tel.value.replace(/\D/g, '').length >= 10, 'un numéro de téléphone'],
-      [email, email.validity.valid && Boolean(email.value.trim()), 'une adresse e-mail valide'],
-      [adresse, !estimer || Boolean(adresse.value.trim()), 'l’adresse ou la commune de votre maison'],
-    ];
-    const bad = [];
-    for (const [field, ok, label] of checks) {
-      field.setAttribute('aria-invalid', String(!ok));
-      if (!ok) bad.push([field, label]);
-    }
+    const bad = [...rules.keys()].filter((field) => !check(field));
+    out.classList.toggle('is-erreur', bad.length > 0);
     if (bad.length) {
       const p = document.createElement('p');
-      p.textContent = `Merci d’indiquer ${bad.map(([, l]) => l).join(', ')}.`;
+      p.textContent = bad.length > 1
+        ? `${bad.length} champs sont à compléter ou à corriger : le détail est indiqué sous chacun.`
+        : 'Un champ est à compléter ou à corriger : le détail est indiqué dessous.';
       out.append(p);
-      bad[0][0].focus();
+      bad[0].focus();
       return;
     }
-
-    const creneaux = [...form.querySelectorAll('input[name="creneau"]:checked')]
-      .map((c) => c.nextElementSibling.textContent.trim());
-    const objet = estimer
-      ? `l’estimation de votre maison (${adresse.value.trim()})`
-      : `la visite de «${NBSP}${bien.selectedOptions[0].textContent}${NBSP}»`;
-
-    const p1 = document.createElement('p');
-    const strong = document.createElement('strong');
-    strong.textContent = `Merci, ${nom.value.trim()}. Votre demande est bien arrivée.`;
-    p1.append(strong);
-    const p2 = document.createElement('p');
-    p2.textContent = `Hélène vous rappelle dans la journée ouvrée pour fixer ${objet}${creneaux.length ? `, de préférence ${creneaux.join(', ')}` : ''}.`;
-    const p3 = document.createElement('p');
-    p3.textContent = `Démo${NBSP}: rien n’a été envoyé.`;
-    out.append(p1, p2, p3);
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Envoi…';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.innerHTML = label;
+      const creneaux = [...form.querySelectorAll('input[name="creneau"]:checked')]
+        .map((c) => c.nextElementSibling.textContent.trim());
+      const objet = estimer()
+        ? `l’estimation de votre maison (${adresse.value.trim()})`
+        : `la visite de «${NBSP}${bien.selectedOptions[0].textContent}${NBSP}»`;
+      const p1 = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = `Merci, ${nom.value.trim()}. Votre demande est bien arrivée.`;
+      p1.append(strong);
+      const p2 = document.createElement('p');
+      p2.textContent = `Hélène vous rappelle dans la journée ouvrée pour fixer ${objet}${creneaux.length ? `, de préférence ${creneaux.join(', ')}` : ''}.`;
+      const p3 = document.createElement('p');
+      p3.textContent = `Ceci est une démonstration${NBSP}: rien n’a été envoyé ni enregistré.`;
+      out.append(p1, p2, p3);
+      out.focus({ preventScroll: true });
+      out.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    }, 600);
   });
 }

@@ -9,15 +9,15 @@
   <meta name="theme-color" content="#f6f3ee">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
-  <script defer src="main.js?v=20261209"></script>
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <script defer src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
-    <p class="demo-flag"><span>Démo · entreprise fictive</span><a class="demo-flag__quitter" href="/realisations">Quitter la démo</a></p>
+    <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-flag__quitter" href="/realisations">Quitter la démo</a></p>
     <div class="wrap top__in">
       <a class="top__brand" href="#accueil" aria-label="Nuance Finitions, retour à l’accueil">
         <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><rect x="3" y="4" width="9" height="20" rx="2.5" fill="#93aa8e"/><rect x="10" y="4" width="9" height="20" rx="2.5" fill="#d29a8f" transform="rotate(14 14 22)"/><rect x="16" y="4" width="9" height="20" rx="2.5" fill="#8aa8bf" transform="rotate(28 14 22)"/></svg>
@@ -309,9 +309,10 @@
           </ul>
         </div>
         <form class="form" id="form-devis" novalidate>
+          <p class="form__requis">Les champs marqués d’un astérisque (<span class="requis">*</span>) sont obligatoires.</p>
           <div class="champ">
-            <label for="f-type">Type de travaux</label>
-            <select id="f-type" name="type" required>
+            <label for="f-type">Type de travaux <span class="requis" aria-hidden="true">*</span></label>
+            <select id="f-type" name="type" required data-erreur="Choisissez le type de travaux dans la liste (ou « Autre, plusieurs travaux »).">
               <option value="">Choisir…</option>
               <option>Peinture intérieure</option>
               <option>Peinture extérieure</option>
@@ -323,8 +324,8 @@
               <option>Autre, plusieurs travaux</option>
             </select>
           </div>
-          <fieldset class="champ" id="f-pieces" aria-describedby="f-pieces-aide">
-            <legend>Pièces concernées</legend>
+          <fieldset class="champ" id="f-pieces" aria-describedby="f-pieces-aide" data-min-un data-erreur="Cochez au moins une pièce (ou « Autre »).">
+            <legend>Pièces concernées <span class="requis" aria-hidden="true">*</span></legend>
             <small id="f-pieces-aide">Une ou plusieurs.</small>
             <div class="cases">
               <label><input type="checkbox" name="pieces" value="sejour"> Séjour</label>
@@ -339,24 +340,24 @@
           </fieldset>
           <div class="champ">
             <label for="f-surface">Surface approximative en m² <span class="facultatif">(facultatif)</span></label>
-            <input id="f-surface" name="surface" type="number" inputmode="numeric" min="1" step="1" aria-describedby="f-surface-aide">
+            <input id="f-surface" name="surface" type="number" inputmode="numeric" min="1" step="1" aria-describedby="f-surface-aide" data-erreur-format="Indiquez un nombre entier de m², par exemple 25, ou laissez vide.">
             <small id="f-surface-aide">Surface au sol des pièces, si vous la connaissez. On mesure de toute façon à la visite.</small>
           </div>
-          <fieldset class="champ">
-            <legend>Le logement pendant les travaux</legend>
+          <fieldset class="champ" data-erreur="Indiquez si le logement sera occupé ou vide pendant les travaux.">
+            <legend>Le logement pendant les travaux <span class="requis" aria-hidden="true">*</span></legend>
             <div class="radios">
               <label><input type="radio" name="occupe" value="occupe" required> Occupé, nous y vivons</label>
               <label><input type="radio" name="occupe" value="vide" required> Vide</label>
             </div>
           </fieldset>
           <div class="champ">
-            <label for="f-cp">Code postal du logement</label>
-            <input id="f-cp" name="cp" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="f-cp-aide">
+            <label for="f-cp">Code postal du logement <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-cp" name="cp" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="f-cp-aide" data-erreur="Indiquez le code postal du logement." data-erreur-format="Le code postal compte 5 chiffres, par exemple 95120.">
             <small id="f-cp-aide">5 chiffres.</small>
           </div>
           <div class="champ">
-            <label for="f-desc">Description</label>
-            <textarea id="f-desc" name="description" rows="4" required placeholder="Ex.&nbsp;: repeindre séjour et couloir, quelques fissures au plafond, emménagement prévu dans deux mois."></textarea>
+            <label for="f-desc">Description <span class="requis" aria-hidden="true">*</span></label>
+            <textarea id="f-desc" name="description" rows="4" required data-erreur="Décrivez en une ou deux phrases les travaux à faire." placeholder="Ex.&nbsp;: repeindre séjour et couloir, quelques fissures au plafond, emménagement prévu dans deux mois."></textarea>
           </div>
           <div class="champ">
             <label for="f-photos">Photos <span class="facultatif">(facultatif)</span></label>
@@ -364,24 +365,25 @@
             <small id="f-photos-aide">Plusieurs photos possibles.</small>
           </div>
           <div class="champ">
-            <label for="f-nom">Nom</label>
-            <input id="f-nom" name="nom" autocomplete="name" required>
+            <label for="f-nom">Nom <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" required data-erreur="Indiquez votre nom pour que Maud sache qui rappeler.">
           </div>
           <div class="champ">
-            <label for="f-mail">E-mail</label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" required>
+            <label for="f-mail">E-mail <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required data-erreur="Indiquez votre e-mail pour recevoir le devis." data-erreur-format="Cette adresse semble incomplète : vérifiez le @ et la fin, par exemple nom@exemple.fr.">
           </div>
           <div class="champ">
             <label for="f-tel">Téléphone <span class="facultatif">(facultatif)</span></label>
-            <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+            <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" data-tel data-erreur-format="Numéro incomplet : 10 chiffres, par exemple 06 12 34 56 78, ou laissez vide.">
           </div>
-          <p class="form__erreur" id="form-erreur" role="alert" hidden></p>
+          <p class="form__erreur" id="form-erreur" hidden></p>
           <button class="btn" type="submit">Envoyer ma demande</button>
           <p class="form__rgpd">Vos informations servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni cédées ni revendues. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
-          <div class="form__ok" id="form-ok" tabindex="-1" role="status" hidden>
+          <div class="form__ok" id="form-ok" tabindex="-1" role="status"></div>
+          <template id="form-ok-modele">
             <p><strong>Merci, votre demande est bien arrivée.</strong> Nous vous rappelons sous 24&nbsp;h ouvrées pour convenir d’une visite.</p>
             <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
-          </div>
+          </template>
         </form>
       </div>
     </section>
@@ -396,7 +398,7 @@
         </div>
         <div>
           <h2 class="pied__titre">Contact</h2>
-          <p><a href="tel:+33199006570">01&nbsp;99&nbsp;00&nbsp;65&nbsp;70</a><br><a href="tel:+33639986570">06&nbsp;39&nbsp;98&nbsp;65&nbsp;70</a><br><a href="mailto:contact@nuance-finitions.example">contact@nuance-finitions.example</a></p>
+          <p class="pied__contact"><a href="tel:+33199006570">01&nbsp;99&nbsp;00&nbsp;65&nbsp;70</a><br><a href="tel:+33639986570">06&nbsp;39&nbsp;98&nbsp;65&nbsp;70</a><br><a href="mailto:contact@nuance-finitions.example">contact@nuance-finitions.example</a></p>
         </div>
         <div>
           <h2 class="pied__titre">Horaires</h2>
@@ -420,7 +422,17 @@
         </section>
       </div>
 
-      <p class="pied__bas"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+      <nav class="pied__bas" aria-label="Plan du site">
+        <ul class="pied__liens">
+          <li><a href="#prestations">Prestations</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#devis">Demander un devis</a></li>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+        </ul>
+      </nav>
       <p class="pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
     </div>
   </footer>

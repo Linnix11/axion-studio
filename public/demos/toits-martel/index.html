@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#1f2a33">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
-  <script defer src="main.js?v=20261209"></script>
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <script defer src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -143,10 +143,11 @@
           <p>Nous travaillons dans un rayon limité autour de notre atelier de Saint-Prix. C’est un choix&nbsp;: rester assez près pour une urgence, pour un contrôle après la pluie ou pour une petite reprise sans vous facturer une demi-journée de route.</p>
           <p>Votre commune est un peu plus loin&nbsp;? Indiquez votre code postal dans la demande de devis&nbsp;: nous vous répondons honnêtement, et si c’est trop loin, nous vous le disons.</p>
         </div>
-        <svg class="zone__carte" viewBox="0 0 360 300" role="img" aria-labelledby="zone-svg-titre">
+        <figure class="zone__fig">
+        <svg class="zone__carte" viewBox="0 0 360 306" role="img" aria-labelledby="zone-svg-titre">
           <title id="zone-svg-titre">Carte schématique&nbsp;: Saint-Prix au centre, avec Montlignon, Saint-Leu-la-Forêt, Taverny, Bessancourt, Chauvry, Bouffémont, Domont, Andilly, Montmorency, Eaubonne, Ermont et Le Plessis-Bouchard autour</title>
           <circle cx="180" cy="160" r="125" class="zone__ext"/>
-          <text x="180" y="290" text-anchor="middle" class="zone__txt zone__txt--petit">Rayon d’intervention</text>
+          <text x="180" y="302" text-anchor="middle" class="zone__txt zone__txt--petit">Rayon d’intervention</text>
           <g class="zone__villes">
             <circle cx="212" cy="147" r="4"/><text x="219" y="144">Montlignon</text>
             <circle cx="138" cy="147" r="4"/><text x="131" y="145" text-anchor="end">Saint-Leu-la-Forêt</text>
@@ -164,6 +165,8 @@
           <path d="M168 164 180 152l12 12v12h-24z" class="zone__atelier"/>
           <text x="180" y="192" text-anchor="middle" class="zone__txt">Saint-Prix</text>
         </svg>
+        <figcaption class="zone__liste"><strong>Autour de Saint-Prix&nbsp;:</strong> Montlignon, Saint-Leu-la-Forêt, Taverny, Bessancourt, Chauvry, Bouffémont, Domont, Andilly, Montmorency, Eaubonne, Ermont et Le Plessis-Bouchard.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -308,9 +311,10 @@
           </ul>
         </div>
         <form class="form" id="form-devis" novalidate>
+          <p class="form__requis">Les champs marqués d’un astérisque (<span class="requis">*</span>) sont obligatoires.</p>
           <div class="champ">
-            <label for="f-type">Type de travaux</label>
-            <select id="f-type" name="type" required>
+            <label for="f-type">Type de travaux <span class="requis" aria-hidden="true">*</span></label>
+            <select id="f-type" name="type" required data-erreur="Choisissez le type de travaux dans la liste (ou « Diagnostic, autre »).">
               <option value="">Choisir…</option>
               <option>Réparation de fuite</option>
               <option>Réfection de toiture</option>
@@ -320,21 +324,21 @@
               <option>Diagnostic, autre</option>
             </select>
           </div>
-          <fieldset class="champ">
-            <legend>Est-ce urgent&#8239;?</legend>
+          <fieldset class="champ" data-erreur="Indiquez si c’est urgent : « Oui » s’il y a une fuite ou un dégât, sinon « Non ».">
+            <legend>Est-ce urgent&#8239;? <span class="requis" aria-hidden="true">*</span></legend>
             <div class="radios">
               <label><input type="radio" name="urgent" value="oui" id="f-urgent-oui" required> Oui, il y a une fuite ou un dégât</label>
               <label><input type="radio" name="urgent" value="non" required> Non</label>
             </div>
           </fieldset>
           <div class="champ">
-            <label for="f-cp">Code postal du chantier</label>
-            <input id="f-cp" name="cp" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="f-cp-aide">
+            <label for="f-cp">Code postal du chantier <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-cp" name="cp" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="f-cp-aide" data-erreur="Indiquez le code postal du chantier." data-erreur-format="Le code postal compte 5 chiffres, par exemple 95390.">
             <small id="f-cp-aide">5 chiffres, pour vérifier que vous êtes dans notre zone.</small>
           </div>
           <div class="champ">
-            <label for="f-desc">Description</label>
-            <textarea id="f-desc" name="description" rows="4" required placeholder="Ex.&nbsp;: tache au plafond de la chambre après la pluie, maison des années 70, tuiles mécaniques."></textarea>
+            <label for="f-desc">Description <span class="requis" aria-hidden="true">*</span></label>
+            <textarea id="f-desc" name="description" rows="4" required data-erreur="Décrivez en une ou deux phrases le problème ou les travaux." placeholder="Ex.&nbsp;: tache au plafond de la chambre après la pluie, maison des années 70, tuiles mécaniques."></textarea>
           </div>
           <div class="champ">
             <label for="f-photos">Photos <span class="facultatif">(facultatif)</span></label>
@@ -347,25 +351,26 @@
             <small id="f-photos-aide">Toit vu du sol, plafond taché, gouttière… Plusieurs photos possibles.</small>
           </div>
           <div class="champ">
-            <label for="f-nom">Nom</label>
-            <input id="f-nom" name="nom" autocomplete="name" required>
+            <label for="f-nom">Nom <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" required data-erreur="Indiquez votre nom pour que nous sachions qui rappeler.">
           </div>
           <div class="champ">
-            <label for="f-mail">E-mail</label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" required>
+            <label for="f-mail">E-mail <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required data-erreur="Indiquez votre e-mail pour recevoir le devis." data-erreur-format="Cette adresse semble incomplète : vérifiez le @ et la fin, par exemple nom@exemple.fr.">
           </div>
           <div class="champ">
             <label for="f-tel">Téléphone <span class="facultatif">(facultatif)</span></label>
-            <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+            <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" data-tel data-erreur-format="Numéro incomplet : 10 chiffres, par exemple 06 12 34 56 78, ou laissez vide.">
           </div>
-          <p class="form__erreur" id="form-erreur" role="alert" hidden></p>
+          <p class="form__erreur" id="form-erreur" hidden></p>
           <button class="btn" type="submit">Envoyer ma demande</button>
           <p class="rgpd">Vos informations servent uniquement à répondre à votre demande et ne sont transmises à personne. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
-          <div class="form__ok" id="form-ok" tabindex="-1" hidden>
+          <div class="form__ok" id="form-ok" tabindex="-1" role="status"></div>
+          <template id="form-ok-modele">
             <p><strong>Merci, votre demande est bien arrivée.</strong></p>
             <p>Nous vous rappelons sous 24&nbsp;h ouvrées pour fixer la visite. En cas de fuite active, appelez directement le 06&nbsp;39&nbsp;98&nbsp;43&nbsp;50.</p>
             <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
-          </div>
+          </template>
         </form>
       </div>
     </section>
@@ -380,7 +385,7 @@
       </div>
       <div>
         <h2 class="pied__titre">Contact</h2>
-        <p><a href="tel:+33199004350">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a><br>Urgence&nbsp;: <a href="tel:+33639984350">06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</a><br><a href="mailto:contact@toits-martel.example">contact@toits-martel.example</a></p>
+        <p class="pied__contact"><a href="tel:+33199004350">01&nbsp;99&nbsp;00&nbsp;43&nbsp;50</a><br>Urgence&nbsp;: <a href="tel:+33639984350">06&nbsp;39&nbsp;98&nbsp;43&nbsp;50</a><br><a href="mailto:contact@toits-martel.example">contact@toits-martel.example</a></p>
         <p>Lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h<br>Urgences intempéries&nbsp;: rappel le jour même, samedi compris</p>
       </div>
       <div>
@@ -389,7 +394,17 @@
       </div>
       <div>
         <h2 class="pied__titre">Informations</h2>
-        <p><a href="#mentions">Mentions légales</a><br><a href="#confidentialite">Confidentialité</a></p>
+        <nav aria-label="Plan du site">
+          <ul class="pied__liens">
+            <li><a href="#urgences">Urgences</a></li>
+            <li><a href="#prestations">Prestations</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#devis">Demander un devis</a></li>
+            <li><a href="#mentions">Mentions légales</a></li>
+            <li><a href="#confidentialite">Confidentialité</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
 

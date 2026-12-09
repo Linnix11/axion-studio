@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#0a4f78">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
-  <script defer src="main.js?v=20261209"></script>
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <script defer src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -296,15 +296,15 @@
         <p class="intro">Pour une fuite en cours, le plus rapide reste de nous appeler au <a href="tel:+33639983240">06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a>. Les champs marqués d’un astérisque (*) sont obligatoires.</p>
         <form class="form" id="form" novalidate>
           <fieldset class="choix">
-            <legend>Votre demande *</legend>
+            <legend>Votre demande <span class="req" aria-hidden="true">*</span></legend>
             <label><input type="radio" name="mode" value="depannage" checked> Dépannage</label>
             <label><input type="radio" name="mode" value="projet"> Projet ou devis</label>
           </fieldset>
 
           <div class="row">
             <div class="field">
-              <label for="type">Type d’intervention *</label>
-              <select id="type" name="type" required>
+              <label for="type">Type d’intervention <span class="req" aria-hidden="true">*</span></label>
+              <select id="type" name="type" required aria-describedby="e-type">
                 <option value="">Choisir</option>
                 <option>Fuite d’eau</option>
                 <option>Évier, WC ou douche bouchés</option>
@@ -316,27 +316,31 @@
                 <option>Installation de pompe à chaleur</option>
                 <option>Autre</option>
               </select>
+              <p class="err" id="e-type"></p>
             </div>
             <div class="field">
-              <label for="urgence">Urgence *</label>
-              <select id="urgence" name="urgence" required>
+              <label for="urgence">Urgence <span class="req" aria-hidden="true">*</span></label>
+              <select id="urgence" name="urgence" required aria-describedby="e-urgence">
                 <option value="">Choisir</option>
                 <option>Urgent&nbsp;: l’eau coule encore ou plus d’eau chaude</option>
                 <option>Dans la semaine</option>
                 <option>Pas pressé, simple devis</option>
               </select>
+              <p class="err" id="e-urgence"></p>
             </div>
           </div>
 
           <div class="field field--court">
-            <label for="cp">Code postal *</label>
-            <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="cp-aide">
+            <label for="cp">Code postal <span class="req" aria-hidden="true">*</span></label>
+            <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="cp-aide e-cp">
             <p class="aide" id="cp-aide">Cinq chiffres, pour vérifier la zone d’intervention.</p>
+            <p class="err" id="e-cp"></p>
           </div>
 
           <div class="field">
-            <label for="desc">Description *</label>
-            <textarea id="desc" name="desc" rows="4" required placeholder="Ex.&nbsp;: fuite sous l’évier de la cuisine, l’eau est coupée"></textarea>
+            <label for="desc">Description <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="desc" name="desc" rows="4" required placeholder="Ex.&nbsp;: fuite sous l’évier de la cuisine, l’eau est coupée" aria-describedby="e-desc"></textarea>
+            <p class="err" id="e-desc"></p>
           </div>
 
           <div class="field">
@@ -360,28 +364,26 @@
 
           <div class="row">
             <div class="field">
-              <label for="nom">Nom *</label>
-              <input id="nom" name="nom" autocomplete="name" required>
+              <label for="nom">Nom <span class="req" aria-hidden="true">*</span></label>
+              <input id="nom" name="nom" autocomplete="name" required aria-describedby="e-nom">
+              <p class="err" id="e-nom"></p>
             </div>
             <div class="field">
-              <label for="email">E-mail *</label>
-              <input id="email" name="email" type="email" autocomplete="email" required>
+              <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <p class="err" id="e-email"></p>
             </div>
           </div>
           <div class="field field--court">
             <label for="tel">Téléphone (facultatif)</label>
-            <input id="tel" name="tel" type="tel" autocomplete="tel">
+            <input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="e-tel">
+            <p class="err" id="e-tel"></p>
           </div>
 
-          <p class="form__erreur" id="erreur" role="alert" hidden></p>
           <button class="btn btn--urgent btn--plein" type="submit">Envoyer la demande</button>
           <p class="rgpd">Vos informations servent uniquement à traiter votre demande et ne sont transmises à personne. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
 
-          <div class="form__ok" id="ok" tabindex="-1" hidden>
-            <p class="form__ok-titre">Merci, votre demande est bien arrivée.</p>
-            <p>Nous vous rappelons sous 24&nbsp;h ouvrées pour vous proposer un créneau. Si l’eau coule encore, appelez directement le 06&nbsp;39&nbsp;98&nbsp;32&nbsp;40.</p>
-            <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
-          </div>
+          <div class="form__ok" id="ok" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
@@ -396,16 +398,27 @@
       </div>
       <div>
         <h2 class="pied__titre">Contact</h2>
-        <p>Dépannage&nbsp;: <a href="tel:+33639983240">06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a><br>Bureau&nbsp;: <a href="tel:+33199003240">01&nbsp;99&nbsp;00&nbsp;32&nbsp;40</a><br><a href="mailto:contact@flux-plomberie.example">contact@flux-plomberie.example</a></p>
-        <p>Bureau&nbsp;: lundi au vendredi, 7&nbsp;h&nbsp;30&nbsp;–&nbsp;19&nbsp;h&nbsp;; samedi, 8&nbsp;h&nbsp;–&nbsp;13&nbsp;h<br>Dépannage&nbsp;: lundi au samedi, 7&nbsp;h&nbsp;30&nbsp;–&nbsp;20&nbsp;h</p>
+        <ul class="pied__liste">
+          <li>Dépannage&nbsp;: <a href="tel:+33639983240">06&nbsp;39&nbsp;98&nbsp;32&nbsp;40</a></li>
+          <li>Bureau&nbsp;: <a href="tel:+33199003240">01&nbsp;99&nbsp;00&nbsp;32&nbsp;40</a></li>
+          <li><a href="mailto:contact@flux-plomberie.example">contact@flux-plomberie.example</a></li>
+        </ul>
+        <p class="pied__horaires">Bureau&nbsp;: lundi au vendredi, 7&nbsp;h&nbsp;30&nbsp;–&nbsp;19&nbsp;h&nbsp;; samedi, 8&nbsp;h&nbsp;–&nbsp;13&nbsp;h<br>Dépannage&nbsp;: lundi au samedi, 7&nbsp;h&nbsp;30&nbsp;–&nbsp;20&nbsp;h</p>
       </div>
       <div>
         <h2 class="pied__titre">Communes desservies</h2>
         <p>Eaubonne, Ermont, Sannois, Franconville, Saint-Gratien, Soisy-sous-Montmorency, Montmorency, Margency, Andilly, Montlignon, Saint-Prix, Le Plessis-Bouchard.</p>
       </div>
       <div>
-        <h2 class="pied__titre">Informations</h2>
-        <p><a href="#mentions">Mentions légales</a><br><a href="#confidentialite">Confidentialité</a></p>
+        <h2 class="pied__titre">Plan du site</h2>
+        <ul class="pied__liste">
+          <li><a href="#depannage">Dépannage</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#installation">Installation</a></li>
+          <li><a href="#demande">Demander un devis</a></li>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+        </ul>
       </div>
     </div>
 

@@ -2,22 +2,22 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Socle Bâtiment · Maçonnerie et rénovation à Domont (95)</title>
   <meta name="description" content="Maçon à Domont (95)&nbsp;: extensions, ouvertures de murs porteurs, ravalements et rénovations complètes coordonnées par un seul conducteur de travaux. Visite et devis gratuits.">
   <meta name="theme-color" content="#24262a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
-  <script defer src="main.js?v=20261209"></script>
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <script defer src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
-    <p class="demo-flag"><span>Démo · entreprise fictive</span><a class="demo-flag__quitter" href="/realisations">Quitter la démo</a></p>
+    <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-flag__quitter" href="/realisations">Quitter la démo</a></p>
     <div class="wrap top__in">
       <a class="top__brand" href="#accueil"><svg class="top__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v2H2zM4 14h16v4H4zM7 8h10v4H7z"/></svg>Socle <span>Bâtiment</span></a>
       <nav class="top__nav" id="menu" aria-label="Navigation principale">
@@ -268,10 +268,11 @@
         <h2 id="projet-titre">Décrivez votre projet, nous vous proposons une visite.</h2>
         <p>Quelques informations suffisent. Des photos ou des plans nous aident à préparer la visite. Vous préférez appeler&#8239;? <a href="tel:+33199005460">01&nbsp;99&nbsp;00&nbsp;54&nbsp;60</a>, du lundi au vendredi.</p>
         <form class="form" id="form-projet" novalidate>
+          <p class="form__legende">Les champs marqués <span aria-hidden="true">*</span><span class="sr">d’un astérisque</span> sont obligatoires.</p>
           <div class="row">
             <div class="field">
-              <label for="f-type">Type de travaux</label>
-              <select id="f-type" name="type" required>
+              <label for="f-type">Type de travaux <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-type" name="type" required aria-describedby="e-type">
                 <option value="">Choisir…</option>
                 <option>Gros œuvre ou construction</option>
                 <option>Extension ou surélévation</option>
@@ -281,10 +282,12 @@
                 <option>Dalle ou terrasse</option>
                 <option>Autre</option>
               </select>
+              <p class="err" id="e-type"></p>
             </div>
             <div class="field">
               <label for="f-surface">Surface approximative (m²)</label>
-              <input id="f-surface" name="surface" type="number" min="1" max="5000" inputmode="numeric" placeholder="Ex.&nbsp;: 25">
+              <input id="f-surface" name="surface" type="number" min="1" max="5000" inputmode="numeric" placeholder="Ex.&nbsp;: 25" aria-describedby="e-surface">
+              <p class="err" id="e-surface"></p>
             </div>
           </div>
           <div class="row">
@@ -298,14 +301,16 @@
               </select>
             </div>
             <div class="field">
-              <label for="f-cp">Code postal du chantier</label>
-              <input id="f-cp" name="cp" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" aria-describedby="f-cp-aide">
+              <label for="f-cp">Code postal du chantier <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-cp" name="cp" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" aria-describedby="f-cp-aide e-cp">
               <small id="f-cp-aide">5 chiffres</small>
+              <p class="err" id="e-cp"></p>
             </div>
           </div>
           <div class="field">
-            <label for="f-desc">Description du projet</label>
-            <textarea id="f-desc" name="description" rows="5" required placeholder="Ce que vous voulez faire, l’état actuel, vos contraintes."></textarea>
+            <label for="f-desc">Description du projet <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="f-desc" name="description" rows="5" required placeholder="Ce que vous voulez faire, l’état actuel, vos contraintes." aria-describedby="e-desc"></textarea>
+            <p class="err" id="e-desc"></p>
           </div>
           <div class="field">
             <label for="f-files">Photos ou plans (facultatif)</label>
@@ -314,25 +319,24 @@
           </div>
           <div class="row">
             <div class="field">
-              <label for="f-nom">Nom</label>
-              <input id="f-nom" name="nom" required autocomplete="name">
+              <label for="f-nom">Nom <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-nom" name="nom" required autocomplete="name" aria-describedby="e-nom">
+              <p class="err" id="e-nom"></p>
             </div>
             <div class="field">
-              <label for="f-mail">E-mail</label>
-              <input id="f-mail" name="email" type="email" required autocomplete="email">
+              <label for="f-mail">E-mail <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-mail" name="email" type="email" required autocomplete="email" aria-describedby="e-mail">
+              <p class="err" id="e-mail"></p>
             </div>
           </div>
           <div class="field">
             <label for="f-tel">Téléphone (facultatif)</label>
-            <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+            <input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="e-tel">
+            <p class="err" id="e-tel"></p>
           </div>
-          <p class="form__erreur" id="form-erreur" role="alert" hidden></p>
           <button class="btn" type="submit">Envoyer mon projet</button>
           <p class="form__rgpd">Vos informations servent uniquement à étudier votre projet et à vous recontacter. Elles ne sont ni cédées ni revendues. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
-          <div class="form__done" id="form-done" tabindex="-1" role="status" hidden>
-            <p><strong>Merci, votre projet est bien arrivé.</strong> Rodolphe Vasquel vous rappelle sous 24&nbsp;h ouvrées pour convenir d’une visite.</p>
-            <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
-          </div>
+          <div class="form__done" id="form-done" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
@@ -347,11 +351,15 @@
         </div>
         <div>
           <h2 class="pied__titre">Contact</h2>
-          <p>Bureau&nbsp;: <a href="tel:+33199005460">01&nbsp;99&nbsp;00&nbsp;54&nbsp;60</a><br>Conducteur de travaux&nbsp;: <a href="tel:+33639985460">06&nbsp;39&nbsp;98&nbsp;54&nbsp;60</a><br><a href="mailto:contact@socle-batiment.example">contact@socle-batiment.example</a></p>
+          <ul class="pied__liste">
+            <li>Bureau&nbsp;: <a href="tel:+33199005460">01&nbsp;99&nbsp;00&nbsp;54&nbsp;60</a></li>
+            <li>Conducteur de travaux&nbsp;: <a href="tel:+33639985460">06&nbsp;39&nbsp;98&nbsp;54&nbsp;60</a></li>
+            <li><a href="mailto:contact@socle-batiment.example">contact@socle-batiment.example</a></li>
+          </ul>
         </div>
         <div>
           <h2 class="pied__titre">Horaires</h2>
-          <p>Du lundi au vendredi, 7&nbsp;h&nbsp;30 – 18&nbsp;h<br>Visites le samedi matin sur rendez-vous</p>
+          <p class="pied__horaires">Du lundi au vendredi, 7&nbsp;h&nbsp;30 – 18&nbsp;h<br>Visites le samedi matin sur rendez-vous</p>
         </div>
         <div>
           <h2 class="pied__titre">Communes desservies</h2>
@@ -371,7 +379,16 @@
         </section>
       </div>
 
-      <p class="pied__bas"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+      <nav class="pied__bas" aria-label="Plan du site">
+        <ul class="pied__nav">
+          <li><a href="#metiers">Travaux</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#projet">Parler de mon projet</a></li>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+        </ul>
+      </nav>
       <p class="pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
     </div>
   </footer>

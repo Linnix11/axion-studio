@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#0b0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
-  <script defer src="main.js?v=20261209"></script>
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <script defer src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -309,8 +309,9 @@
           <p class="nojs note">Le formulaire s’active avec JavaScript. Vous pouvez aussi nous appeler.</p>
         </div>
         <form class="form" id="devis-form" novalidate>
+          <p class="form__legende champ--full">Les champs marqués <span aria-hidden="true">*</span><span class="sr">d’un astérisque</span> sont obligatoires.</p>
           <div class="champ">
-            <label for="f-type">Type de travaux</label>
+            <label for="f-type">Type de travaux <span class="req" aria-hidden="true">*</span></label>
             <select id="f-type" name="type" required aria-describedby="e-type">
               <option value="">Choisir…</option>
               <option>Mise aux normes</option>
@@ -324,7 +325,7 @@
             <p class="err" id="e-type"></p>
           </div>
           <fieldset class="champ" aria-describedby="e-logement">
-            <legend>Logement</legend>
+            <legend>Logement <span class="req" aria-hidden="true">*</span></legend>
             <div class="radios">
               <label><input type="radio" name="logement" value="maison" required> Maison</label>
               <label><input type="radio" name="logement" value="appartement"> Appartement</label>
@@ -333,12 +334,12 @@
             <p class="err" id="e-logement"></p>
           </fieldset>
           <div class="champ">
-            <label for="f-cp">Code postal</label>
+            <label for="f-cp">Code postal <span class="req" aria-hidden="true">*</span></label>
             <input id="f-cp" name="cp" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="e-cp">
             <p class="err" id="e-cp"></p>
           </div>
           <div class="champ champ--full">
-            <label for="f-desc">Description</label>
+            <label for="f-desc">Description <span class="req" aria-hidden="true">*</span></label>
             <textarea id="f-desc" name="description" rows="4" required aria-describedby="h-desc e-desc"></textarea>
             <p class="hint" id="h-desc">Ce qui se passe, depuis quand, les pièces concernées.</p>
             <p class="err" id="e-desc"></p>
@@ -354,18 +355,19 @@
             <p class="hint" id="h-photos">Porte du tableau ouverte, sans rien démonter. Plusieurs photos possibles.</p>
           </div>
           <div class="champ">
-            <label for="f-nom">Nom</label>
+            <label for="f-nom">Nom <span class="req" aria-hidden="true">*</span></label>
             <input id="f-nom" name="nom" autocomplete="name" required aria-describedby="e-nom">
             <p class="err" id="e-nom"></p>
           </div>
           <div class="champ">
-            <label for="f-mail">E-mail</label>
+            <label for="f-mail">E-mail <span class="req" aria-hidden="true">*</span></label>
             <input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail">
             <p class="err" id="e-mail"></p>
           </div>
           <div class="champ">
             <label for="f-tel">Téléphone <span class="opt">(facultatif)</span></label>
-            <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+            <input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="e-tel">
+            <p class="err" id="e-tel"></p>
           </div>
           <div class="champ champ--full">
             <button class="btn" type="submit" disabled>Envoyer ma demande</button>
@@ -391,16 +393,27 @@
       </div>
       <div>
         <h2 class="pied__titre">Contact</h2>
-        <p><a href="tel:+33199002110">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a><br>Dépannage&nbsp;: <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a><br><a href="mailto:contact@calibre-electricite.example">contact@calibre-electricite.example</a></p>
-        <p>Lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h<br>Samedi, 9&nbsp;h&nbsp;–&nbsp;12&nbsp;h</p>
+        <ul class="pied__liste">
+          <li><a href="tel:+33199002110">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a></li>
+          <li>Dépannage&nbsp;: <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a></li>
+          <li><a href="mailto:contact@calibre-electricite.example">contact@calibre-electricite.example</a></li>
+        </ul>
+        <p class="pied__horaires">Lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h<br>Samedi, 9&nbsp;h&nbsp;–&nbsp;12&nbsp;h</p>
       </div>
       <div>
         <h2 class="pied__titre">Communes desservies</h2>
         <p>Montlignon, Saint-Prix, Eaubonne, Ermont, Andilly, Margency, Montmorency, Soisy-sous-Montmorency, Saint-Leu-la-Forêt, Domont, Taverny, Bouffémont.</p>
       </div>
       <div>
-        <h2 class="pied__titre">Informations</h2>
-        <p><a href="#mentions">Mentions légales</a><br><a href="#confidentialite">Confidentialité</a></p>
+        <h2 class="pied__titre">Plan du site</h2>
+        <ul class="pied__liste">
+          <li><a href="#prestations">Prestations</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#devis">Demander un devis</a></li>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+        </ul>
       </div>
     </div>
 

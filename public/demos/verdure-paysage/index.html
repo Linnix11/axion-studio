@@ -9,15 +9,15 @@
   <meta name="theme-color" content="#2f6b3a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
-  <script defer src="main.js?v=20261209"></script>
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
+  <script defer src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
-    <p class="demo-flag"><span>Démo · entreprise fictive</span><a class="demo-flag__quitter" href="/realisations">Quitter la démo</a></p>
+    <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-flag__quitter" href="/realisations">Quitter la démo</a></p>
     <div class="wrap top__in">
       <a class="top__brand" href="#accueil"><svg class="top__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V11M12 11C12 6 8 3 3 3c0 5 3 8 9 8Zm0 0c0-4 3-7 9-7 0 5-4 8-9 7Z"/></svg>Verdure <span>Paysage</span></a>
       <nav class="top__nav" id="menu" aria-label="Navigation principale">
@@ -37,7 +37,7 @@
     <section class="hero" id="accueil" aria-labelledby="hero-titre">
       <div class="wrap hero__grid">
       <div class="hero__texte">
-        <p class="eyebrow">Paysagiste · création et entretien</p>
+        <p class="eyebrow">Paysagiste à Montmorency · création et entretien</p>
         <h1 id="hero-titre">Un jardin qui vous ressemble, entretenu toute l’année.</h1>
         <p class="hero__intro">Verdure Paysage dessine et plante des jardins à Montmorency et dans toute la vallée, puis revient les entretenir saison après saison&nbsp;: taille, tonte, haies, terrasses et clôtures en bois.</p>
         <div class="hero__actions">
@@ -241,16 +241,17 @@
           <p class="nojs">Le formulaire a besoin de JavaScript&nbsp;: appelez-nous ou écrivez à <a href="mailto:contact@verdure-paysage.example">contact@verdure-paysage.example</a>.</p>
         </div>
         <form class="form" id="devis-form" novalidate>
-          <fieldset class="champ champ--large">
-            <legend>Votre projet</legend>
+          <p class="form__requis">Les champs marqués d’un astérisque (<span class="requis">*</span>) sont obligatoires.</p>
+          <fieldset class="champ champ--large" data-erreur="Choisissez « Création » ou « Entretien ».">
+            <legend>Votre projet <span class="requis" aria-hidden="true">*</span></legend>
             <div class="choix">
               <label><input type="radio" name="type" value="creation" required> Création</label>
               <label><input type="radio" name="type" value="entretien"> Entretien</label>
             </div>
           </fieldset>
           <div class="champ">
-            <label for="f-surface">Surface approximative</label>
-            <select id="f-surface" name="surface" required>
+            <label for="f-surface">Surface approximative <span class="requis" aria-hidden="true">*</span></label>
+            <select id="f-surface" name="surface" required data-erreur="Choisissez une surface dans la liste (ou « Je ne sais pas »).">
               <option value="">Choisir</option>
               <option>Moins de 100&nbsp;m²</option>
               <option>100 à 500&nbsp;m²</option>
@@ -260,12 +261,12 @@
             </select>
           </div>
           <div class="champ">
-            <label for="f-cp">Code postal</label>
-            <input id="f-cp" name="cp" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required>
+            <label for="f-cp">Code postal <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-cp" name="cp" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required data-erreur="Indiquez le code postal du jardin." data-erreur-format="Le code postal compte 5 chiffres, par exemple 95160.">
           </div>
           <div class="champ champ--large">
-            <label for="f-desc">Description</label>
-            <textarea id="f-desc" name="description" rows="4" required placeholder="Ex.&nbsp;: pelouse à refaire, haie de 20 m à tailler deux fois par an…"></textarea>
+            <label for="f-desc">Description <span class="requis" aria-hidden="true">*</span></label>
+            <textarea id="f-desc" name="description" rows="4" required data-erreur="Décrivez en une ou deux phrases ce qu’il faut faire au jardin." placeholder="Ex.&nbsp;: pelouse à refaire, haie de 20 m à tailler deux fois par an…"></textarea>
           </div>
           <div class="champ champ--large">
             <label for="f-photos">Photos (facultatif)</label>
@@ -273,20 +274,25 @@
             <p class="champ__aide" id="f-photos-info">Une vue d’ensemble du jardin, puis les zones à traiter.</p>
           </div>
           <div class="champ champ--large">
-            <label for="f-nom">Nom</label>
-            <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+            <label for="f-nom">Nom <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" required data-erreur="Indiquez votre nom pour que nous sachions qui rappeler.">
           </div>
           <div class="champ">
-            <label for="f-email">E-mail</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <label for="f-email">E-mail <span class="requis" aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required data-erreur="Indiquez votre e-mail pour recevoir le devis." data-erreur-format="Cette adresse semble incomplète : vérifiez le @ et la fin, par exemple nom@exemple.fr.">
           </div>
           <div class="champ">
             <label for="f-tel">Téléphone (facultatif)</label>
-            <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+            <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" data-tel data-erreur-format="Numéro incomplet : 10 chiffres, par exemple 06 12 34 56 78, ou laissez vide.">
           </div>
+          <p class="form__erreur" id="form-erreur" hidden></p>
           <button class="btn form__btn" type="submit" disabled>Envoyer la demande</button>
           <p class="form__rgpd">Vos informations servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni cédées ni revendues. Voir notre <a href="#confidentialite">politique de confidentialité</a>.</p>
-          <div class="form__statut" role="status" aria-live="polite"></div>
+          <div class="form__statut" id="form-ok" role="status" tabindex="-1"></div>
+          <template id="form-ok-modele">
+            <p><strong>Merci, votre demande est bien arrivée.</strong> Nous vous rappelons sous 24&nbsp;h ouvrées pour fixer une visite.</p>
+            <p class="form__demo">Démo&nbsp;: rien n’a été envoyé.</p>
+          </template>
         </form>
       </div>
     </section>
@@ -301,7 +307,7 @@
         </div>
         <div>
           <h2 class="pied__titre">Contact</h2>
-          <p><a href="tel:+33199007680">01&nbsp;99&nbsp;00&nbsp;76&nbsp;80</a><br><a href="tel:+33639987680">06&nbsp;39&nbsp;98&nbsp;76&nbsp;80</a><br><a href="mailto:contact@verdure-paysage.example">contact@verdure-paysage.example</a></p>
+          <p class="pied__contact"><a href="tel:+33199007680">01&nbsp;99&nbsp;00&nbsp;76&nbsp;80</a><br><a href="tel:+33639987680">06&nbsp;39&nbsp;98&nbsp;76&nbsp;80</a><br><a href="mailto:contact@verdure-paysage.example">contact@verdure-paysage.example</a></p>
         </div>
         <div>
           <h2 class="pied__titre">Horaires</h2>
@@ -325,7 +331,18 @@
         </section>
       </div>
 
-      <p class="pied__bas"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+      <nav class="pied__bas" aria-label="Plan du site">
+        <ul class="pied__liens">
+          <li><a href="#creation">Création</a></li>
+          <li><a href="#entretien">Entretien</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#questions">Questions</a></li>
+          <li><a href="#devis">Demander un devis</a></li>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+        </ul>
+      </nav>
       <p class="pied__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
     </div>
   </footer>

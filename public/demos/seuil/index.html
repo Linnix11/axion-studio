@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,19 +11,20 @@
   <script>
     (function () {
       var d = document.documentElement;
+      d.classList.remove('no-js');
       d.classList.add('js');
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
     })();
   </script>
   <link rel="preload" href="atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../_lib/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261209">
-  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209">
+  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="../_lib/fin-demo.css?v=20261209b">
   <script src="../_lib/gsap.min.js" defer></script>
   <script src="../_lib/ScrollTrigger.min.js" defer></script>
   <script src="../_lib/SplitText.min.js" defer></script>
   <script src="../_lib/lenis.min.js" defer></script>
-  <script type="module" src="main.js?v=20261209"></script>
+  <script type="module" src="main.js?v=20261209b"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -33,7 +34,7 @@
       <svg viewBox="0 0 28 32" width="22" height="25" aria-hidden="true"><path d="M3 31V13a11 11 0 0 1 22 0v18" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M0 31h28" stroke="currentColor" stroke-width="2.4"/></svg>
       <span>Seuil</span>
     </a>
-    <p class="demo-flag">Démo · entreprise fictive<a class="demo-sortie" href="/realisations">Quitter la démo</a></p>
+    <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-sortie" href="/realisations">Quitter la démo</a></p>
     <nav aria-label="Navigation principale">
       <ul class="top__nav" id="menu">
         <li><a href="#approche">Approche</a></li>
@@ -45,7 +46,7 @@
       </ul>
     </nav>
     <a class="top__call" href="tel:+33199002930" aria-label="Appeler l’agence au 01 99 00 29 30">
-      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
       <span>Appeler</span>
     </a>
     <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu">
@@ -69,6 +70,10 @@
           <span class="hw hw--3"><span class="hw__in">seuil</span></span>
         </h1>
         <p class="hero__lede">Longères, maisons de maître, anciens ateliers&nbsp;: nous accompagnons peu de biens à la fois, et chacun jusqu’au bout.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#demande">Demander une visite</a>
+          <a class="btn btn--ghost" href="#biens">Voir les biens à vendre</a>
+        </div>
       </div>
       <p class="hero__scroll" aria-hidden="true"><span>Défiler</span><i></i></p>
     </section>
@@ -275,6 +280,7 @@
         <p class="ask__tel">Ou appelez l’agence au <a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a>, du mardi au samedi.</p>
       </div>
       <form class="form" id="form" novalidate>
+        <p class="form__requis"><span aria-hidden="true">*</span> Champ obligatoire</p>
         <fieldset class="field field--choice">
           <legend>Je souhaite</legend>
           <label class="pill"><input type="radio" name="motif" value="visiter" checked> <span>visiter un bien</span></label>
@@ -300,22 +306,22 @@
         </fieldset>
 
         <div class="field field--estim">
-          <label for="adresse">Adresse ou commune de votre maison <span class="hint">(pour une estimation)</span></label>
+          <label for="adresse">Adresse ou commune de votre maison <span class="req" aria-hidden="true">*</span> <span class="hint">(pour une estimation)</span></label>
           <input id="adresse" name="adresse" type="text" autocomplete="street-address">
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="nom">Nom</label>
+            <label for="nom">Nom <span class="req" aria-hidden="true">*</span></label>
             <input id="nom" name="nom" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="tel">Téléphone</label>
+            <label for="tel">Téléphone <span class="req" aria-hidden="true">*</span></label>
             <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required>
           </div>
         </div>
         <div class="field">
-          <label for="email">E-mail</label>
+          <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
           <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
@@ -357,8 +363,18 @@
       </div>
       <div>
         <p class="foot__titre">Contact</p>
-        <p><a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a><br><a href="mailto:contact@seuil.example">contact@seuil.example</a></p>
+        <p class="foot__contact"><a href="tel:+33199002930">01&nbsp;99&nbsp;00&nbsp;29&nbsp;30</a><br><a href="mailto:contact@seuil.example">contact@seuil.example</a></p>
       </div>
+      <nav aria-label="Plan du site">
+        <p class="foot__titre">Navigation</p>
+        <ul class="foot__nav">
+          <li><a href="#approche">L’approche</a></li>
+          <li><a href="#biens">Les biens à vendre</a></li>
+          <li><a href="#vendre">Vendre avec Seuil</a></li>
+          <li><a href="#honoraires">Honoraires</a></li>
+          <li><a href="#demande">Visite ou estimation</a></li>
+        </ul>
+      </nav>
       <div>
         <p class="foot__titre">Horaires</p>
         <p>Du mardi au samedi<br>9&nbsp;h&nbsp;30 – 12&nbsp;h&nbsp;30 et 14&nbsp;h – 19&nbsp;h</p>
@@ -366,11 +382,18 @@
       <div>
         <p class="foot__titre">Secteur</p>
         <p>Soisy-sous-Montmorency, Montmorency, Andilly, Saint-Prix, Montlignon, Eaubonne, Chauvry, L’Isle-Adam et la vallée de l’Oise</p>
-        <p><a href="#mentions">Mentions légales</a> · <a href="#honoraires">Honoraires</a> · <a href="#confidentialite">Confidentialité</a></p>
+        <p class="foot__liens"><a href="#mentions">Mentions légales</a> · <a href="#honoraires">Honoraires</a> · <a href="#confidentialite">Confidentialité</a></p>
       </div>
     </div>
     <p class="foot__demo">Site de démonstration réalisé par <a href="/realisations">Axion Studio</a>, entreprise fictive. Images d’illustration.</p>
   </footer>
+  <div class="barre">
+    <a class="barre__tel" href="tel:+33199002930" aria-label="Appeler l’agence au 01 99 00 29 30">
+      <svg class="ico-tel" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span>Appeler</span>
+    </a>
+    <a class="barre__cta" href="#demande">Visite ou estimation</a>
+  </div>
   <a class="fin-demo" href="/realisations">&larr; Mettre fin à la démo</a>
 </body>
 </html>

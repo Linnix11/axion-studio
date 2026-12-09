@@ -6,11 +6,17 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 // État partagé entre le défilement et la scène 3D (chargée plus tard).
 const sceneState = { progress: 0, velocity: 0 };
+const header = document.querySelector('.site-header');
+let lenis = null;
 
-setupMenu();
+trackHeader();
+const menu = setupMenu();
+setupAnchors();
+setupCurrent();
 setupForm();
 
-if (!reduceMotion && gsap && ScrollTrigger && SplitText) init();
+// Les animations ne démarrent que si GSAP est là et l'onglet dessine : sinon tout reste affiché.
+if (!reduceMotion && gsap && ScrollTrigger && SplitText) whenCanAnimate(init);
 else root.classList.remove('motion');
 
 // 3D : seulement sur grand écran, après le premier affichage.
@@ -24,22 +30,87 @@ function afterLoad(cb) {
   else window.addEventListener('load', idle, { once: true });
 }
 
+// N'appelle cb qu'une fois que le navigateur dessine vraiment des images (onglet au premier plan) :
+// tant que ce n'est pas le cas, rien n'est caché ni animé et la page reste entièrement lisible.
+function whenCanAnimate(cb) {
+  requestAnimationFrame(() => requestAnimationFrame(cb));
+}
+
+/* ---------------- En-tête : sa hauteur sert aux ancres (scroll-margin-top) ---------------- */
+function trackHeader() {
+  if (!header) return;
+  const set = () => root.style.setProperty('--hdr', `${header.offsetHeight}px`);
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(header);
+}
+
 /* ---------------- Menu mobile ---------------- */
 function setupMenu() {
-  const header = document.querySelector('.site-header');
   const btn = document.querySelector('.hdr-menu');
   const list = document.getElementById('menu');
-  if (!header || !btn || !list) return;
-  const set = (open) => {
+  if (!header || !btn || !list) return null;
+  const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+  const set = (open, refocus = false) => {
+    if (open === isOpen()) return;
     btn.setAttribute('aria-expanded', String(open));
     header.classList.toggle('is-open', open);
+    root.classList.toggle('menu-ouvert', open); // la page ne défile pas derrière
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+    if (open) list.querySelector('a')?.focus();
+    else if (refocus) btn.focus();
   };
-  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  btn.addEventListener('click', () => set(!isOpen(), true));
   list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
+  document.addEventListener('click', (e) => { if (isOpen() && !header.contains(e.target)) set(false); });
+  header.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) set(false); });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', () => set(false));
+  return { close: () => set(false) };
+}
+
+/* ---------------- Ancres : défilement (doux sauf mouvement réduit) puis focus ---------------- */
+function setupAnchors() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (menu) menu.close();
+    // Section épinglée par GSAP : on vise le début de son espace d'épinglage, pas sa position du moment.
+    const box = target.parentElement && target.parentElement.classList.contains('pin-spacer') ? target.parentElement : target;
+    const y = Math.max(0, box.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0));
+    if (lenis) lenis.scrollTo(y, { duration: 1 });
+    else window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+    const focusable = target.matches('main, h1, h2') ? target : (target.querySelector('h1, h2') || target);
+    if (!focusable.hasAttribute('tabindex')) focusable.setAttribute('tabindex', '-1');
+    focusable.focus({ preventScroll: true });
   });
-  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+}
+
+/* ---------------- Lien de la section en cours mis en évidence ---------------- */
+function setupCurrent() {
+  const list = document.getElementById('menu');
+  if (!list) return;
+  const pairs = [...list.querySelectorAll('a[href^="#"]')]
+    .map((a) => [document.getElementById(a.hash.slice(1)), a])
+    .filter(([section]) => section);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    let current = null;
+    for (const [section, a] of pairs) if (section.getBoundingClientRect().top <= line) current = a;
+    for (const [, a] of pairs) {
+      if (a === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 }
 
 /* ---------------- Formulaire (démo : rien n'est envoyé) ---------------- */
@@ -47,41 +118,94 @@ function setupForm() {
   const form = document.querySelector('.devis-form');
   const status = document.getElementById('devis-statut');
   if (!form || !status) return;
-  const labels = { type: 'le type de projet', nom: 'votre nom', commune: 'votre commune', tel: 'votre téléphone', email: 'votre e-mail' };
-  form.addEventListener('input', (e) => {
-    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
-  });
+  const { type, nom, commune, tel, email } = form.elements;
+  const btn = form.querySelector('button[type="submit"]');
+
+  // Chaque règle renvoie un message (la cause et comment corriger) ou une chaîne vide.
+  const rules = new Map([
+    [type, () => (type.value ? '' : 'Type de projet manquant : choisissez-en un dans la liste, ou « Autre ».')],
+    [nom, () => (nom.value.trim() ? '' : 'Nom manquant : indiquez votre nom pour que Mathis sache qui rappeler.')],
+    [commune, () => (commune.value.trim() ? '' : 'Commune manquante : indiquez où se trouve le meuble ou le chantier.')],
+    [tel, () => {
+      const n = tel.value.replace(/\D/g, '').length;
+      if (!n) return 'Téléphone manquant : indiquez un numéro où Mathis peut vous rappeler.';
+      return n >= 10 ? '' : 'Numéro incomplet : saisissez les 10 chiffres du numéro (les espaces sont acceptés).';
+    }],
+    [email, () => {
+      if (!email.value.trim()) return 'E-mail manquant : indiquez une adresse pour recevoir le devis.';
+      return email.validity.valid ? '' : 'Adresse e-mail incomplète : vérifiez le « @ » et la fin de l’adresse (par exemple .fr).';
+    }],
+  ]);
+  const errors = new Map();
+  for (const field of rules.keys()) {
+    const p = document.createElement('p');
+    p.className = 'field-err';
+    p.id = `${field.id}-erreur`;
+    p.hidden = true;
+    field.closest('.field').append(p);
+    field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' '));
+    errors.set(field, p);
+  }
+  const show = (field, msg) => {
+    const p = errors.get(field);
+    p.textContent = msg;
+    p.hidden = !msg;
+    if (msg) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !msg;
+  };
+  const check = (field) => show(field, rules.get(field)());
+
+  for (const field of rules.keys()) {
+    const choix = field.tagName === 'SELECT';
+    // Contrôle à la sortie du champ (ou au choix dans la liste), pas à chaque touche.
+    field.addEventListener(choix ? 'change' : 'blur', () => {
+      if (choix || field.value.trim() || field.getAttribute('aria-invalid') === 'true') check(field);
+    });
+    // Une erreur corrigée disparaît dès que le champ redevient valide.
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true' && !rules.get(field)()) show(field, '');
+    });
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const invalid = [];
-    for (const name of Object.keys(labels)) {
-      const field = form.elements[name];
-      let ok = field.checkValidity() && field.value.trim() !== '';
-      if (name === 'tel') ok = ok && field.value.replace(/\D/g, '').length >= 10;
-      if (ok) field.removeAttribute('aria-invalid');
-      else { field.setAttribute('aria-invalid', 'true'); invalid.push(field); }
-    }
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    const invalid = [...rules.keys()].filter((field) => !check(field));
     status.textContent = '';
     status.classList.add('is-visible');
     status.classList.toggle('is-error', invalid.length > 0);
     if (invalid.length) {
       const p = document.createElement('p');
-      p.textContent = `À compléter ou corriger\u00a0: ${invalid.map((f) => labels[f.name]).join(', ')}.`;
+      p.textContent = invalid.length > 1
+        ? `${invalid.length} champs sont à compléter ou à corriger : le détail est indiqué sous chacun.`
+        : 'Un champ est à compléter ou à corriger : le détail est indiqué dessous.';
       status.append(p);
       invalid[0].focus();
       return;
     }
-    const p1 = document.createElement('p');
-    const strong = document.createElement('strong');
-    strong.textContent = `Merci ${form.elements.nom.value.trim()}, votre demande est bien arrivée à l’atelier.`;
-    p1.append(strong);
-    const p2 = document.createElement('p');
-    p2.textContent = 'Mathis vous rappelle sous 48 h ouvrées pour en parler et fixer la visite.';
-    const p3 = document.createElement('p');
-    p3.textContent = 'Démo\u00a0: rien n’a été envoyé.';
-    status.append(p1, p2, p3);
-    status.focus({ preventScroll: true });
-    status.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    status.classList.remove('is-visible');
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Envoi…';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = label;
+      const p1 = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = `Merci ${nom.value.trim()}, votre demande est bien arrivée à l’atelier.`;
+      p1.append(strong);
+      const p2 = document.createElement('p');
+      p2.textContent = 'Mathis vous rappelle sous 48 h ouvrées pour en parler et fixer la visite.';
+      const p3 = document.createElement('p');
+      p3.textContent = 'Ceci est une démonstration : rien n’a été envoyé ni enregistré.';
+      status.append(p1, p2, p3);
+      status.classList.add('is-visible');
+      status.focus({ preventScroll: true });
+      status.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }, 600);
   });
 }
 
@@ -91,7 +215,6 @@ function init() {
   root.classList.add('ready');
 
   // Défilement fluide discret, seulement à la souris (pas au doigt).
-  let lenis = null;
   const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   if (Lenis && !touch) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.13, syncTouch: false });
@@ -100,25 +223,13 @@ function init() {
     gsap.ticker.lagSmoothing(0);
   }
 
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: id === '#accueil' ? 0 : -80 });
-      else target.scrollIntoView();
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    });
-  });
-
   buildScroll();
 }
 
 /* ---------------- Scènes au défilement ---------------- */
 function buildScroll() {
+  // Les épinglages commencent sous l'en-tête collant.
+  const sousEntete = () => `top ${header ? header.offsetHeight : 0}px`;
   // Progression de la scène 3D (accueil + geste), lue par la scène si elle est chargée.
   ScrollTrigger.create({
     trigger: '.scene',
@@ -192,11 +303,11 @@ function buildScroll() {
       y: (i) => scatter[i % scatter.length][1] * window.innerHeight,
       rotation: (i) => scatter[i % scatter.length][2],
       ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '.hero', start: sousEntete, end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
     });
     gsap.to('.scroll-hint', {
       opacity: 0, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=20%', scrub: true },
+      scrollTrigger: { trigger: '.hero', start: sousEntete, end: '+=20%', scrub: true },
     });
 
     // Méthode : les quatre étapes se succèdent sur une hauteur d'écran.
@@ -205,7 +316,7 @@ function buildScroll() {
     gsap.set(steps.slice(1), { opacity: 0, y: 30 });
     const methodTl = gsap.timeline({
       scrollTrigger: {
-        trigger: '.methode', start: 'top top', end: '+=100%', pin: true, scrub: 0.5, invalidateOnRefresh: true,
+        trigger: '.methode', start: sousEntete, end: '+=100%', pin: true, scrub: 0.5, invalidateOnRefresh: true,
       },
     });
     steps.forEach((step, i) => {
@@ -224,7 +335,7 @@ function buildScroll() {
       x: () => -distance(),
       ease: 'none',
       scrollTrigger: {
-        trigger: '.pieces', start: 'top top', end: () => '+=' + distance(), pin: true, scrub: 0.6, invalidateOnRefresh: true,
+        trigger: '.pieces', start: sousEntete, end: () => '+=' + distance(), pin: true, scrub: 0.6, invalidateOnRefresh: true,
       },
     });
     return () => root.classList.remove('pin-methode', 'pin-pieces');
@@ -428,18 +539,21 @@ async function initScene(canvas) {
     wave = lerp(wave, targetWave, 0.05);
     uniforms.uWave.value = wave;
 
+    place(k1, k2);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  };
+
+  // Accueil : planche à droite, presque à plat. Geste : elle glisse à gauche, sous le texte.
+  function place(k1, k2) {
     const small = isSmall();
-    // Accueil : planche à droite, presque à plat. Geste : elle glisse à gauche, sous le texte.
     plank.rotation.x = lerp(-1.2, -0.42, k1) + k2 * 0.2 + mouse.y * 0.05;
     plank.rotation.y = lerp(0.12, -0.02, k1) + mouse.x * 0.08;
     plank.rotation.z = lerp(0.24, 0.06, k1) - k2 * 0.1;
     plank.position.x = small ? 0 : lerp(2.0, 1.75, k1) - k2 * 3.95;
     plank.position.y = small ? lerp(-1.35, -1.0, k1) + k2 * 0.6 : lerp(-1.05, -0.75, k1) + k2 * 0.65;
     plank.scale.setScalar(small ? 0.62 : 0.82);
-
-    renderer.render(scene, camera);
-    requestAnimationFrame(frame);
-  };
+  }
 
   const update = () => {
     const shouldRun = visible && !document.hidden;
@@ -457,6 +571,7 @@ async function initScene(canvas) {
   }).observe(canvas.parentElement);
   document.addEventListener('visibilitychange', update);
 
+  place(0, 0); // première image déjà à sa place, même si l'animation ne tourne pas encore
   renderer.render(scene, camera);
   update();
 
