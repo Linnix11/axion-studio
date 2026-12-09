@@ -2,25 +2,25 @@
 // File d'envoi espacé des e-mails de prospection (onglet « E-mails » : « Envoyer les e-mails sélectionnés »).
 // Jamais de rafale : chaque passage envoie UN e-mail au plus, et seulement si
 //   - on est un jour ouvré (lundi à vendredi, hors jours fériés français) entre 9 h et 18 h, heure de Paris ;
-//   - l'écart tiré au hasard depuis le dernier envoi est écoulé (Paramètres, « ecart_minutes », 8 par défaut, de 70 % à 130 %,
-//     3 minutes au moins ; n8n passant toutes les 5 minutes, l'écart réel n'est jamais plus court que 5 minutes onglet fermé) ;
-//   - le plafond du jour (Paramètres du CRM, « emails_par_jour », 15 par défaut, 40 au plus) n'est pas atteint ;
+//   - l'écart tiré au hasard depuis le dernier envoi est écoulé (Paramètres, « ecart_minutes », 2 par défaut, de 70 % à 130 %,
+//     1 minute au moins ; n8n passant toutes les 2 minutes, l'écart réel n'est jamais plus court que 2 minutes onglet fermé) ;
+//   - le plafond du jour (Paramètres du CRM, « emails_par_jour », 30 par défaut, 60 au plus) n'est pas atteint ;
 //   - l'heure prévue de l'élément est passée.
 // Juste avant l'envoi, crm_br_envoyer() refait tous ses contrôles (désinscrit, pas intéressé, déjà contacté, « STOP » présent,
 // adresse déjà contactée) : un refus met l'élément en erreur, avec la raison, et le suivant part au passage d'après.
 // Hostinger refuse 3 fois de suite (clé refusée, accès refusé, trop d'envois, panne) : la file se met en pause.
-// Passages : n8n.php, action « envoi-file » (workflow n8n 4, toutes les 5 minutes), et l'onglet E-mails tant qu'il est ouvert (secours).
+// Passages : n8n.php, action « envoi-file » (workflow n8n 4, toutes les 2 minutes), et l'onglet E-mails tant qu'il est ouvert (secours).
 // Envoi automatique (Paramètres, « envoi_auto », non par défaut) : chaque passage met d'abord en file les e-mails prêts, avec les mêmes
 // contrôles que la mise en file à la main, sans dépasser ce que le plafond permet d'envoyer dans les 2 jours ouvrés à venir (crm_ef_auto).
 // Contrat : docs/crm-admin.md. Tests : scripts/test-crm-envoi-file.py.
 require_once __DIR__ . '/_crm_brouillons.php';
 
-const CRM_EF_PAR_JOUR = 15;            // plafond par défaut (montée progressive : 15 par jour les deux premières semaines)
-const CRM_EF_PAR_JOUR_MAX = 40;
-const CRM_EF_ECART_MIN = 180;          // secondes entre deux envois : jamais moins de 3 minutes (voir crm_ef_ecart_moyen)
-const CRM_EF_ECART_DEFAUT = 8;         // écart moyen réglé par défaut, en minutes (Paramètres, « ecart_minutes », 3 à 60)
+const CRM_EF_PAR_JOUR = 30;            // plafond par défaut
+const CRM_EF_PAR_JOUR_MAX = 60;
+const CRM_EF_ECART_MIN = 60;           // secondes entre deux envois : jamais moins d'une minute (voir crm_ef_ecart_moyen)
+const CRM_EF_ECART_DEFAUT = 2;         // écart moyen réglé par défaut, en minutes (Paramètres, « ecart_minutes », 1 à 60)
 const CRM_EF_ECART_MAX = 60;
-const CRM_EF_N8N_MINUTES = 5;          // n8n passe toutes les 5 minutes : onglet fermé, jamais plus d'un e-mail toutes les 5 minutes
+const CRM_EF_N8N_MINUTES = 2;          // n8n passe toutes les 2 minutes : onglet fermé, jamais plus d'un e-mail toutes les 2 minutes
 const CRM_EF_AUTO_JOURS = 2;           // envoi automatique : pas plus en file que ce que le plafond permet d'envoyer en 2 jours ouvrés
 const CRM_EF_AUTO_MAX = 2000;          // prospects examinés au plus par passage de l'envoi automatique
 const CRM_EF_AUTO_COUPE = 'Envoi automatique coupé : pas parti.';
@@ -254,7 +254,7 @@ function crm_ef_noter_envoi(int $entreprise_id, string $email, string $objet, st
 
 /**
  * Heures prévues des e-mails en attente (dans l'ordre de mise en file), puis de $en_plus e-mails ajoutés à la suite :
- * [id ou null => horodatage]. Premier envoi au plus tôt maintenant (ou à l'écart permis), puis à l'écart moyen (5 minutes au moins),
+ * [id ou null => horodatage]. Premier envoi au plus tôt maintenant (ou à l'écart permis), puis à l'écart moyen (2 minutes au moins),
  * dans les heures d'envoi, sans dépasser le plafond de chaque jour.
  */
 function crm_ef_plan(int $en_plus = 0): array {
@@ -263,7 +263,7 @@ function crm_ef_plan(int $en_plus = 0): array {
   $ids = crm_db()->query("SELECT id FROM crm_envois_file WHERE statut = 'en_attente' ORDER BY id")->fetchAll(PDO::FETCH_COLUMN);
   $ids = array_merge(array_map('intval', $ids), array_fill(0, max(0, $en_plus), null));
   $t = max($maintenant, crm_ef_prochain_permis());
-  $parJour = []; $plan = []; $ecart = max(crm_ef_ecart_moyen(), CRM_EF_N8N_MINUTES * 60);   // onglet fermé, n8n passe toutes les 5 minutes
+  $parJour = []; $plan = []; $ecart = max(crm_ef_ecart_moyen(), CRM_EF_N8N_MINUTES * 60);   // onglet fermé, n8n passe toutes les 2 minutes
   foreach ($ids as $id) {
     for ($n = 0; $n < 400; $n++) {
       $t = crm_ef_creneau($t);
@@ -334,7 +334,7 @@ function crm_ef_mettre_en_file(array $corps): array {
   $n = count($acceptes);
   $resume = $n === 0 ? 'Aucun e-mail ne peut être mis en file.'
     : ($n === 1 ? '1 e-mail, qui partira ' . crm_ef_quand($debut, $maintenant) . '.'
-    : "$n e-mails, un toutes les " . crm_ef_ecart_minutes() . " minutes environ, $parJour par jour au plus, du lundi au vendredi de 9 h à 18 h : "
+    : "$n e-mails, un " . (crm_ef_ecart_minutes() === 1 ? "par minute" : "toutes les " . crm_ef_ecart_minutes() . " minutes") . " environ, $parJour par jour au plus, du lundi au vendredi de 9 h à 18 h : "
       . 'le premier partira ' . crm_ef_quand($debut, $maintenant) . ', les derniers '
       . (crm_ef_jour($fin)[0] === crm_ef_jour($maintenant)[0] ? crm_ef_quand($fin, $maintenant) : crm_ef_jour_texte($fin, $maintenant)) . '.'
       . crm_ef_note_n8n());
@@ -365,7 +365,7 @@ function crm_ef_reprendre(): array {
   return ['ok' => true];
 }
 
-/** Phrase ajoutée quand l'écart réglé est plus court que le passage de n8n (5 minutes). */
+/** Phrase ajoutée quand l'écart réglé est plus court que le passage de n8n (2 minutes). */
 function crm_ef_note_n8n(): string {
   return crm_ef_ecart_minutes() < CRM_EF_N8N_MINUTES ? ' Avec n8n, un e-mail toutes les ' . CRM_EF_N8N_MINUTES . ' minutes au plus vite.' : '';
 }
@@ -523,7 +523,7 @@ function crm_ef_vue(): array {
 const CRM_EF_CODES = [0 => 'Hostinger injoignable', 401 => 'clé d’API refusée', 403 => 'accès à la boîte refusé', 429 => 'trop d’envois en peu de temps'];
 
 /**
- * Un passage de la file (n8n toutes les 5 minutes, ou l'onglet E-mails ouvert). N'envoie rien si ce n'est pas l'heure.
+ * Un passage de la file (n8n toutes les 2 minutes, ou l'onglet E-mails ouvert). N'envoie rien si ce n'est pas l'heure.
  * Commence par l'envoi automatique (crm_ef_auto). Renvoie { etat, message, envoye, auto: { mis_en_file, annules }, … } ;
  * etat : pause | vide | hors_horaires | plafond | attente | envoye | erreur | hostinger.
  */

@@ -154,17 +154,17 @@ try:
     ID = {nom: i for nom, i in sql('SELECT nom, id FROM crm_entreprises')}
 
     # Plafond réglable dans les Paramètres
-    s, r = crm('PUT', '/parametres', {'emails_par_jour': '41'})
-    check('plafond au-delà de 40 refusé', s == 422 and 'emails_par_jour' in r.get('fields', {}), (s, r))
+    s, r = crm('PUT', '/parametres', {'emails_par_jour': '61'})
+    check('plafond au-delà de 60 refusé', s == 422 and 'emails_par_jour' in r.get('fields', {}), (s, r))
     s, r = crm('GET', '/parametres')
-    check('plafond par défaut : 15', r.get('emails_par_jour') == '15', r.get('emails_par_jour'))
+    check('plafond par défaut : 30', r.get('emails_par_jour') == '30', r.get('emails_par_jour'))
     s, r = crm('PUT', '/parametres', {'emails_par_jour': '3'})
     check('plafond réglé à 3', s == 200 and r.get('emails_par_jour') == '3', (s, r))
 
-    # Écart réglable dans les Paramètres : 8 minutes par défaut, de 3 à 60
+    # Écart réglable dans les Paramètres : 2 minutes par défaut, de 1 à 60
     s, r = crm('GET', '/parametres')
-    check('écart par défaut : 8 minutes ; envoi automatique : non', r.get('ecart_minutes') == '8' and r.get('envoi_auto') == 'non', r)
-    for mauvais in ['2', '61', 'huit', '']:
+    check('écart par défaut : 2 minutes ; envoi automatique : non', r.get('ecart_minutes') == '2' and r.get('envoi_auto') == 'non', r)
+    for mauvais in ['0', '61', 'huit', '']:
         s, r = crm('PUT', '/parametres', {'ecart_minutes': mauvais})
         check(f'écart « {mauvais} » refusé', s == 422 and 'ecart_minutes' in r.get('fields', {}), (s, r))
     s, r = crm('PUT', '/parametres', {'envoi_auto': 'peut-être'})
@@ -433,21 +433,21 @@ try:
     nb_cible = lambda: sql("SELECT COUNT(*) FROM crm_envois_file WHERE entreprise_id = ? AND statut = 'en_attente'", (cible['entreprise_id'],))[0][0]
     check('e-mail annulé par vous : pas remis en file tout seul', r.get('auto', {}).get('mis_en_file') == 0 and nb_cible() == 0, r)
 
-    # Écart court : jamais moins de 3 minutes, et l'onglet dit que n8n ne va pas plus vite que 5 minutes
-    crm('PUT', '/parametres', {'ecart_minutes': '3'})
+    # Écart court : jamais moins d'une minute, et l'onglet dit que n8n ne va pas plus vite que 2 minutes
+    crm('PUT', '/parametres', {'ecart_minutes': '1'})
     avancer(700)
     e, n, r = passage()
-    check('écart 3 minutes : un envoi', e == 'envoye' and n == 1, r)
-    avancer(179)
+    check('écart 1 minute : un envoi', e == 'envoye' and n == 1, r)
+    avancer(59)
     e, n, r = passage()
-    check('2 min 59 plus tard : rien (3 minutes au moins)', e == 'attente' and n == 0, r)
-    avancer(56)
+    check('59 s plus tard : rien (1 minute au moins)', e == 'attente' and n == 0, r)
+    avancer(20)
     e, n, r = passage()
-    check('3 min 55 plus tard : le suivant part', e == 'envoye' and n == 1, r)
+    check('1 min 19 plus tard : le suivant part', e == 'envoye' and n == 1, r)
     s, v = crm('GET', '/envoi-file')
     prevus = [x['prevu_le'] for x in v['en_attente'] if x['statut'] == 'en_attente']
-    check('vue : écart 3, heures prévues espacées de 5 minutes (passage de n8n)', v.get('ecart_minutes') == 3 and v.get('n8n_minutes') == 5
-          and all(b - a >= 300 for a, b in zip(prevus, prevus[1:])), (v.get('ecart_minutes'), prevus[:4]))
+    check('vue : écart 1, heures prévues espacées de 2 minutes (passage de n8n)', v.get('ecart_minutes') == 1 and v.get('n8n_minutes') == 2
+          and all(b - a >= 120 for a, b in zip(prevus, prevus[1:])), (v.get('ecart_minutes'), prevus[:4]))
 
     # Coupure dans les Paramètres : plus aucune nouvelle mise en file ; ceux qu'il avait mis et pas partis sont retirés
     crm('PUT', '/parametres', {'envoi_auto': 'non', 'ecart_minutes': '8'})
@@ -471,9 +471,9 @@ try:
           and crm('GET', '/parametres')[1].get('envoi_auto') == 'non' and sql("SELECT COUNT(*) FROM crm_envois_file WHERE origine = 'auto' AND statut = 'en_attente'")[0][0] == 0, (s, r))
     s, r = req(f"{B}/crm.php?p=/envoi-file/auto/couper", {}, headers={'X-Requested-With': ''})
     check('« Couper » sans l\'en-tête de l\'administration : 403', s == 403, (s, r))
-    crm('PUT', '/parametres', {'ecart_minutes': '4'})
+    crm('PUT', '/parametres', {'ecart_minutes': '1'})
     s, r = crm('POST', '/envoi-file', {'ids': [ID['Auto 11'], ID['Auto 12']], 'simuler': True})
-    check('écart sous 5 minutes : le résumé le dit', r.get('resume', '').endswith('Avec n8n, un e-mail toutes les 5 minutes au plus vite.') and 'un toutes les 4 minutes' in r.get('resume', ''), r.get('resume'))
+    check('écart sous 2 minutes : le résumé le dit', r.get('resume', '').endswith('Avec n8n, un e-mail toutes les 2 minutes au plus vite.') and 'un par minute' in r.get('resume', ''), r.get('resume'))
     check('aucune erreur PHP', 'Fatal' not in open(os.path.join(T, 'php.log')).read() and 'Warning' not in open(os.path.join(T, 'php.log')).read(),
           open(os.path.join(T, 'php.log')).read()[-500:])
 finally:

@@ -24,8 +24,8 @@ const CRM_V_PARAMETRES_DEFAUT = [
   'webhook_n8n' => '',
   'email_alertes' => 'contact@axionstudio.fr',
   'resume_quotidien' => 'oui',
-  'emails_par_jour' => '15',   // file d'envoi des e-mails de prospection (_crm_envoi_file.php) : plafond par jour, 40 au plus
-  'ecart_minutes' => '8',      // écart moyen entre deux e-mails de la file, 3 à 60 minutes (tiré entre 70 % et 130 %)
+  'emails_par_jour' => '30',   // file d'envoi des e-mails de prospection (_crm_envoi_file.php) : plafond par jour, 60 au plus
+  'ecart_minutes' => '2',      // écart moyen entre deux e-mails de la file, 1 à 60 minutes (tiré entre 70 % et 130 %)
   'envoi_auto' => 'non',       // oui : les e-mails prêts entrent seuls dans la file, sans relecture
 ];
 const CRM_V_OBLIGATOIRES = ['nom_entreprise' => 'Nom de l\'entreprise', 'dirigeant' => 'Nom du dirigeant', 'adresse' => 'Adresse', 'siret' => 'SIRET'];
@@ -40,6 +40,13 @@ function crm_v_init(): void {
   if ($fait) return;
   $ins = crm_db()->prepare('INSERT OR IGNORE INTO crm_parametres (cle, valeur) VALUES (?, ?)');
   foreach (CRM_V_PARAMETRES_DEFAUT as $cle => $valeur) $ins->execute([$cle, $valeur]);
+  // Décembre 2026 : envoi resserré. Les anciennes valeurs par défaut (8 minutes, 15 par jour) passent une seule fois aux nouvelles ;
+  // une valeur choisie par Arthur (autre que l'ancien défaut) n'est pas touchée.
+  $pdo = crm_db();
+  if ($pdo->exec("INSERT OR IGNORE INTO crm_parametres (cle, valeur) VALUES ('_rythme_resserre', 'oui')") > 0) {
+    $pdo->exec("UPDATE crm_parametres SET valeur = '2' WHERE cle = 'ecart_minutes' AND valeur = '8'");
+    $pdo->exec("UPDATE crm_parametres SET valeur = '30' WHERE cle = 'emails_par_jour' AND valeur = '15'");
+  }
   $fait = true;
 }
 
@@ -238,10 +245,10 @@ function crm_ventes_routes(): void {
         if (!preg_match('/^\d+$/', $valeur) || (int) $valeur > 60) { $champs[$cle] = 'Nombre de jours entre 0 et 60 (plafond légal)'; continue; }
         $valeur = (string) (int) $valeur;
       } elseif ($cle === 'emails_par_jour') {
-        if (!preg_match('/^\d+$/', $valeur) || (int) $valeur < 1 || (int) $valeur > 40) { $champs[$cle] = 'Nombre entre 1 et 40'; continue; }
+        if (!preg_match('/^\d+$/', $valeur) || (int) $valeur < 1 || (int) $valeur > 60) { $champs[$cle] = 'Nombre entre 1 et 60'; continue; }
         $valeur = (string) (int) $valeur;
       } elseif ($cle === 'ecart_minutes') {
-        if (!preg_match('/^\d+$/', $valeur) || (int) $valeur < 3 || (int) $valeur > 60) { $champs[$cle] = 'Nombre de minutes entre 3 et 60'; continue; }
+        if (!preg_match('/^\d+$/', $valeur) || (int) $valeur < 1 || (int) $valeur > 60) { $champs[$cle] = 'Nombre de minutes entre 1 et 60'; continue; }
         $valeur = (string) (int) $valeur;
       } elseif ($cle === 'resume_quotidien' || $cle === 'envoi_auto') {
         if (!in_array($valeur, ['oui', 'non'], true)) { $champs[$cle] = 'oui ou non'; continue; }

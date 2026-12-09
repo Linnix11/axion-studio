@@ -7,13 +7,13 @@
           "interval": [
             {
               "field": "minutes",
-              "minutesInterval": 5
+              "minutesInterval": 2
             }
           ]
         }
       },
-      "id": "cc4babe3-a9e2-49fb-b460-1a8fbcc6067f",
-      "name": "Toutes les 5 minutes",
+      "id": "44bd40c1-010e-4076-8205-826ecb9aab2a",
+      "name": "Toutes les 2 minutes",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
@@ -32,7 +32,7 @@
           ]
         }
       },
-      "id": "1cf01113-e2bf-4da4-ace0-81b8b66de502",
+      "id": "155e20aa-2179-4479-b127-5f679cbb37d5",
       "name": "Toutes les 15 minutes",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -43,7 +43,7 @@
     },
     {
       "parameters": {},
-      "id": "bcb937a8-3fb5-4755-b2d6-f09837ebed8c",
+      "id": "4328bb1e-e335-42e6-9d92-ff0030f68264",
       "name": "Tester maintenant",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -65,7 +65,7 @@
           "timeout": 60000
         }
       },
-      "id": "c3feee7c-d9b5-4275-8d35-05d72df4e7c4",
+      "id": "8e9c1d86-d693-4db5-af66-c8e01e9ed453",
       "name": "Envoyer un e-mail de la file (site Axion)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -73,7 +73,7 @@
         300,
         100
       ],
-      "notes": "Au plus UN e-mail par passage, en semaine de 9 h à 18 h, 3 à 5 minutes après le précédent, sous le plafond du jour. Réponse : etat, message, envoye.",
+      "notes": "Au plus UN e-mail par passage, en semaine de 9 h à 18 h, à l'écart réglé dans les Paramètres après le précédent, sous le plafond du jour. Réponse : etat, message, envoye.",
       "notesInFlow": true
     },
     {
@@ -89,7 +89,7 @@
           "timeout": 180000
         }
       },
-      "id": "0129bcdb-d08c-4563-98b9-698c8048223d",
+      "id": "6a2b9286-8c56-473a-bcde-afefc2499c3c",
       "name": "Lire les réponses (site Axion)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -102,7 +102,7 @@
     }
   ],
   "connections": {
-    "Toutes les 5 minutes": {
+    "Toutes les 2 minutes": {
       "main": [
         [
           {

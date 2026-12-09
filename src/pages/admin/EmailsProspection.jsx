@@ -1,7 +1,7 @@
 // E-mails de prospection : les e-mails rédigés par les agents, à relire (et corriger) puis à envoyer d'un clic,
 // depuis la boîte d'Arthur, par l'API Mail de Hostinger. Un seul e-mail par entreprise et par adresse.
 // Envoi groupé : les e-mails cochés entrent dans une file d'envoi espacé (écart et plafond par jour réglables dans les Paramètres,
-// jours ouvrés de 9 h à 18 h), traitée par n8n toutes les 5 minutes et, en secours, par cet onglet tant qu'il est ouvert.
+// jours ouvrés de 9 h à 18 h), traitée par n8n toutes les 2 minutes et, en secours, par cet onglet tant qu'il est ouvert.
 // Envoi automatique (Paramètres, non par défaut) : les e-mails prêts entrent seuls dans la file, sans relecture ; bouton pour le couper ici.
 // Serveur : public/api/crm/_crm_emails.php, _crm_brouillons.php et _crm_envoi_file.php.
 import { useEffect, useRef, useState } from 'react'
@@ -160,7 +160,7 @@ function FileEnvoi({ f }) {
         <p className="text-sm"><strong>{f.envoyes_aujourdhui}</strong> envoyé{f.envoyes_aujourdhui > 1 ? 's' : ''} aujourd’hui, sur {f.par_jour} au plus</p>
       </div>
       <p className="mt-1 mb-4 text-sm text-muted">
-        Un e-mail toutes les {f.ecart_minutes}{NB}minutes environ (l’écart varie un peu pour paraître naturel), {f.par_jour} par jour au plus,
+        Un e-mail {f.ecart_minutes === 1 ? 'par minute' : `toutes les ${f.ecart_minutes}${NB}minutes`} environ (l’écart varie un peu pour paraître naturel), {f.par_jour} par jour au plus,
         du lundi au vendredi de 9{NB}h à 18{NB}h.
         {f.ecart_minutes < f.n8n_minutes && ` Avec n8n, un e-mail toutes les ${f.n8n_minutes}${NB}minutes au plus vite.`}
         {' '}Le rythme et le nombre par jour se règlent dans les <Link to={LIEN_REGLAGE} className="text-pen underline">Paramètres</Link>.
@@ -179,7 +179,7 @@ function FileEnvoi({ f }) {
       )}
       {attente.length > 0 && !f.pause && f.n8n_en_retard && (
         <Alert tone="info">
-          n8n n’a pas lancé l’envoi {f.n8n_dernier ? `depuis ${depuis(f.n8n_dernier).replace(/^il y a /, '')}` : 'pour le moment'} (il passe normalement toutes les 5 minutes).
+          n8n n’a pas lancé l’envoi {f.n8n_dernier ? `depuis ${depuis(f.n8n_dernier).replace(/^il y a /, '')}` : 'pour le moment'} (il passe normalement toutes les 2 minutes).
           Tant que cet onglet reste ouvert, les e-mails partent quand même. Pour que l’envoi continue onglet fermé, activez dans n8n le workflow
           «{NB}Axion 4 · E-mails (envoi espacé et réponses){NB}».
         </Alert>

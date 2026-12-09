@@ -54,8 +54,8 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 ### Ventes (`_crm_ventes.php`)
 - `GET /parametres` ; `PUT /parametres` : nom_entreprise, dirigeant, forme_juridique (EI), adresse, siret, email, telephone, iban,
   mention_tva, delai_paiement_jours, penalites_retard, indemnite_recouvrement, escompte, webhook_n8n, email_alertes, resume_quotidien (oui/non),
-  emails_par_jour (plafond de la file d'envoi des e-mails de prospection, 1 à 40, 15 par défaut), ecart_minutes (écart moyen entre deux
-  e-mails de la file, 3 à 60, 8 par défaut), envoi_auto (oui/non, non par défaut : envoi automatique des e-mails prêts, sans relecture)
+  emails_par_jour (plafond de la file d'envoi des e-mails de prospection, 1 à 60, 30 par défaut), ecart_minutes (écart moyen entre deux
+  e-mails de la file, 1 à 60, 2 par défaut), envoi_auto (oui/non, non par défaut : envoi automatique des e-mails prêts, sans relecture)
 - Devis : `GET /devis?statut=` ; `POST /devis` ; `GET /devis/:id` ; `PUT /devis/:id` (brouillon) ; `DELETE` (brouillon) ;
   `POST /devis/:id/envoyer` (DE-AAAA-NNNN) ; `POST /devis/:id/accepter` (affaire gagnée, entreprise client, facture d'acompte en brouillon) ;
   `POST /devis/:id/refuser` `{ raison }`
@@ -105,9 +105,9 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   avec un `index.html`), adresse déjà en file / déjà contactée / présente deux fois dans la sélection (jamais deux e-mails à la même adresse,
   même si deux fiches la partagent).
 - **Passage** (`crm_ef_passage()`) : au plus UN e-mail, et seulement si : pas en pause ; jour ouvré (lundi à vendredi, hors jours fériés
-  français, Pâques compris) entre 9 h et 18 h, heure de Paris ; écart depuis le dernier envoi écoulé (`ecart_minutes`, 8 par défaut, tiré
-  au hasard entre 70 % et 130 %, jamais moins de 3 minutes ; n8n passant toutes les 5 minutes, onglet fermé l'écart réel n'est jamais plus court
-  que 5 minutes, ce que l'onglet et le résumé disent quand l'écart réglé est plus court) ; plafond du jour (`emails_par_jour`, envois à la main
+  français, Pâques compris) entre 9 h et 18 h, heure de Paris ; écart depuis le dernier envoi écoulé (`ecart_minutes`, 2 par défaut, tiré
+  au hasard entre 70 % et 130 %, jamais moins d'une minute ; n8n passant toutes les 2 minutes, onglet fermé l'écart réel n'est jamais plus court
+  que 2 minutes, ce que l'onglet et le résumé disent quand l'écart réglé est plus court) ; plafond du jour (`emails_par_jour`, envois à la main
   compris) pas atteint ; heure prévue passée. L'élément est réservé
   dans une transaction `BEGIN IMMEDIATE` (deux passages simultanés n'envoient jamais deux e-mails). Juste avant l'envoi, `crm_br_envoyer()`
   est rappelée telle quelle (refus rattrapés par `crm_br_essayer()` : `crm_erreur()` lève `CrmRefus` au lieu de répondre) : désinscrit,
@@ -115,7 +115,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
   Hostinger : données refusées (4xx sauf 401/403/429) → élément en erreur ; clé refusée, accès refusé, 429, 5xx ou injoignable → l'e-mail reste
   en attente, et au 3e refus d'affilée la file se met en **pause** (tout de suite si la clé manque ou ne donne pas accès à la boîte).
   Un envoi resté « en cours » plus de 10 minutes passe en erreur, jamais renvoyé d'office.
-- Heures prévues recalculées à chaque passage, mise en file et annulation : à l'écart réglé (5 minutes au moins) dans les heures d'envoi, plafond respecté.
+- Heures prévues recalculées à chaque passage, mise en file et annulation : à l'écart réglé (2 minutes au moins) dans les heures d'envoi, plafond respecté.
 - **Envoi automatique** (`envoi_auto` = oui ; `crm_ef_auto()`, au début de chaque passage, n8n ou onglet) : met d'abord en file (origine `auto`),
   dans l'ordre de `crm_br_a_faire` (les mieux notés d'abord), les e-mails prêts ni envoyés ni en file, avec les contrôles de la mise en file à la
   main, plus une exigence : au moins un lien de démo, et une démo qui existe (sans lien : « Aucun lien de démo »). Jamais plus que ce que le
@@ -135,7 +135,7 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 - Onglet : bandeau « Envoi automatique activé : 23 e-mails partiront tout seuls, prochain aujourd'hui vers 10 h 08 », lien vers le réglage
   (`?vue=parametres#param-envoi_auto`, le champ reçoit le focus), bouton « Couper l'envoi automatique », liste « Écartés par l'envoi automatique ».
 - n8n : `n8n.php`, action `envoi-file` (jeton `X-Axion-Token`) → `{ etat, message, envoye, auto: { mis_en_file, annules } }` (etat : pause, vide, hors_horaires, plafond, attente,
-  envoye, erreur, hostinger). Workflow « Axion 4 · E-mails (envoi espacé et réponses) », toutes les 5 minutes (relève des réponses toutes les
+  envoye, erreur, hostinger). Workflow « Axion 4 · E-mails (envoi espacé et réponses) », toutes les 2 minutes (relève des réponses toutes les
   15 minutes), créé inactif. L'onglet signale quand n8n n'est pas passé depuis 30 minutes.
 - Pas d'en-tête `List-Unsubscribe` (l'API Mail n'accepte pas d'en-têtes personnalisés) : la désinscription reste la réponse « STOP ».
 - Tests : `scripts/test-crm-envoi-file.py` (fausse API Mail, horloge simulée par `CRM_HORLOGE_FICHIER`, uniquement en test).
