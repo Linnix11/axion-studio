@@ -120,13 +120,13 @@ function initForm() {
     status.textContent = '';
     if (invalid.length) {
       const err = dateError();
-      status.textContent = `À compléter ou corriger : ${invalid.map((f) => labels[f.name]).join(', ')}.${err ? ` ${err}` : ''}`;
+      status.textContent = `À compléter ou corriger\u00a0: ${invalid.map((f) => labels[f.name]).join(', ')}.${err ? ` ${err}` : ''}`;
       invalid[0].focus();
       return;
     }
     if (slotPassed()) {
       heure.setAttribute('aria-invalid', 'true');
-      status.textContent = 'Ce créneau est trop proche pour une réservation en ligne : appelez-nous au 01 99 00 87 90.';
+      status.textContent = 'Ce créneau est trop proche pour une réservation en ligne\u00a0: appelez-nous au 01 99 00 87 90.';
       heure.focus();
       return;
     }
@@ -139,7 +139,7 @@ function initForm() {
     recap.textContent = ` ${n} couvert${n > 1 ? 's' : ''}, le ${jour} à ${heure.value}. Nous vous confirmons la table par téléphone ou par e-mail dans la journée.`;
     const demo = document.createElement('span');
     demo.className = 'resa__demo';
-    demo.textContent = 'Démo : rien n’a été envoyé.';
+    demo.textContent = 'Démo\u00a0: rien n’a été envoyé.';
     status.append(strong, recap, demo);
   });
 }
@@ -340,7 +340,13 @@ function initMotion() {
   ScrollTrigger.create({
     start: 200,
     end: 'max',
-    onUpdate: (self) => (self.direction === 1 ? hideTop.play() : hideTop.reverse()),
+    onUpdate: (self) => {
+      if (self.direction !== 1) { hideTop.reverse(); return; }
+      hideTop.play();
+      // Le menu ouvert se referme avec l'en-tête.
+      const menuBtn = top.querySelector('.top__menu');
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') menuBtn.click();
+    },
     onLeaveBack: () => hideTop.reverse(),
   });
   top.addEventListener('focusin', () => hideTop.reverse());
@@ -390,17 +396,13 @@ function initMotion() {
     return () => window.removeEventListener('pointermove', onMove);
   });
 
-  mm.add('(min-width: 900px) and (min-height: 700px)', () => {
-    // Carte : courte pause sur l'ardoise.
-    const carte = document.querySelector('.carte');
-    carte.classList.add('is-pinned');
-    gsap.timeline({
-      scrollTrigger: { trigger: '.carte', start: 'top top', end: '+=60%', pin: true, scrub: 0.6 },
-    })
-      .from('.ardoise', { rotate: -2, y: 30, scale: 0.97, ease: 'power2.out', duration: 1 }, 0)
-      .from('.plat', { autoAlpha: 0, x: 30, stagger: 0.25, duration: 0.8, ease: 'power2.out' }, 0.1)
-      .to(trait, { strokeDashoffset: 0, duration: 0.8, ease: 'none' }, '>-0.3');
+  // Carte : l'ardoise se pose, les plats s'écrivent, le trait de craie se trace.
+  gsap.timeline({ scrollTrigger: { trigger: '.ardoise', start: 'top 80%' } })
+    .from('.ardoise', { rotate: -2, y: 30, scale: 0.97, ease: 'power2.out', duration: 0.8 }, 0)
+    .from('.plat', { autoAlpha: 0, x: 24, stagger: 0.12, duration: 0.6, ease: 'power2.out' }, 0.15)
+    .to(trait, { strokeDashoffset: 0, duration: 0.6, ease: 'power1.inOut' }, '>-0.2');
 
+  mm.add('(min-width: 900px) and (min-height: 700px)', () => {
     // Producteurs : défilement horizontal court.
     const section = document.querySelector('.producteurs');
     const piste = section.querySelector('.piste');
@@ -418,18 +420,14 @@ function initMotion() {
         invalidateOnRefresh: true,
       },
     });
-    return () => {
-      section.classList.remove('is-horizontal');
-      carte.classList.remove('is-pinned');
-    };
+    return () => section.classList.remove('is-horizontal');
   });
 
   /* --- Petit écran : flux normal, simples apparitions --- */
   mm.add('(max-width: 899px), (max-height: 699px)', () => {
-    gsap.utils.toArray('.plat, .prod').forEach((el) => {
+    gsap.utils.toArray('.prod, .prod-photo').forEach((el) => {
       gsap.from(el, { autoAlpha: 0, y: 30, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
-    gsap.to(trait, { strokeDashoffset: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: trait, start: 'top 90%' } });
   });
 
   /* --- La maison : la phrase s'allume mot à mot --- */

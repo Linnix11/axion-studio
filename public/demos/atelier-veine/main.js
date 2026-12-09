@@ -66,7 +66,7 @@ function setupForm() {
     status.classList.toggle('is-error', invalid.length > 0);
     if (invalid.length) {
       const p = document.createElement('p');
-      p.textContent = `À compléter ou corriger : ${invalid.map((f) => labels[f.name]).join(', ')}.`;
+      p.textContent = `À compléter ou corriger\u00a0: ${invalid.map((f) => labels[f.name]).join(', ')}.`;
       status.append(p);
       invalid[0].focus();
       return;
@@ -78,7 +78,7 @@ function setupForm() {
     const p2 = document.createElement('p');
     p2.textContent = 'Mathis vous rappelle sous 48 h ouvrées pour en parler et fixer la visite.';
     const p3 = document.createElement('p');
-    p3.textContent = 'Démo : rien n’a été envoyé.';
+    p3.textContent = 'Démo\u00a0: rien n’a été envoyé.';
     status.append(p1, p2, p3);
     status.focus({ preventScroll: true });
     status.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });

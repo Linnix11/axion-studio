@@ -55,7 +55,7 @@ function setupLenis() {
 
 /* ---------- Accueil : le seuil s'ouvre (grand écran, épinglage court) ---------- */
 function setupHero() {
-  gsap.set('.hero__portal', { xPercent: -50, yPercent: -50 });
+  gsap.set('.hero__portal, .hero__porte', { xPercent: -50, yPercent: -50 });
   const scatter = [
     { x: 6, y: -3, r: 3 },
     { x: -5, y: 2, r: -5 },
@@ -75,6 +75,7 @@ function setupHero() {
         duration: 1,
       }, 0)
       .to('.hero__portal', { scaleX: () => (window.innerWidth / 140) * 1.2, scaleY: 1.5, duration: 1, ease: 'power2.in' }, 0)
+      .to('.hero__porte', { autoAlpha: 0, scale: 1.12, duration: 0.35, ease: 'power1.in' }, 0)
       .to('.hero__kicker, .hero__scroll', { autoAlpha: 0, duration: 0.2 }, 0);
   });
 }
@@ -135,7 +136,6 @@ function setupDrift() {
   const lines = [
     ['.drift__line--a', -18, 8],
     ['.drift__line--b', 14, -22],
-    ['.drift__line--c', -10, 16],
   ];
   const tl = gsap.timeline({ scrollTrigger: { trigger: '.drift', start: 'top bottom', end: 'bottom top', scrub: true } });
   lines.forEach(([sel, from, to]) => tl.fromTo(sel, { x: `${from}vw` }, { x: `${to}vw`, ease: 'none' }, 0));

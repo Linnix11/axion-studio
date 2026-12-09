@@ -33,7 +33,7 @@
       <svg viewBox="0 0 28 32" width="22" height="25" aria-hidden="true"><path d="M3 31V13a11 11 0 0 1 22 0v18" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M0 31h28" stroke="currentColor" stroke-width="2.4"/></svg>
       <span>Seuil</span>
     </a>
-    <p class="demo-flag">Démo · entreprise fictive</p>
+    <p class="demo-flag">Démo · entreprise fictive<a class="demo-sortie" href="/realisations">Quitter la démo</a></p>
     <nav aria-label="Navigation principale">
       <ul class="top__nav" id="menu">
         <li><a href="#approche">Approche</a></li>
@@ -58,6 +58,9 @@
     <section class="hero" id="accueil" aria-labelledby="hero-titre">
       <div class="hero__light" aria-hidden="true"></div>
       <div class="hero__portal" aria-hidden="true"><span class="hero__glow"></span></div>
+      <figure class="hero__porte">
+        <img src="photo-1.webp" alt="Façade en pierre d’une maison ancienne couverte de lierre, porte d’entrée en plein cintre" width="896" height="512" fetchpriority="high" decoding="async">
+      </figure>
       <div class="hero__stage">
         <p class="hero__kicker">Agence indépendante &middot; maisons de caractère &middot; Val-d’Oise</p>
         <h1 id="hero-titre" class="hero__title">
@@ -73,7 +76,7 @@
     <!-- Approche -->
     <section class="approach" id="approche" aria-labelledby="approche-titre">
       <p class="eyebrow">01 &middot; L’approche</p>
-      <h2 id="approche-titre" class="approach__statement">Peu de biens, bien suivis. Une maison ancienne se raconte lentement&nbsp;: ses murs, sa lumière du matin, ce qu’elle a traversé. Nous prenons le temps de la comprendre avant de la montrer.</h2>
+      <h2 id="approche-titre" class="approach__statement">Peu de biens, bien suivis. Une maison ancienne demande du temps&nbsp;: comprendre ses murs, sa toiture, ce qui a été refait et quand, avant de la faire visiter.</h2>
       <ul class="pledges">
         <li class="pledge">
           <span class="pledge__num">Peu de biens à la fois</span>
@@ -125,8 +128,8 @@
     <!-- Biens -->
     <section class="homes" id="biens" aria-labelledby="biens-titre">
       <div class="homes__head">
-        <p class="eyebrow">03 &middot; En ce moment</p>
-        <h2 id="biens-titre" class="h2">Trois maisons, trois histoires</h2>
+        <p class="eyebrow">03 &middot; Les biens</p>
+        <h2 id="biens-titre" class="h2">À vendre en ce moment</h2>
         <p class="homes__intro">Prix honoraires inclus, à la charge du vendeur. Visites sur rendez-vous, y compris le samedi.</p>
       </div>
       <ul class="cards">
@@ -134,7 +137,7 @@
           <article>
             <div class="card__visual">
               <span class="badge">Exclusivité</span>
-              <img src="photo-1.webp" alt="La longère des Aulnes : façade en pierre et lucarnes, jardin clos, lumière du matin" width="896" height="512" loading="lazy" decoding="async" style="object-position: 42% 50%">
+              <img src="img-1.webp" alt="La longère des Aulnes : façade en pierre, toit d’ardoise à lucarnes, dépendance attenante, grande pelouse" width="896" height="512" loading="lazy" decoding="async">
             </div>
             <div class="card__body">
               <h3 class="card__title">La longère des Aulnes</h3>
@@ -142,7 +145,7 @@
               <p class="card__prix">645&#8239;000&nbsp;€</p>
               <p class="card__meta">Longère en pierre &middot; 165&nbsp;m² &middot; 6 pièces &middot; 4 chambres &middot; terrain de 2&#8239;100&nbsp;m²</p>
               <p class="card__desc">Un corps de ferme allongé, orienté plein sud, avec deux lucarnes à la capucine et une grange attenante restée brute.</p>
-              <p class="dpe"><span class="dpe__lettre dpe--d" aria-hidden="true">D</span><span class="dpe__lettre dpe--b" aria-hidden="true">B</span><span>Classe énergie D, classe climat B. Dépenses d’énergie estimées pour un usage standard&nbsp;: entre 2&#8239;040 et 2&#8239;800&nbsp;€ par an.</span></p>
+              <div class="dpe"><p class="dpe__echelles" aria-hidden="true"><span class="echelle echelle--energie"><span class="echelle__nom">Énergie</span><span class="e-a">A</span><span class="e-b">B</span><span class="e-c">C</span><span class="e-d is-on">D</span><span class="e-e">E</span><span class="e-f">F</span><span class="e-g">G</span></span><span class="echelle echelle--climat"><span class="echelle__nom">Climat</span><span class="e-a">A</span><span class="e-b is-on">B</span><span class="e-c">C</span><span class="e-d">D</span><span class="e-e">E</span><span class="e-f">F</span><span class="e-g">G</span></span></p><p class="dpe__texte">Classe énergie D, classe climat B. Montant estimé des dépenses annuelles d’énergie pour un usage standard&nbsp;: entre 2&#8239;040&nbsp;€ et 2&#8239;800&nbsp;€ par an. Prix moyens des énergies indexés sur les années 2021, 2022 et 2023 (abonnements compris).</p></div>
             </div>
           </article>
         </li>
@@ -150,45 +153,31 @@
           <article>
             <div class="card__visual">
               <span class="badge">Nouveauté</span>
-              <img src="photo-2.webp" alt="La maison de l’Écluse : escalier en pierre d’origine, parquet en point de Hongrie et lumière d’une fenêtre haute" width="704" height="512" loading="lazy" decoding="async">
+              <img src="img-3.webp" alt="La maison de l’Écluse : hall d’entrée aux boiseries moulurées, porte cintrée vitrée, parquet en point de Hongrie, hautes fenêtres" width="704" height="512" loading="lazy" decoding="async">
             </div>
             <div class="card__body">
               <h3 class="card__title">La maison de l’Écluse</h3>
               <p class="card__lieu">L’Isle-Adam (95)</p>
               <p class="card__prix">1&#8239;180&#8239;000&nbsp;€</p>
               <p class="card__meta">Maison de maître &middot; 240&nbsp;m² &middot; 8 pièces &middot; 5 chambres &middot; parc de 3&#8239;200&nbsp;m²</p>
-              <p class="card__desc">Une façade symétrique en pierre de taille, un escalier d’origine et des pièces de réception qui reçoivent le soleil dès le matin.</p>
-              <p class="dpe"><span class="dpe__lettre dpe--e" aria-hidden="true">E</span><span class="dpe__lettre dpe--e" aria-hidden="true">E</span><span>Classe énergie E, classe climat E. Dépenses d’énergie estimées pour un usage standard&nbsp;: entre 4&#8239;300 et 5&#8239;860&nbsp;€ par an.</span></p>
+              <p class="card__desc">Une façade symétrique en pierre de taille, un hall aux boiseries d’origine et des pièces de réception qui reçoivent le soleil dès le matin.</p>
+              <div class="dpe"><p class="dpe__echelles" aria-hidden="true"><span class="echelle echelle--energie"><span class="echelle__nom">Énergie</span><span class="e-a">A</span><span class="e-b">B</span><span class="e-c">C</span><span class="e-d">D</span><span class="e-e is-on">E</span><span class="e-f">F</span><span class="e-g">G</span></span><span class="echelle echelle--climat"><span class="echelle__nom">Climat</span><span class="e-a">A</span><span class="e-b">B</span><span class="e-c">C</span><span class="e-d">D</span><span class="e-e is-on">E</span><span class="e-f">F</span><span class="e-g">G</span></span></p><p class="dpe__texte">Classe énergie E, classe climat E. Montant estimé des dépenses annuelles d’énergie pour un usage standard&nbsp;: entre 4&#8239;300&nbsp;€ et 5&#8239;860&nbsp;€ par an. Prix moyens des énergies indexés sur les années 2021, 2022 et 2023 (abonnements compris).</p></div>
             </div>
           </article>
         </li>
         <li class="card">
           <article>
             <div class="card__visual">
-              <span class="badge">Photos à venir</span>
-              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e2cf"/><stop offset="1" stop-color="#e6e1d6"/></linearGradient>
-                </defs>
-                <rect width="400" height="300" fill="url(#sky3)"/>
-                <circle cx="300" cy="64" r="22" fill="#f4d29a"/>
-                <g>
-                  <path d="M60 236V130l50-40v40l50-40v40l50-40v40l50-40v40l50-40v146z" fill="#d9cfbd"/>
-                  <g fill="#cfdccc" opacity=".9"><path d="M110 90v40l-50 0z"/><path d="M160 90v40l-50 0z"/><path d="M210 90v40l-50 0z"/><path d="M260 90v40l-50 0z"/><path d="M310 90v40l-50 0z"/></g>
-                  <rect x="90" y="150" width="200" height="70" fill="#f2cf93"/>
-                  <path d="M90 150h200v70H90zM130 150v70M170 150v70M210 150v70M250 150v70M90 185h200" fill="none" stroke="#4f5b45" stroke-width="3"/>
-                  <rect x="304" y="176" width="24" height="60" fill="#4f5b45"/>
-                  <path d="M0 236h400v64H0z" fill="#bdbfae"/>
-                </g>
-              </svg>
+              <span class="badge">Nouveau prix</span>
+              <img src="img-2.webp" alt="L’atelier aux grandes baies : charpente apparente, grandes baies vitrées à châssis noirs, sol en béton ciré, séjour ouvert avec canapés et table" width="704" height="512" loading="lazy" decoding="async">
             </div>
             <div class="card__body">
-              <h3 class="card__title">L’atelier sous verrière</h3>
+              <h3 class="card__title">L’atelier aux grandes baies</h3>
               <p class="card__lieu">Eaubonne (95)</p>
               <p class="card__prix">695&#8239;000&nbsp;€</p>
               <p class="card__meta">Ancien atelier &middot; 150&nbsp;m² &middot; 4 pièces &middot; 2 chambres &middot; cour de 60&nbsp;m²</p>
-              <p class="card__desc">Une toiture en sheds, une grande verrière d’angle et un volume ouvert de plus de cinq mètres sous plafond.</p>
-              <p class="dpe"><span class="dpe__lettre dpe--c" aria-hidden="true">C</span><span class="dpe__lettre dpe--a" aria-hidden="true">A</span><span>Classe énergie C, classe climat A. Dépenses d’énergie estimées pour un usage standard&nbsp;: entre 1&#8239;250 et 1&#8239;720&nbsp;€ par an.</span></p>
+              <p class="card__desc">Une charpente apparente, de grandes baies à châssis acier et un volume ouvert de plus de cinq mètres sous plafond.</p>
+              <div class="dpe"><p class="dpe__echelles" aria-hidden="true"><span class="echelle echelle--energie"><span class="echelle__nom">Énergie</span><span class="e-a">A</span><span class="e-b">B</span><span class="e-c is-on">C</span><span class="e-d">D</span><span class="e-e">E</span><span class="e-f">F</span><span class="e-g">G</span></span><span class="echelle echelle--climat"><span class="echelle__nom">Climat</span><span class="e-a is-on">A</span><span class="e-b">B</span><span class="e-c">C</span><span class="e-d">D</span><span class="e-e">E</span><span class="e-f">F</span><span class="e-g">G</span></span></p><p class="dpe__texte">Classe énergie C, classe climat A. Montant estimé des dépenses annuelles d’énergie pour un usage standard&nbsp;: entre 1&#8239;250&nbsp;€ et 1&#8239;720&nbsp;€ par an. Prix moyens des énergies indexés sur les années 2021, 2022 et 2023 (abonnements compris).</p></div>
             </div>
           </article>
         </li>
@@ -200,14 +189,13 @@
     <section class="drift" aria-hidden="true">
       <p class="drift__line drift__line--a">Pierre &middot; chaux &middot; lumière</p>
       <p class="drift__line drift__line--b">Ouvrir la porte</p>
-      <p class="drift__line drift__line--c">Le temps qu’il faut</p>
     </section>
 
     <!-- Vendre -->
     <section class="sell" id="vendre" aria-labelledby="vendre-titre">
       <div class="sell__head">
         <p class="eyebrow">04 &middot; Vendre avec Seuil</p>
-        <h2 id="vendre-titre" class="h2">Une vente qui ressemble à votre maison</h2>
+        <h2 id="vendre-titre" class="h2">Comment se passe une vente</h2>
       </div>
       <ol class="sell__steps">
         <li class="sstep">
@@ -222,7 +210,7 @@
         </li>
         <li class="sstep">
           <span class="sstep__n">III</span>
-          <h3>Le suivi</h3>
+          <h3>Après chaque visite</h3>
           <p>Après chaque visite, un compte rendu clair&nbsp;: ce qui a plu, ce qui a freiné, la suite. Jusqu’à la signature chez le notaire.</p>
         </li>
       </ol>
@@ -231,8 +219,8 @@
         <h3 class="sold__titre">Vendus récemment</h3>
         <ul class="sold__liste">
           <li><strong>Maison meulière, 7 pièces</strong><span>Saint-Prix · vendue en avril 2026, en 6 semaines</span></li>
-          <li><strong>Maison de bourg, 5 pièces</strong><span>Montmorency · vendue en novembre 2025, en 9 semaines</span></li>
-          <li><strong>Corps de ferme à rénover</strong><span>Andilly · vendu en juin 2025, en 11 semaines</span></li>
+          <li><strong>Corps de ferme à rénover</strong><span>Andilly · vendu en juillet 2026, en 11 semaines</span></li>
+          <li><strong>Maison de bourg, 5 pièces</strong><span>Montmorency · vendue en octobre 2026, en 9 semaines</span></li>
         </ul>
       </div>
     </section>
@@ -259,19 +247,20 @@
     <!-- Avis -->
     <section class="reviews" aria-labelledby="avis-titre">
       <p class="eyebrow">06 &middot; Ils ont passé le seuil</p>
-      <h2 id="avis-titre" class="h2">Ce qu’en disent nos clients</h2>
+      <h2 id="avis-titre" class="h2">Vendeurs et acheteurs racontent</h2>
       <ul class="reviews__list">
         <li>
           <blockquote><p>«&nbsp;Hélène a pris le temps de comprendre la maison avant de la mettre en vente. Elle a fait visiter à l’heure où le salon est le plus beau, et la vente s’est faite en six semaines.&nbsp;»</p></blockquote>
-          <p class="reviews__who">Isabelle&nbsp;G., Saint-Prix · vente d’une maison meulière · avril 2026</p>
+          <p class="reviews__who">Marie-Liesse&nbsp;C., Saint-Prix · vente d’une maison meulière · avril 2026</p>
         </li>
         <li>
-          <blockquote><p>«&nbsp;Un compte rendu après chaque visite, des acheteurs vraiment intéressés et aucune visite inutile. Nous avons été tenus au courant jusqu’à la signature.&nbsp;»</p></blockquote>
-          <p class="reviews__who">Pierre et Marion&nbsp;T., Montmorency · vente · novembre 2025</p>
+          <blockquote><p>«&nbsp;Nous cherchions une maison ancienne. Les questions sur la toiture et l’humidité avaient été posées avant notre visite, avec les factures des travaux à l’appui.&nbsp;»</p></blockquote>
+          <p class="reviews__who">Clotaire&nbsp;H., Andilly · achat d’un corps de ferme · juillet 2026</p>
         </li>
         <li>
-          <blockquote><p>«&nbsp;Nous cherchions une maison ancienne sans mauvaise surprise. Toutes les questions sur la toiture et l’humidité avaient été posées avant notre visite.&nbsp;»</p></blockquote>
-          <p class="reviews__who">Nicolas&nbsp;F., Andilly · achat d’un corps de ferme · juin 2025</p>
+          <blockquote><p>«&nbsp;Comptes rendus clairs et vente conclue. En revanche, l’estimation de départ était trop haute&nbsp;: il a fallu baisser le prix après un mois sans offre.&nbsp;»</p></blockquote>
+          <p class="reviews__who">Apolline et Gauthier&nbsp;D., Montmorency · vente · octobre 2026</p>
+          <p class="reviews__reponse"><span>Réponse d’Hélène</span>C’est juste. Nous avions suivi deux ventes voisines de l’été, le marché a ralenti à la rentrée. Depuis, je donne une fourchette avec un prix de repli convenu dès la signature du mandat.</p>
         </li>
       </ul>
       <p class="reviews__note">Avis d’exemple.</p>
@@ -297,7 +286,7 @@
           <select id="bien" name="bien">
             <option value="aulnes">La longère des Aulnes, Chauvry</option>
             <option value="ecluse">La maison de l’Écluse, L’Isle-Adam</option>
-            <option value="atelier">L’atelier sous verrière, Eaubonne</option>
+            <option value="atelier">L’atelier aux grandes baies, Eaubonne</option>
             <option value="mien">Ma propre maison, à estimer</option>
           </select>
         </div>
@@ -348,7 +337,7 @@
         <p>Les mentions propres aux agents immobiliers sont fictives, comme l’agence, et ne renvoient à aucun numéro réel&nbsp;: carte professionnelle «&nbsp;Transactions sur immeubles et fonds de commerce&nbsp;» (fictive, non attribuée), garantie financière (fictive), assurance responsabilité civile professionnelle (fictive), médiateur de la consommation (fictif). Le barème d’honoraires affiché est lui aussi fictif.</p>
         <p>Le numéro de téléphone appartient à une plage réservée par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
         <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
-        <p>Photos et dessins&nbsp;: images d’illustration.</p>
+        <p>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
       </div>
       <div id="confidentialite">
         <h2>Confidentialité</h2>
@@ -363,7 +352,8 @@
       <div>
         <p class="foot__titre">Seuil</p>
         <p>Agence immobilière indépendante, maisons de caractère.</p>
-        <p>95230 Soisy-sous-Montmorency<br>Visites et estimations sur rendez-vous</p>
+        <p>22 rue de la Varenne<br>95230 Soisy-sous-Montmorency<br>Visites et estimations sur rendez-vous</p>
+        <p>Carte professionnelle «&nbsp;Transactions&nbsp;»&nbsp;: fictive, pas de numéro<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <p class="foot__titre">Contact</p>

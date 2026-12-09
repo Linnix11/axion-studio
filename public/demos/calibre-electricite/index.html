@@ -17,7 +17,7 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
-    <p class="demo-flag">Démo · entreprise fictive</p>
+    <p class="demo-flag"><span>Démo · entreprise fictive</span> <a class="demo-flag__quitter" href="/realisations">Quitter la démo</a></p>
     <div class="wrap top__in">
       <a class="top__brand" href="#accueil">
         <img src="logo.svg" alt="" width="32" height="32">
@@ -57,11 +57,12 @@
           <ul class="facts" aria-label="En bref">
             <li><strong>Depuis 2004</strong> entreprise familiale, Laurent et Hugo Mercadier</li>
             <li><strong>Dépannage</strong> rappel sous 2&nbsp;h, du lundi au samedi</li>
-            <li><strong>Devis gratuit</strong> détaillé poste par poste, sans engagement</li>
+            <li><strong>Prochaine visite libre</strong> semaine du 14&nbsp;décembre, devis gratuit</li>
           </ul>
         </div>
         <figure class="hero__photo">
-          <img src="photo-1.webp" alt="Disjoncteurs modulaires neufs alignés sur rail dans un tableau électrique" width="896" height="512" decoding="async" fetchpriority="high">
+          <img src="img-1.webp" alt="Appareillage électrique neuf fixé sur un mur blanc : disjoncteurs modulaires et bornes de raccordement bleues" width="704" height="512" decoding="async" fetchpriority="high">
+          <figcaption>Tableau refait à Saint-Prix, mars&nbsp;2026</figcaption>
         </figure>
       </div>
     </section>
@@ -71,38 +72,29 @@
       <div class="wrap">
         <p class="kicker">Prestations</p>
         <h2 id="presta-titre">Du simple dépannage à la rénovation complète</h2>
-        <ul class="cards">
-          <li class="card reveal">
-            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6zM10 9h12M10 14h12M10 19h7"/></svg>
-            <h3>Mise aux normes</h3>
-            <p>Prise de terre, protections différentielles, liaisons dans la salle de bains&nbsp;: nous remettons l’installation au niveau des règles actuelles, pièce par pièce si besoin.</p>
+        <ul class="presta">
+          <li class="reveal">
+            <h3>Tableau électrique et mise aux normes</h3>
+            <p>Remplacement d’un tableau à fusibles, prise de terre, protections différentielles, liaisons dans la salle de bains. Chaque disjoncteur est repéré, pour savoir quoi couper le jour où il le faut.</p>
           </li>
-          <li class="card reveal">
-            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V12l12-8 12 8v16H4zM12 28v-9h8v9"/></svg>
+          <li class="reveal">
             <h3>Rénovation électrique</h3>
-            <p>Logement ancien, travaux de rénovation, nouvelle cuisine&nbsp;: nouveaux circuits, prises et éclairages placés là où vous en avez vraiment besoin.</p>
+            <p>Logement ancien, nouvelle cuisine, travaux avant peinture&nbsp;: nouveaux circuits, prises et éclairages placés là où vous en avez besoin. Possible pièce par pièce, pour étaler la dépense.</p>
           </li>
-          <li class="card reveal">
-            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5zM10 10v5M14 10v5M18 10v5M22 10v5M10 21h12"/></svg>
-            <h3>Tableau électrique</h3>
-            <p>Remplacement d’un tableau à fusibles, ajout de circuits, repérage clair de chaque disjoncteur pour savoir quoi couper le jour où il le faut.</p>
-          </li>
-          <li class="card reveal">
-            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 8 18h8l-2 11 10-15h-8z"/></svg>
+          <li class="reveal">
             <h3>Dépannage</h3>
-            <p>Panne de courant partielle, disjoncteur qui ne se réarme plus, prise qui ne fonctionne plus&nbsp;: recherche de la cause, pas seulement du symptôme.</p>
-          </li>
-          <li class="card reveal">
-            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h12v24H8zM20 10h3a2 2 0 0 1 2 2v9a2 2 0 0 0 4 0V8M12 9h4"/></svg>
-            <h3>Bornes de recharge</h3>
-            <p>Étude de la puissance disponible, circuit dédié depuis le tableau, pose et mise en service d’une borne pour véhicule électrique.</p>
-          </li>
-          <li class="card reveal">
-            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a8 8 0 0 0-5 14v4h10v-4a8 8 0 0 0-5-14zM12 26h8M13 29h6"/></svg>
-            <h3>Domotique simple</h3>
-            <p>Volets, chauffage, éclairages programmés&nbsp;: quelques commandes utiles, faciles à reprendre en main, sans abonnement imposé.</p>
+            <p>Panne partielle, disjoncteur qui ne se réarme plus, prise morte&nbsp;: nous cherchons la cause, pas seulement le symptôme. Rappel sous 2&nbsp;h, du lundi au samedi.</p>
           </li>
         </ul>
+        <div class="aussi">
+          <h3>Et aussi</h3>
+          <ul>
+            <li><a href="#bornes">Bornes de recharge</a> pour voiture électrique, posées par un électricien qualifié IRVE.</li>
+            <li>Domotique simple&nbsp;: volets, chauffage, éclairages programmés, sans abonnement imposé.</li>
+            <li>Correction des anomalies relevées par un diagnostic avant une vente ou une location.</li>
+          </ul>
+          <p class="materiel"><strong>Matériel posé&nbsp;:</strong> tableaux et protections Hager, Legrand ou Schneider Electric&nbsp;; bornes Hager et Legrand Green’up&nbsp;; prises et interrupteurs Legrand, de la gamme Dooxie à Céliane selon le budget.</p>
+        </div>
       </div>
     </section>
 
@@ -151,12 +143,13 @@
       <div class="wrap split">
         <div>
           <p class="kicker">Véhicule électrique</p>
-          <h2 id="bornes-titre">Une borne de recharge, sans mauvaise surprise</h2>
+          <h2 id="bornes-titre">Recharger chez soi&nbsp;: ce que nous vérifions avant de poser une borne</h2>
           <p>Recharger sa voiture chaque nuit, c’est un appareil puissant qui fonctionne des heures. Avant de choisir une borne, nous regardons ce que votre installation peut accepter.</p>
-          <figure class="photo photo--43">
-            <img src="photo-2.webp" alt="Garage avec borne de recharge murale et voiture électrique branchée" width="704" height="512" loading="lazy" decoding="async">
+          <figure class="photo photo--169">
+            <img src="img-3.webp" alt="Borne de recharge fixée sur le mur extérieur du garage, câble branché sur une petite voiture blanche, gaine le long du mur" width="896" height="512" loading="lazy" decoding="async">
+            <figcaption>Borne 7,4&nbsp;kW devant le garage, Domont, juin&nbsp;2026</figcaption>
           </figure>
-          <p class="note">Au-delà de 3,7&nbsp;kW, une borne doit être posée par un électricien qualifié IRVE. C’est notre cas&nbsp;: l’attestation de qualification est jointe au devis.</p>
+          <p class="note">Au-delà de 3,7&nbsp;kW, une borne doit être posée par un électricien qualifié IRVE. C’est notre cas&nbsp;: le numéro de qualification figure sur le devis.</p>
         </div>
         <ol class="checklist">
           <li class="reveal"><strong>La puissance disponible.</strong> Votre abonnement et vos usages actuels suffisent-ils, ou faut-il programmer la recharge aux heures creuses&#8239;?</li>
@@ -172,22 +165,40 @@
     <section class="section section--tint" id="realisations" aria-labelledby="real-titre">
       <div class="wrap">
         <p class="kicker">Réalisations</p>
-        <h2 id="real-titre">Quelques chantiers récents</h2>
+        <h2 id="real-titre">Sur le terrain, ces derniers mois</h2>
+        <article class="avap reveal" aria-labelledby="avap-titre">
+          <div class="avap__photos">
+            <figure class="photo photo--43">
+              <img src="img-2.webp" alt="Avant : ancien tableau à fusibles en porcelaine, usé, vissé sur des planches en bois" width="704" height="512" loading="lazy" decoding="async">
+              <figcaption class="tag">Avant</figcaption>
+            </figure>
+            <figure class="photo photo--43">
+              <img src="img-1.webp" alt="Après : appareillage neuf, disjoncteurs modulaires et bornes de raccordement" width="704" height="512" loading="lazy" decoding="async">
+              <figcaption class="tag tag--apres">Après</figcaption>
+            </figure>
+          </div>
+          <div class="avap__texte">
+            <p class="refs__type">Remplacement de tableau</p>
+            <h3 id="avap-titre">Maison de 1975, les fusibles en porcelaine laissent place à un tableau neuf</h3>
+            <p>Au sous-sol, l’ancien tableau tenait sur une planche en bois, sans protection différentielle. Le nouveau coffret compte deux rangées de disjoncteurs, chaque circuit est étiqueté et le schéma est resté dans la porte. Courant coupé une matinée.</p>
+            <dl><div><dt>Lieu</dt><dd>Saint-Prix</dd></div><div><dt>Date</dt><dd>Mars 2026</dd></div><div><dt>Durée</dt><dd>1 jour</dd></div></dl>
+          </div>
+        </article>
         <ul class="refs">
           <li class="reveal">
-            <p class="refs__type">Remplacement de tableau</p>
-            <h3>Maison de 1975, tableau à fusibles remplacé et repéré</h3>
-            <dl><div><dt>Lieu</dt><dd>Saint-Prix</dd></div><div><dt>Date</dt><dd>Mars 2026</dd></div><div><dt>Durée</dt><dd>1 jour</dd></div></dl>
-          </li>
-          <li class="reveal">
-            <p class="refs__type">Rénovation complète</p>
-            <h3>Appartement de 68&nbsp;m², tous les circuits refaits avant peinture</h3>
-            <dl><div><dt>Lieu</dt><dd>Eaubonne</dd></div><div><dt>Date</dt><dd>Octobre 2025</dd></div><div><dt>Durée</dt><dd>8 jours</dd></div></dl>
+            <p class="refs__type">Cuisine</p>
+            <h3>Cuisine refaite, neuf circuits dont plaque et four sur lignes dédiées</h3>
+            <dl><div><dt>Lieu</dt><dd>Margency</dd></div><div><dt>Date</dt><dd>Septembre 2026</dd></div><div><dt>Durée</dt><dd>3 jours</dd></div></dl>
           </li>
           <li class="reveal">
             <p class="refs__type">Borne de recharge</p>
             <h3>Borne 7,4&nbsp;kW au garage, circuit dédié depuis le tableau</h3>
             <dl><div><dt>Lieu</dt><dd>Domont</dd></div><div><dt>Date</dt><dd>Juin 2026</dd></div><div><dt>Durée</dt><dd>1 jour</dd></div></dl>
+          </li>
+          <li class="reveal">
+            <p class="refs__type">Rénovation complète</p>
+            <h3>Appartement de 68&nbsp;m², tous les circuits refaits avant peinture</h3>
+            <dl><div><dt>Lieu</dt><dd>Eaubonne</dd></div><div><dt>Date</dt><dd>Novembre 2025</dd></div><div><dt>Durée</dt><dd>8 jours</dd></div></dl>
           </li>
         </ul>
       </div>
@@ -215,7 +226,7 @@
             <ul class="qualifs">
               <li>Qualification Qualifelec, installations électriques des logements</li>
               <li>Qualification IRVE pour les bornes de recharge</li>
-              <li>Assurance responsabilité civile professionnelle et garantie décennale&nbsp;: attestations jointes à chaque devis</li>
+              <li>Garantie décennale et responsabilité civile professionnelle, valables en Île-de-France&nbsp;: l’attestation de l’assureur vous est remise sur simple demande</li>
             </ul>
           </div>
         </div>
@@ -226,19 +237,27 @@
     <section class="section section--tint" id="avis" aria-labelledby="avis-titre">
       <div class="wrap">
         <p class="kicker">Avis clients</p>
-        <h2 id="avis-titre">Ce que disent nos clients</h2>
+        <h2 id="avis-titre">Retours de chantier</h2>
         <ul class="avis">
           <li class="reveal">
-            <blockquote><p>«&nbsp;Le disjoncteur sautait tous les soirs. Hugo a trouvé un défaut sur le circuit du cellier en une heure et nous a montré la pièce abîmée avant de la changer.&nbsp;»</p></blockquote>
-            <p class="avis__qui">Nathalie&nbsp;R., Ermont · dépannage, février&nbsp;2026</p>
+            <blockquote><p>«&nbsp;Le disjoncteur sautait tous les soirs. Hugo a trouvé le défaut sur le circuit du cellier en une heure et m’a montré la pièce abîmée avant de la changer.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Ghislaine&nbsp;R., Ermont · dépannage, février&nbsp;2026</p>
           </li>
           <li class="reveal">
-            <blockquote><p>«&nbsp;Devis clair, poste par poste, et le courant n’a été coupé qu’une matinée pour changer le tableau. Chaque disjoncteur est enfin étiqueté.&nbsp;»</p></blockquote>
-            <p class="avis__qui">Philippe&nbsp;G., Saint-Prix · remplacement de tableau, mars&nbsp;2026</p>
+            <blockquote><p>«&nbsp;Le devis disait une matinée sans courant, et c’est ce qu’on a eu. Chaque disjoncteur porte enfin une étiquette lisible.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Bertrand&nbsp;G., Saint-Prix · remplacement de tableau, mars&nbsp;2026</p>
           </li>
           <li class="reveal">
-            <blockquote><p>«&nbsp;Ils nous ont conseillé une borne plus petite que prévu, suffisante pour nos trajets. Pose propre, câble bien protégé le long du garage.&nbsp;»</p></blockquote>
-            <p class="avis__qui">Sophie&nbsp;et Marc&nbsp;L., Domont · borne de recharge, juin&nbsp;2026</p>
+            <blockquote><p>«&nbsp;Ils nous ont conseillé une borne moins puissante que prévu, largement suffisante pour nos trajets. Le câble est bien protégé le long du garage.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Yasmine et Cyril&nbsp;T., Domont · borne de recharge, juin&nbsp;2026</p>
+          </li>
+          <li class="reveal avis--mitige">
+            <blockquote><p>«&nbsp;Travail soigné et bien expliqué. Par contre, le chantier a pris deux jours de plus que prévu, et j’ai dû relancer pour recevoir le schéma du tableau.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Hervé&nbsp;A., Taverny · rénovation, septembre&nbsp;2026</p>
+            <div class="avis__reponse">
+              <p class="avis__de">Réponse de Laurent Mercadier</p>
+              <p>Merci Hervé. Les deux jours de plus venaient de gaines bouchées dans les cloisons, découvertes à l’ouverture&nbsp;: nous aurions dû vous prévenir dès le premier soir. Depuis, le schéma est remis le dernier jour du chantier.</p>
+            </div>
           </li>
         </ul>
         <p class="avis__note">Avis d’exemple.</p>
@@ -249,7 +268,7 @@
     <section class="section" id="faq" aria-labelledby="faq-titre">
       <div class="wrap narrow">
         <p class="kicker">Questions fréquentes</p>
-        <h2 id="faq-titre">Ce qu’on nous demande souvent</h2>
+        <h2 id="faq-titre">Vos questions avant de nous appeler</h2>
         <details>
           <summary>Faut-il refaire toute l’installation&#8239;?</summary>
           <p>Pas forcément. Après la visite, nous séparons ce qui touche à la sécurité (protections, terre, parties abîmées) de ce qui relève du confort. Vous pouvez étaler les travaux dans le temps.</p>
@@ -278,12 +297,13 @@
       <div class="wrap split">
         <div>
           <p class="kicker">Devis</p>
-          <h2 id="devis-titre">Demander un devis</h2>
+          <h2 id="devis-titre">Votre demande de devis</h2>
           <p>Décrivez vos travaux en quelques lignes et joignez une ou deux photos du tableau électrique, porte ouverte si possible, sans rien démonter.</p>
           <ul class="coord">
             <li><span>Bureau</span> <a href="tel:+33199002110">01&nbsp;99&nbsp;00&nbsp;21&nbsp;10</a></li>
             <li><span>Dépannage</span> <a href="tel:+33639982110">06&nbsp;39&nbsp;98&nbsp;21&nbsp;10</a></li>
             <li><span>E-mail</span> <a href="mailto:contact@calibre-electricite.example">contact@calibre-electricite.example</a></li>
+            <li><span>Atelier</span> 14 rue du Clos Mercier, 95680 Montlignon</li>
             <li><span>Horaires</span> du lundi au vendredi, 8&nbsp;h&nbsp;–&nbsp;18&nbsp;h&nbsp;; le samedi, 9&nbsp;h&nbsp;–&nbsp;12&nbsp;h</li>
           </ul>
           <p class="nojs note">Le formulaire s’active avec JavaScript. Vous pouvez aussi nous appeler.</p>
@@ -325,7 +345,12 @@
           </div>
           <div class="champ champ--full">
             <label for="f-photos">Photos du tableau <span class="opt">(facultatif)</span></label>
-            <input id="f-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="h-photos">
+            <div class="depot">
+              <input id="f-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="h-photos f-photos-liste">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <p class="depot__txt"><strong>Ajouter des photos</strong> <span>ou les glisser ici</span></p>
+              <p class="depot__liste" id="f-photos-liste" aria-live="polite"></p>
+            </div>
             <p class="hint" id="h-photos">Porte du tableau ouverte, sans rien démonter. Plusieurs photos possibles.</p>
           </div>
           <div class="champ">
@@ -361,7 +386,8 @@
     <div class="wrap pied__grid">
       <div>
         <p class="pied__nom"><img src="logo.svg" alt="" width="28" height="28"> Calibre <span>Électricité</span></p>
-        <p>Électricien à Montlignon (95680). Installation, rénovation, dépannage et bornes de recharge.</p>
+        <p>Électricien à Montlignon. Installation, rénovation, dépannage et bornes de recharge.</p>
+        <p>14 rue du Clos Mercier<br>95680 Montlignon<br>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <h2 class="pied__titre">Contact</h2>
@@ -381,7 +407,7 @@
     <div class="wrap legal">
       <section id="mentions" aria-labelledby="mentions-titre">
         <h2 id="mentions-titre">Mentions légales</h2>
-        <p>Calibre Électricité est une entreprise fictive, créée pour une démonstration. Ses dirigeants, ses coordonnées (numéros réservés par l’Arcep aux œuvres de fiction, adresse e-mail en .example), ses tarifs, ses avis, ses réalisations et ses qualifications (Qualifelec, IRVE, garantie décennale) sont fictifs.</p>
+        <p>Calibre Électricité est une entreprise fictive, créée pour une démonstration. Ses dirigeants, ses coordonnées (adresse inventée, numéros réservés par l’Arcep aux œuvres de fiction, adresse e-mail en .example), ses tarifs, ses avis, ses réalisations et ses qualifications (Qualifelec, IRVE, garantie décennale) sont fictifs.</p>
         <p>Site édité par Axion Studio&nbsp;: voir les <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>. Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Images d’illustration.</p>
       </section>
       <section id="confidentialite" aria-labelledby="confidentialite-titre">

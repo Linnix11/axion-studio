@@ -31,6 +31,15 @@
     });
   }
 
+  // Zone de dépôt des photos : affiche les fichiers choisis
+  document.querySelectorAll('.depot input[type="file"]').forEach(function (input) {
+    var liste = input.parentNode.querySelector('.depot__liste');
+    input.addEventListener('change', function () {
+      var noms = Array.prototype.map.call(input.files, function (f) { return f.name; });
+      liste.textContent = noms.length ? (noms.length > 1 ? noms.length + ' photos : ' : '1 photo : ') + noms.join(', ') : '';
+    });
+  });
+
   // Formulaire de devis : vérifie, puis n'envoie rien
   var form = document.getElementById('devis-form');
   if (!form) return;

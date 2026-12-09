@@ -10,7 +10,7 @@
     items.forEach(function (el) { io.observe(el); });
 
     // Cache le bouton fixe quand le formulaire est à l'écran.
-    var cta = document.querySelector('.sticky-cta');
+    var cta = document.querySelector('.barre-mobile');
     var projet = document.getElementById('projet');
     if (cta && projet) {
       new IntersectionObserver(function (entries) {

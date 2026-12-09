@@ -22,6 +22,7 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
+    <p class="demo-flag">Démo · entreprise fictive<a class="demo-flag__sortie" href="/realisations">Quitter la démo</a></p>
     <a class="top__brand" href="#accueil">Ardoise <span>&amp;</span> Sel</a>
     <nav class="top__nav" id="menu" aria-label="Navigation principale">
       <a href="#maison">La maison</a>
@@ -39,8 +40,6 @@
     </button>
   </header>
 
-  <p class="demo-flag">Démo · entreprise fictive</p>
-
   <main id="contenu">
     <section class="hero" id="accueil" aria-labelledby="hero-titre">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
@@ -55,14 +54,20 @@
         <span class="w w--m" style="--x:60%;--y:84%">nuit</span>
       </div>
       <div class="hero__inner">
-        <p class="hero__kicker">Restaurant de saison · Saint-Leu-la-Forêt</p>
-        <h1 class="hero__title" id="hero-titre">Ardoise <em>&amp;</em> Sel</h1>
-        <p class="hero__lead">Une carte courte, réécrite chaque semaine à la craie. Ce que le marché donne, le feu le termine.</p>
-        <p class="hero__horaires">Du mardi au samedi · midi et soir · fermé le samedi midi</p>
-        <div class="hero__actions">
-          <a class="btn" href="#reserver">Réserver une table</a>
-          <a class="btn btn--ghost" href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a>
+        <div class="hero__texte">
+          <p class="hero__kicker">Restaurant de saison · <span class="nowrap">Saint-Leu-la-Forêt</span></p>
+          <h1 class="hero__title" id="hero-titre">Ardoise <em>&amp;</em> Sel</h1>
+          <p class="hero__lead">Vingt-huit couverts, un four à bois et une carte de cinq ou six plats, réécrite chaque semaine selon le marché.</p>
+          <p class="hero__horaires">Du mardi au samedi · midi et soir · fermé le samedi midi</p>
+          <div class="hero__actions">
+            <a class="btn" href="#reserver">Réserver une table</a>
+            <a class="btn btn--ghost" href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a>
+          </div>
         </div>
+        <figure class="hero__photo">
+          <img src="img-1.webp" alt="La salle : tables en bois, chaises bistrot, mur en pierre apparente et suspensions allumées" width="896" height="512" fetchpriority="high" decoding="async">
+          <figcaption>La salle, une heure avant le service du soir. Le mur en pierre est d’origine.</figcaption>
+        </figure>
       </div>
       <p class="hero__scroll" aria-hidden="true"><span></span>Défiler</p>
     </section>
@@ -90,9 +95,6 @@
           </li>
         </ol>
         <div class="maison__bas">
-          <figure class="maison__photo">
-            <img src="photo-1.webp" alt="La salle du restaurant le soir : tables en bois brut, suspensions à la lumière chaude et ardoise au mur" width="896" height="512" loading="lazy" decoding="async">
-          </figure>
           <div class="maison__equipe">
             <p>Bastien Morvelle tient les fourneaux et le four à bois&nbsp;; Inès Carrade accueille en salle et choisit les vins, presque tous en biodynamie ou en agriculture biologique. Vingt-huit couverts, une cuisine ouverte sur la salle et, l’été, six tables en terrasse.</p>
             <p class="maison__signe">Bastien &amp; Inès</p>
@@ -106,19 +108,25 @@
     </div>
 
     <section class="carte" id="carte" aria-labelledby="carte-titre">
-      <div class="carte__pin">
-        <div class="wrap carte__grid">
-          <div class="carte__intro">
-            <p class="eyebrow">En ce moment</p>
-            <h2 id="carte-titre">La carte de saison</h2>
-            <p>Elle tient sur l’ardoise et bouge chaque semaine, au rythme des arrivages.</p>
+      <div class="wrap">
+        <div class="carte__intro">
+          <p class="eyebrow">En ce moment</p>
+          <h2 id="carte-titre">La carte de saison</h2>
+          <p>Elle tient sur l’ardoise et bouge chaque semaine, au rythme des arrivages. Voici celle de cette semaine.</p>
+        </div>
+        <div class="carte__grid">
+          <div class="carte__cote">
+            <figure class="carte__plat">
+              <img src="img-2.webp" alt="Joue de bœuf braisée et carottes rôties au miel, nappées d’un jus brun brillant, dans une assiette en grès gris" width="512" height="512" loading="lazy" decoding="async">
+              <figcaption>Joue de bœuf braisée toute la nuit, carottes rôties au miel. Le plat qui ne quitte pas la carte de l’hiver.</figcaption>
+            </figure>
             <dl class="formules">
               <div><dt>Midi, du mardi au vendredi</dt><dd>Entrée et plat, ou plat et dessert&nbsp;: 24&nbsp;€<br>Entrée, plat et dessert&nbsp;: 29&nbsp;€</dd></div>
               <div><dt>Le soir</dt><dd>À la carte, ou menu en quatre temps&nbsp;: 48&nbsp;€</dd></div>
               <div><dt>Au verre</dt><dd>Vins à partir de 6&nbsp;€, jus de pomme du Vexin 4&nbsp;€</dd></div>
             </dl>
-            <p class="carte__allergenes">Allergènes&nbsp;: la liste des allergènes de chaque plat est disponible sur demande. Signalez une allergie dès la réservation, on adapte. Prix nets, service compris.</p>
           </div>
+          <div class="carte__droite">
           <div class="ardoise">
             <p class="ardoise__semaine" aria-hidden="true">Sur l’ardoise</p>
             <ul class="plats">
@@ -151,6 +159,8 @@
             <svg class="ardoise__trait" viewBox="0 0 400 20" aria-hidden="true" preserveAspectRatio="none"><path d="M4 12 C 80 4, 160 18, 240 9 S 360 6, 396 11" /></svg>
             <p class="ardoise__note">Carte d’exemple pour la démonstration.</p>
           </div>
+          <p class="carte__allergenes">Allergènes&nbsp;: la liste de chaque plat est disponible sur demande. Signalez une allergie dès la réservation, on adapte. Prix nets, service compris.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -160,9 +170,13 @@
         <div class="wrap producteurs__tete">
           <p class="eyebrow">Ceux qui nous livrent</p>
           <h2 id="prod-titre">Les producteurs</h2>
-          <p>Une poignée de producteurs, presque tous à moins d’une heure de route. On les appelle par leur prénom, on connaît leurs champs, leurs bêtes et leur bateau.</p>
+          <p>Une poignée de producteurs, tous à une heure de route environ, sauf le poisson&nbsp;: il vient de Port-en-Bessin, sur la côte normande, à trois heures d’ici. On les appelle par leur prénom et on connaît leurs champs, leurs bêtes et leur bateau.</p>
         </div>
         <div class="piste">
+          <figure class="prod-photo">
+            <img src="img-3.webp" alt="Cagettes en bois remplies de poireaux fraîchement arrachés, posées au bord d’un champ par un matin gris" width="704" height="512" loading="lazy" decoding="async">
+            <figcaption>Le lundi matin aux Jardins de Malvaux, dans le Vexin&nbsp;: la récolte qui fera la carte de la semaine.</figcaption>
+          </figure>
           <article class="prod">
             <svg class="prod__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42c-8-6-12-14-10-24 6 0 12 4 14 10M24 42c6-6 9-14 7-22-5 1-8 4-9 8M24 42V20"/></svg>
             <p class="prod__metier">Le maraîcher · Vexin</p>
@@ -173,7 +187,7 @@
             <svg class="prod__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26c8-8 22-10 32-4l4-4v16l-4-4c-10 6-24 4-32-4z"/><circle cx="34" cy="24" r="1.5"/></svg>
             <p class="prod__metier">Le ligneur · Port-en-Bessin</p>
             <h3>Gaël Penvenan, pêche à la ligne</h3>
-            <p>Un petit bateau, des sorties à la journée. Il envoie un message en rentrant au port&nbsp;: ce qu’il a, c’est ce qu’on sert le lendemain.</p>
+            <p>Un petit bateau, des sorties à la journée. Il envoie un message en rentrant au port, le poisson part le soir même par transporteur frigorifique et on le sert le lendemain.</p>
           </article>
           <article class="prod">
             <svg class="prod__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30c0-8 6-14 14-14s14 6 14 14H10zM8 30h32v6H8z"/><path d="M18 22l2 4M28 21l-1 4"/></svg>
@@ -200,19 +214,20 @@
     <section class="avis" aria-labelledby="avis-titre">
       <div class="wrap">
         <p class="eyebrow">Ils sont venus</p>
-        <h2 id="avis-titre">Ce qu’en disent nos clients</h2>
+        <h2 id="avis-titre">Retours de table</h2>
         <ul class="avis__liste">
           <li>
-            <blockquote><p>«&nbsp;Une carte de cinq lignes et pas une fausse note. La joue de bœuf fondait, le coing rôti était parfait. On reviendra en saison des asperges.&nbsp;»</p></blockquote>
-            <p class="avis__qui">Claire&nbsp;M., Montmorency · dîner à deux · octobre 2026</p>
+            <blockquote><p>«&nbsp;Une carte de cinq lignes et pas une fausse note. La joue de bœuf fondait, le coing rôti était parfait. On reviendra au printemps.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Gwenaëlle&nbsp;R., Montmorency · dîner à deux · octobre 2026</p>
           </li>
           <li>
-            <blockquote><p>«&nbsp;Déjeuner d’équipe le vendredi midi&nbsp;: service rapide sans être pressé, formule à 24&nbsp;€ très généreuse. Inès nous a conseillé un vin du Jura excellent.&nbsp;»</p></blockquote>
-            <p class="avis__qui">Karim&nbsp;B., Ermont · déjeuner à six · septembre 2026</p>
+            <blockquote><p>«&nbsp;Déjeuner d’équipe un vendredi midi&nbsp;: service rapide sans être pressé, formule à 24&nbsp;€ copieuse. Inès nous a conseillé un vin du Jura que je ne connaissais pas.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Anselme&nbsp;T., Ermont · déjeuner à six · septembre 2026</p>
           </li>
           <li>
-            <blockquote><p>«&nbsp;Ma fille est allergique aux fruits à coque&nbsp;: c’était noté à la réservation et le chef est venu nous expliquer ce qu’il avait adapté. Rare et rassurant.&nbsp;»</p></blockquote>
-            <p class="avis__qui">Sophie&nbsp;L., Taverny · dîner en famille · novembre 2026</p>
+            <blockquote><p>«&nbsp;Très bon lieu jaune, mais un samedi soir complet, on a attendu le plat presque quarante minutes. Et la salle résonne quand elle est pleine.&nbsp;»</p></blockquote>
+            <p class="avis__qui">Ophélie&nbsp;M., Taverny · dîner à quatre · novembre 2026</p>
+            <p class="avis__reponse"><span>Réponse de Bastien</span>Vous avez raison pour l’attente, ce soir-là nous étions un en moins en cuisine. Depuis, on prend moins de tables à 20&nbsp;h&nbsp;30 le samedi. Pour le bruit, des panneaux en feutre sont commandés.</p>
           </li>
         </ul>
         <p class="avis__note">Avis d’exemple.</p>
@@ -225,16 +240,31 @@
           <p class="eyebrow">Infos pratiques</p>
           <h2 id="infos-titre">Nous trouver</h2>
           <dl class="infos__liste">
-            <div><dt>Adresse</dt><dd>Rue des Cendriers<br>95320 Saint-Leu-la-Forêt</dd></div>
+            <div><dt>Adresse</dt><dd>14 rue des Cendriers<br>95320 Saint-Leu-la-Forêt</dd></div>
             <div><dt>Téléphone</dt><dd><a href="tel:+33199008790">01&nbsp;99&nbsp;00&nbsp;87&nbsp;90</a></dd></div>
             <div><dt>E-mail</dt><dd><a href="mailto:contact@ardoise-et-sel.example">contact@ardoise-et-sel.example</a></dd></div>
             <div><dt>Horaires</dt><dd>Mardi au vendredi&nbsp;: 12&nbsp;h – 14&nbsp;h et 19&nbsp;h&nbsp;30 – 22&nbsp;h<br>Samedi&nbsp;: 19&nbsp;h&nbsp;30 – 22&nbsp;h&nbsp;30<br>Fermé le dimanche et le lundi</dd></div>
             <div><dt>Accès</dt><dd>Gare de Saint-Leu-la-Forêt (ligne&nbsp;H) à 8&nbsp;minutes à pied. Stationnement facile le soir dans les rues voisines. Salle de plain-pied.</dd></div>
             <div><dt>Groupes</dt><dd>Au-delà de 6 personnes, appelez-nous. La salle se privatise le samedi midi et le dimanche, de 16 à 28&nbsp;personnes.</dd></div>
+            <div><dt>Bons cadeaux</dt><dd>Un repas pour deux ou un montant libre, en vente au restaurant ou par téléphone. Valables un an.</dd></div>
           </dl>
         </div>
-        <figure class="infos__photo">
-          <img src="photo-2.webp" alt="Poireaux brûlés à la vinaigrette de noisettes, servis sur une table en bois sombre" width="512" height="512" loading="lazy" decoding="async">
+        <figure class="infos__plan">
+          <svg viewBox="0 0 400 400" role="img" aria-labelledby="plan-titre">
+            <title id="plan-titre">Plan d’accès simplifié&nbsp;: de la gare de Saint-Leu-la-Forêt au restaurant, environ 8 minutes à pied</title>
+            <g class="plan__rues">
+              <path d="M0 300 L400 250"/>
+              <path d="M60 0 L120 400"/>
+              <path d="M240 0 C230 120 260 220 300 400"/>
+              <path d="M0 140 C120 150 260 120 400 90"/>
+            </g>
+            <path class="plan__voie" d="M0 330 L400 278"/>
+            <path class="plan__trajet" d="M150 316 C165 250 190 200 225 160 S262 128 268 118"/>
+            <g class="plan__gare"><rect x="128" y="304" width="44" height="24" rx="3"/><text x="150" y="350" text-anchor="middle">Gare (ligne H)</text></g>
+            <g class="plan__resto"><circle cx="268" cy="114" r="11"/><circle cx="268" cy="114" r="4"/><text x="268" y="84" text-anchor="middle">Ardoise &amp; Sel</text></g>
+            <text class="plan__rue" x="330" y="76" text-anchor="middle" transform="rotate(-8 330 76)">rue des Cendriers</text>
+          </svg>
+          <figcaption>Plan simplifié. Environ 8&nbsp;minutes à pied depuis la gare.</figcaption>
         </figure>
       </div>
     </section>
@@ -300,7 +330,7 @@
           <h2 id="mentions-titre">Mentions légales</h2>
           <p>Ardoise &amp; Sel est une entreprise fictive, créée pour une démonstration&nbsp;: le restaurant, son adresse, son équipe, ses producteurs, sa carte et les avis présentés sont des exemples. Le numéro de téléphone appartient à une plage réservée par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
           <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
-          <p>Les photos sont des images d’illustration.</p>
+          <p>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Les photos et le plan sont des images d’illustration.</p>
         </div>
         <div id="confidentialite">
           <h2>Confidentialité</h2>
@@ -315,7 +345,8 @@
       <div class="pied__col">
         <p class="pied__nom">Ardoise <span>&amp;</span> Sel</p>
         <p>Restaurant de saison, cuisine du marché au feu de bois.</p>
-        <p>Rue des Cendriers<br>95320 Saint-Leu-la-Forêt</p>
+        <p>14 rue des Cendriers<br>95320 Saint-Leu-la-Forêt</p>
+        <p>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div class="pied__col">
         <p class="pied__titre">Contact</p>
@@ -326,8 +357,8 @@
         <p>Mardi au vendredi, midi et soir<br>Samedi soir<br>Fermé dimanche et lundi</p>
       </div>
       <div class="pied__col">
-        <p class="pied__titre">Pas loin</p>
-        <p>Saint-Prix, Taverny, Montlignon, Ermont, Montmorency, Le Plessis-Bouchard</p>
+        <p class="pied__titre">À la carte aussi</p>
+        <p>Bons cadeaux, privatisation de la salle, repas de groupe sur devis.</p>
         <p><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
       </div>
     </div>

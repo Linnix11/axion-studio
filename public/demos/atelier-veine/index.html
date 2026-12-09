@@ -20,32 +20,6 @@
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <!-- Motifs et teintes partagés par les visuels de la galerie -->
-  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="g-noyer" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#7a4f2e"/><stop offset="1" stop-color="#3f2617"/>
-      </linearGradient>
-      <linearGradient id="g-noyer-d" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#4a2e1b"/><stop offset="1" stop-color="#2c1a0f"/>
-      </linearGradient>
-      <linearGradient id="g-chene" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#dcbf93"/><stop offset="1" stop-color="#b08758"/>
-      </linearGradient>
-      <linearGradient id="g-chene-d" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#a27a4c"/><stop offset="1" stop-color="#7f5c37"/>
-      </linearGradient>
-      <linearGradient id="g-frene" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#eadabd"/><stop offset="1" stop-color="#cdb289"/>
-      </linearGradient>
-      <pattern id="grain" width="160" height="22" patternUnits="userSpaceOnUse">
-        <path d="M0 5 C40 1 80 10 160 5" fill="none" stroke="#2b170b" stroke-opacity=".16" stroke-width="1"/>
-        <path d="M0 13 C50 9 100 17 160 12" fill="none" stroke="#2b170b" stroke-opacity=".1" stroke-width="1.4"/>
-        <path d="M0 19 C30 21 120 15 160 19" fill="none" stroke="#2b170b" stroke-opacity=".08" stroke-width=".8"/>
-      </pattern>
-    </defs>
-  </svg>
-
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="Atelier Veine, retour en haut">
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
@@ -72,7 +46,7 @@
     <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu">
       <span class="hdr-menu-ico" aria-hidden="true"></span><span class="hdr-menu-txt">Menu</span>
     </button>
-    <p class="demo-badge">Démo · entreprise fictive</p>
+    <p class="demo-badge">Démo · entreprise fictive<a class="demo-sortie" href="/realisations">Quitter la démo</a></p>
   </header>
 
   <main id="contenu" tabindex="-1">
@@ -83,11 +57,11 @@
         <div class="hero-inner">
           <p class="eyebrow">Ébéniste à Andilly · Val-d’Oise</p>
           <h1 class="hero-title" id="hero-title">
-            <span class="line"><span class="w">Le</span> <span class="w">bois</span> <span class="w">garde</span></span>
-            <span class="line"><span class="w">la</span> <span class="w w-em">mémoire</span></span>
-            <span class="line"><span class="w">du</span> <span class="w">geste.</span></span>
+            <span class="line"><span class="w">Meubles</span></span>
+            <span class="line"><span class="w w-em">sur</span> <span class="w w-em">mesure,</span></span>
+            <span class="line"><span class="w">faits</span> <span class="w">à</span> <span class="w">Andilly.</span></span>
           </h1>
-          <p class="hero-sub">Meubles sur mesure, agencements intérieurs et restauration de pièces anciennes. Dessinés pour un lieu, fabriqués à la main, posés avec soin.</p>
+          <p class="hero-sub">Tables, bibliothèques, cuisines, dressings, et restauration de meubles anciens. Mathis Lavergnac vient mesurer chez vous, fabrique à l’atelier et pose lui-même.</p>
           <p class="hero-cta">
             <a class="btn btn-light" href="#devis">Parler de votre projet</a>
             <a class="btn btn-ghost" href="#pieces">Pièces et tarifs</a>
@@ -98,9 +72,9 @@
 
       <section class="geste" id="geste" aria-labelledby="geste-title">
         <div class="geste-inner">
-          <p class="kicker">01 · Le geste</p>
+          <p class="kicker">Le geste</p>
           <h2 class="split-title" id="geste-title">Lire le fil avant de couper.</h2>
-          <p class="geste-lead">Chaque planche a un sens, une tension, un caractère. Avant de tracer la moindre cote, on la regarde sous une lumière rasante&nbsp;: c’est elle qui montre les nœuds, les contrefils et les veines qui feront la beauté d’un plateau. Le reste est affaire de patience.</p>
+          <p class="geste-lead">Avant de tracer une cote, Mathis regarde chaque planche sous une lumière rasante. On y voit les nœuds, les contrefils et les veines. Ensuite, il place chaque pièce pour que le plus beau du bois tombe sur le dessus du plateau ou sur la face des tiroirs.</p>
           <dl class="gestes">
             <div><dt>Choisir</dt><dd>Les bois massifs sont sélectionnés planche par planche, en fonction de la pièce et de l’usage.</dd></div>
             <div><dt>Assembler</dt><dd>Tenons, mortaises, queues d’aronde&nbsp;: des liaisons faites pour durer, et pour se réparer.</dd></div>
@@ -115,11 +89,11 @@
         <p class="band-row">Sur mesure · Agencement · Restauration · Sur mesure · Agencement · Restauration ·</p>
       </div>
       <div class="wrap">
-        <p class="kicker">02 · L’atelier</p>
+        <p class="kicker">L’atelier</p>
         <h2 class="split-title" id="atelier-title">Ce que fait l’atelier</h2>
         <div class="atelier-intro">
           <figure class="atelier-photo">
-            <img src="photo-1.webp" alt="Établi de l’atelier : plateau de noyer massif huilé en lumière rasante, rabot à main et copeaux" width="896" height="512" loading="lazy" decoding="async">
+            <img src="photo-1.webp" alt="L’atelier : établi en bois massif devant la fenêtre, un bol tourné posé dessus, outils à main rangés au mur" width="896" height="512" loading="lazy" decoding="async">
           </figure>
           <div class="atelier-bio">
             <p class="atelier-bio-lead">Mathis Lavergnac a ouvert l’atelier à Andilly en 2014, après dix ans chez des ébénistes et des restaurateurs de meubles à Paris.</p>
@@ -163,20 +137,20 @@
     <section class="methode" id="methode" aria-labelledby="methode-title">
       <div class="methode-inner">
         <div class="methode-head">
-          <p class="kicker">03 · La méthode</p>
-          <h2 class="split-title" id="methode-title">En quatre temps, sans surprise.</h2>
+          <p class="kicker">La méthode</p>
+          <h2 class="split-title" id="methode-title">De la première visite à la pose</h2>
           <div class="methode-bar" aria-hidden="true"><i></i></div>
         </div>
         <ol class="steps">
           <li class="step">
             <span class="step-num" aria-hidden="true">01</span>
-            <h3>Visite</h3>
+            <h3>Visite chez vous</h3>
             <p class="step-delai">Sous deux semaines</p>
             <p>On vient voir le lieu, la lumière, les contraintes. On prend les mesures et on écoute ce que la pièce doit vous apporter au quotidien.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">02</span>
-            <h3>Plan et devis</h3>
+            <h3>Plan coté et devis</h3>
             <p class="step-delai">Sous dix jours après la visite</p>
             <p>Vous recevez un plan coté, une proposition d’essence et de finition, et un devis détaillé, gratuit. On ajuste jusqu’à ce que tout soit clair&nbsp;; un acompte de 30&nbsp;% lance la fabrication.</p>
           </li>
@@ -198,116 +172,61 @@
 
     <section class="pieces" id="pieces" aria-labelledby="pieces-title">
       <div class="pieces-head">
-        <p class="kicker">04 · Pièces et tarifs</p>
-        <h2 class="split-title" id="pieces-title">Des pièces pensées pour durer</h2>
-        <p class="pieces-note">Croquis d’atelier des pièces les plus demandées. Tarifs indicatifs TTC, livraison et pose comprises dans le Val-d’Oise&nbsp;; chaque projet fait l’objet d’un devis gratuit après visite.</p>
+        <p class="kicker">Pièces et tarifs</p>
+        <h2 class="split-title" id="pieces-title">Quelques pièces, et leur prix</h2>
+        <p class="pieces-note">Des meubles sortis de l’atelier cette année. Tarifs indicatifs TTC, livraison et pose comprises dans le Val-d’Oise&nbsp;; chaque projet fait l’objet d’un devis gratuit après visite.</p>
       </div>
       <div class="gallery-track">
-        <figure class="piece">
-          <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’une table de repas en noyer">
-            <ellipse cx="200" cy="262" rx="160" ry="9" fill="#2b1d14" opacity=".14"/>
-            <path d="M92 150 L82 258 L92 258 L106 150 Z" fill="url(#g-noyer-d)"/>
-            <path d="M310 150 L318 258 L308 258 L296 150 Z" fill="url(#g-noyer-d)"/>
-            <path d="M70 128 L330 128 L352 146 L48 146 Z" fill="url(#g-noyer)"/>
-            <path d="M70 128 L330 128 L352 146 L48 146 Z" fill="url(#grain)"/>
-            <rect x="48" y="146" width="304" height="12" fill="url(#g-noyer-d)"/>
-            <path d="M64 158 L52 262 L66 262 L82 158 Z" fill="url(#g-noyer)"/>
-            <path d="M336 158 L348 262 L334 262 L318 158 Z" fill="url(#g-noyer)"/>
-            <path d="M82 166 L318 166" stroke="#2c1a0f" stroke-width="6"/>
-          </svg>
-          <figcaption><span class="tag">Noyer massif · 220 × 95 cm</span><strong>Table de repas en noyer</strong><span>Plateau massif aux chants adoucis, piétement fuselé.</span><span class="prix">À partir de 3&#8239;400&nbsp;€</span></figcaption>
+        <figure class="piece" style="--ar: 1.75">
+          <img src="img-1.webp" alt="Table de repas en noyer massif aux pieds fuselés, finition huilée mate, avec quatre chaises blanches dans une salle à manger claire au parquet de chêne" width="896" height="512" loading="lazy" decoding="async">
+          <figcaption><span class="tag">Noyer massif · 220 × 95 cm</span><strong>Table de repas en noyer</strong><span>Plateau massif aux chants adoucis, piétement fuselé. Celle-ci est partie à Montlignon en juin.</span><span class="prix">À partir de 3&#8239;400&nbsp;€</span></figcaption>
         </figure>
-        <figure class="piece">
-          <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’une bibliothèque murale en chêne">
-            <ellipse cx="200" cy="270" rx="140" ry="7" fill="#2b1d14" opacity=".12"/>
-            <rect x="86" y="30" width="228" height="238" fill="url(#g-chene-d)"/>
-            <rect x="96" y="40" width="208" height="222" fill="#5a4330" opacity=".35"/>
-            <g fill="url(#g-chene)">
-              <rect x="86" y="30" width="228" height="10"/><rect x="86" y="94" width="228" height="8"/>
-              <rect x="86" y="156" width="228" height="8"/><rect x="86" y="218" width="228" height="8"/>
-              <rect x="86" y="260" width="228" height="10"/><rect x="198" y="40" width="6" height="220"/>
-            </g>
-            <g opacity=".85">
-              <rect x="104" y="58" width="12" height="36" fill="#7d6a58"/><rect x="118" y="52" width="10" height="42" fill="#a48e74"/>
-              <rect x="130" y="62" width="14" height="32" fill="#5a4a3c"/><rect x="212" y="70" width="40" height="24" fill="#8c7761"/>
-              <rect x="226" y="120" width="10" height="36" fill="#5a4a3c"/><rect x="238" y="114" width="12" height="42" fill="#a48e74"/>
-              <rect x="252" y="124" width="9" height="32" fill="#7d6a58"/><circle cx="140" cy="198" r="14" fill="#c9b49a"/>
-              <rect x="108" y="178" width="8" height="40" fill="#7d6a58"/><rect x="250" y="186" width="34" height="32" fill="#9c8670"/>
-            </g>
-            <rect x="86" y="30" width="228" height="10" fill="url(#grain)"/>
-          </svg>
-          <figcaption><span class="tag">Chêne massif · sur mesure</span><strong>Bibliothèque murale en chêne</strong><span>Montants et tablettes ajustés à l’alcôve, sans fixation visible.</span><span class="prix">À partir de 1&#8239;400&nbsp;€ le mètre linéaire</span></figcaption>
+        <figure class="piece" style="--ar: 1.375">
+          <img src="img-2.webp" alt="Bibliothèque en chêne du sol au plafond de part et d’autre d’une cheminée en bois mouluré, étagères chargées de livres" width="704" height="512" loading="lazy" decoding="async">
+          <figcaption><span class="tag">Chêne massif · sur mesure</span><strong>Bibliothèque d’alcôve en chêne</strong><span>Montants ajustés aux murs, qui ne sont jamais droits. Aucune fixation visible.</span><span class="prix">À partir de 1&#8239;400&nbsp;€ le mètre linéaire</span></figcaption>
         </figure>
-        <figure class="piece">
-          <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’une commode ancienne restaurée">
-            <ellipse cx="200" cy="262" rx="140" ry="8" fill="#2b1d14" opacity=".14"/>
-            <rect x="72" y="92" width="256" height="14" rx="3" fill="url(#g-noyer)"/>
-            <rect x="72" y="92" width="256" height="14" rx="3" fill="url(#grain)"/>
-            <rect x="82" y="106" width="236" height="136" fill="url(#g-noyer-d)"/>
-            <g fill="url(#g-noyer)" stroke="#2a180d" stroke-width="1.5">
-              <rect x="94" y="116" width="212" height="34" rx="2"/><rect x="94" y="158" width="212" height="34" rx="2"/><rect x="94" y="200" width="212" height="34" rx="2"/>
-            </g>
-            <g fill="url(#grain)"><rect x="94" y="116" width="212" height="34"/><rect x="94" y="158" width="212" height="34"/><rect x="94" y="200" width="212" height="34"/></g>
-            <g fill="#c9a46a"><circle cx="150" cy="133" r="4"/><circle cx="250" cy="133" r="4"/><circle cx="150" cy="175" r="4"/><circle cx="250" cy="175" r="4"/><circle cx="150" cy="217" r="4"/><circle cx="250" cy="217" r="4"/></g>
-            <path d="M86 242 L92 262 L100 262 L102 242 Z M314 242 L308 262 L300 262 L298 242 Z" fill="url(#g-noyer-d)"/>
-          </svg>
-          <figcaption><span class="tag">Restauration</span><strong>Commode restaurée</strong><span>Assemblages repris, placage recollé, patine conservée.</span><span class="prix">Diagnostic offert, travaux à partir de 450&nbsp;€</span></figcaption>
+        <figure class="piece" style="--ar: 1.375">
+          <img src="img-3.webp" alt="Commode basse en chêne clair à neuf tiroirs et poignées en bois, contre un mur blanc, une lampe et un vase posés dessus" width="704" height="512" loading="lazy" decoding="async">
+          <figcaption><span class="tag">Chêne · tiroirs à queues d’aronde</span><strong>Commode sur mesure</strong><span>Tiroirs assemblés à la main, en queues d’aronde, sur coulisses en bois.</span><span class="prix">À partir de 2&#8239;600&nbsp;€</span></figcaption>
         </figure>
-        <figure class="piece">
-          <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’un banc d’entrée en frêne">
-            <ellipse cx="200" cy="258" rx="165" ry="8" fill="#2b1d14" opacity=".12"/>
-            <rect x="44" y="150" width="312" height="18" rx="4" fill="url(#g-frene)"/>
-            <rect x="44" y="150" width="312" height="18" rx="4" fill="url(#grain)"/>
-            <rect x="62" y="168" width="18" height="88" fill="#c2a47a"/><rect x="320" y="168" width="18" height="88" fill="#c2a47a"/>
-            <rect x="80" y="226" width="240" height="8" fill="#b8996e"/>
-            <g fill="#d6bf98"><rect x="100" y="234" width="64" height="20" rx="2"/><rect x="236" y="236" width="56" height="18" rx="2"/></g>
-          </svg>
-          <figcaption><span class="tag">Frêne massif · 140 cm</span><strong>Banc d’entrée en frêne</strong><span>Assise d’un seul tenant, étagère basse pour les chaussures.</span><span class="prix">À partir de 980&nbsp;€</span></figcaption>
-        </figure>
-        <figure class="piece">
-          <svg viewBox="0 0 400 300" role="img" aria-label="Dessin d’un dressing aménagé sous une pente de toit">
-            <path d="M50 272 L50 176 L190 54 L350 54 L350 272 Z" fill="url(#g-chene)"/>
-            <path d="M50 272 L50 176 L190 54 L350 54 L350 272 Z" fill="url(#grain)"/>
-            <path d="M50 272 L50 176 L190 54 L350 54 L350 272 Z" fill="none" stroke="#7f5c37" stroke-width="3"/>
-            <g stroke="#8d6a42" stroke-width="2"><path d="M136 101 L136 272"/><path d="M243 54 L243 272"/></g>
-            <g fill="#4a2e1b"><rect x="124" y="170" width="4" height="34" rx="2"/><rect x="146" y="170" width="4" height="34" rx="2"/><rect x="231" y="170" width="4" height="34" rx="2"/><rect x="253" y="170" width="4" height="34" rx="2"/></g>
-            <path d="M50 236 L350 236" stroke="#8d6a42" stroke-width="2"/>
-          </svg>
-          <figcaption><span class="tag">Chêne · agencement</span><strong>Dressing sous pente</strong><span>Portes suivant l’angle du toit, tiroirs bas sur coulisses.</span><span class="prix">À partir de 3&#8239;800&nbsp;€</span></figcaption>
-        </figure>
+        <div class="piece piece--liste">
+          <p class="tag">Aussi demandé</p>
+          <dl class="tarifs">
+            <div><dt>Restauration d’une commode ou d’un buffet</dt><dd>Diagnostic offert, travaux à partir de 450&nbsp;€</dd></div>
+            <div><dt>Banc d’entrée en frêne, 140&nbsp;cm</dt><dd>À partir de 980&nbsp;€</dd></div>
+            <div><dt>Dressing sous pente en chêne</dt><dd>À partir de 3&#8239;800&nbsp;€</dd></div>
+            <div><dt>Cuisine en bois massif</dt><dd>Sur devis, à partir de 14&#8239;000&nbsp;€</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
     <section class="realisations" id="realisations" aria-labelledby="real-title">
-      <div class="wrap real-grid">
-        <div class="real-texte">
-          <p class="kicker">05 · Réalisations récentes</p>
-          <h2 class="split-title" id="real-title">Trois chantiers de l’année</h2>
-          <ul class="real-liste">
-            <li><strong>Bibliothèque d’alcôve en chêne</strong><span>Montmorency · 2026 · 7 semaines de la visite à la pose</span></li>
-            <li><strong>Cuisine en noyer et chêne, plan en pierre</strong><span>Saint-Prix · 2025 · 10 semaines</span></li>
-            <li><strong>Restauration d’une commode Louis-Philippe</strong><span>Eaubonne · 2025 · 3 semaines</span></li>
-          </ul>
-        </div>
-        <figure class="real-photo">
-          <img src="photo-2.webp" alt="Plateau en chêne massif poncé, fil du bois bien visible" width="704" height="512" loading="lazy" decoding="async">
-          <figcaption>Plateau en chêne massif, poncé à la main avant huilage.</figcaption>
-        </figure>
+      <div class="wrap">
+        <p class="kicker">Réalisations</p>
+        <h2 class="split-title" id="real-title">Livrés cette année</h2>
+        <ul class="real-liste">
+          <li><strong>Bibliothèque d’alcôve en chêne</strong><span>Montmorency · mars 2026 · 7 semaines de la visite à la pose</span></li>
+          <li><strong>Table de repas en noyer, 220&nbsp;cm</strong><span>Montlignon · juin 2026 · 8 semaines</span></li>
+          <li><strong>Cuisine en noyer et chêne, plan en pierre</strong><span>Saint-Prix · septembre 2026 · 10 semaines</span></li>
+          <li><strong>Restauration d’une commode Louis-Philippe</strong><span>Eaubonne · octobre 2026 · 3 semaines</span></li>
+        </ul>
       </div>
       <div class="wrap avis">
-        <h3 class="avis-titre">Ce qu’en disent nos clients</h3>
+        <h3 class="avis-titre">Leur avis, une fois le meuble chez eux</h3>
         <ul class="avis-liste">
           <li>
             <blockquote><p>«&nbsp;La bibliothèque épouse l’alcôve au millimètre alors que rien n’était d’équerre. Mathis a tenu le délai annoncé et laissé l’appartement propre.&nbsp;»</p></blockquote>
-            <p class="avis-qui">Anne&nbsp;D., Montmorency · bibliothèque sur mesure · mars 2026</p>
+            <p class="avis-qui">Bérengère&nbsp;L., Montmorency · bibliothèque sur mesure · mars 2026</p>
           </li>
           <li>
             <blockquote><p>«&nbsp;La commode de ma grand-mère avait perdu deux pieds et son placage se décollait. Elle a retrouvé sa place dans l’entrée, avec sa patine.&nbsp;»</p></blockquote>
-            <p class="avis-qui">Jean-Marc&nbsp;R., Eaubonne · restauration · novembre 2025</p>
+            <p class="avis-qui">Firmin&nbsp;J., Eaubonne · restauration · octobre 2026</p>
           </li>
           <li>
-            <blockquote><p>«&nbsp;Plan coté, échantillons de noyer, devis clair&nbsp;: on savait exactement ce qu’on allait recevoir. La table est magnifique.&nbsp;»</p></blockquote>
-            <p class="avis-qui">Léa et Thomas&nbsp;P., Montlignon · table de repas · juin 2026</p>
+            <blockquote><p>«&nbsp;Belle cuisine, très bien finie. Seul bémol&nbsp;: deux semaines de plus que prévu, parce que le plan en pierre est arrivé en retard chez le marbrier.&nbsp;»</p></blockquote>
+            <p class="avis-qui">Ysaline&nbsp;K., Saint-Prix · cuisine · septembre 2026</p>
+            <p class="avis-reponse"><span>Réponse de Mathis</span>C’est vrai, et j’aurais dû vous prévenir plus tôt. Désormais je commande la pierre dès la signature du devis, et plus après la fabrication des caissons.</p>
           </li>
         </ul>
         <p class="avis-note">Avis d’exemple.</p>
@@ -317,8 +236,8 @@
     <section class="devis" id="devis" aria-labelledby="devis-title">
       <div class="wrap devis-grid">
         <div class="devis-intro">
-          <p class="kicker">06 · Votre projet</p>
-          <h2 class="split-title" id="devis-title">Demander un devis</h2>
+          <p class="kicker">Votre projet</p>
+          <h2 class="split-title" id="devis-title">Parlons de votre meuble</h2>
           <p>Décrivez votre projet en quelques lignes. Des dimensions approximatives suffisent pour commencer&nbsp;: tout sera mesuré précisément lors de la visite.</p>
           <p>Réponse sous 48&nbsp;h ouvrées. Vous préférez appeler&nbsp;? <a href="tel:+33199001820">01&nbsp;99&nbsp;00&nbsp;18&nbsp;20</a> ou <a href="tel:+33639981820">06&nbsp;39&nbsp;98&nbsp;18&nbsp;20</a>, du lundi au vendredi.</p>
         </div>
@@ -367,7 +286,10 @@
           </div>
           <div class="field field-wide">
             <label for="f-photos">Photos du lieu ou du meuble <span class="hint">(facultatif)</span></label>
-            <input id="f-photos" name="photos" type="file" accept="image/*" multiple>
+            <div class="depot">
+              <input id="f-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="f-photos-aide">
+              <p class="depot-aide" id="f-photos-aide">Une photo de l’endroit, même prise au téléphone, aide beaucoup à préparer la visite.</p>
+            </div>
           </div>
           <div class="field-wide form-actions">
             <button class="btn btn-light" type="submit">Envoyer la demande</button>
@@ -384,7 +306,7 @@
           <h2 id="mentions-title">Mentions légales</h2>
           <p>Atelier Veine est une entreprise fictive, créée pour une démonstration&nbsp;: l’atelier, Mathis Lavergnac, les réalisations, les tarifs et les avis présentés sont des exemples. Les qualifications et assurances citées sont fictives, comme l’entreprise. Les numéros de téléphone appartiennent aux plages réservées par l’Arcep aux œuvres de fiction et l’adresse e-mail utilise un domaine réservé, qui n’appartient à personne.</p>
           <p>Site édité par Axion Studio&nbsp;: <a href="https://axionstudio.fr/mentions-legales">mentions légales d’Axion Studio</a>.<br>Hébergeur&nbsp;: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
-          <p>Photos et croquis&nbsp;: images d’illustration.</p>
+          <p>SIRET&nbsp;: entreprise fictive, pas de numéro.<br>Photos&nbsp;: images d’illustration.</p>
         </div>
         <div id="confidentialite">
           <h2>Confidentialité</h2>
@@ -399,7 +321,8 @@
       <div>
         <p class="footer-brand">Atelier Veine</p>
         <p>Ébéniste, menuiserie d’agencement et restauration de meubles.</p>
-        <p>95580 Andilly · visites de l’atelier sur rendez-vous</p>
+        <p>6 chemin des Scieurs, 95580 Andilly<br>Visites de l’atelier sur rendez-vous</p>
+        <p>SIRET&nbsp;: entreprise fictive, pas de numéro</p>
       </div>
       <div>
         <p class="footer-title">Contact</p>
