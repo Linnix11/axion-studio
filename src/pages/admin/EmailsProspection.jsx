@@ -1,7 +1,8 @@
 // E-mails de prospection : les e-mails rédigés par les agents, à relire (et corriger) puis à envoyer d'un clic,
-// depuis la boîte d'Arthur, par l'API Mail de Hostinger. Rien ne part sans ce clic ; un seul e-mail par entreprise et par adresse.
-// Envoi groupé : les e-mails cochés entrent dans une file d'envoi espacé (étalés sur la journée selon le plafond, jours ouvrés de 9 h à 18 h,
-// plafond par jour réglable dans les Paramètres), traitée par n8n toutes les 5 minutes et, en secours, par cet onglet tant qu'il est ouvert.
+// depuis la boîte d'Arthur, par l'API Mail de Hostinger. Un seul e-mail par entreprise et par adresse.
+// Envoi groupé : les e-mails cochés entrent dans une file d'envoi espacé (écart et plafond par jour réglables dans les Paramètres,
+// jours ouvrés de 9 h à 18 h), traitée par n8n toutes les 5 minutes et, en secours, par cet onglet tant qu'il est ouvert.
+// Envoi automatique (Paramètres, non par défaut) : les e-mails prêts entrent seuls dans la file, sans relecture ; bouton pour le couper ici.
 // Serveur : public/api/crm/_crm_emails.php, _crm_brouillons.php et _crm_envoi_file.php.
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
@@ -12,8 +13,11 @@ import { petit } from './n8n'
 import { Actions, EtatChargement, lienFiche, signalerMaj, useDonnees, useEnvoi } from './Taches'
 
 const NB = '\u00a0'
+const NNB = '\u202f'
 /** Passage de secours depuis l'onglet ouvert (le serveur ne fait rien si ce n'est pas l'heure). */
 const SECOURS_MS = 60_000
+/** Réglages de l'envoi, dans les Paramètres (le champ « Envoi automatique » reçoit le focus). */
+const LIEN_REGLAGE = '?vue=parametres#param-envoi_auto'
 
 /** Ce qu'il faut faire pour brancher la clé d'API Hostinger (affiché tant que l'envoi n'est pas possible). */
 export function Branchement({ boite, message, titre = 'L’envoi n’est pas encore possible', suite = 'Vous pouvez déjà relire les e-mails ci-dessous.' }) {
@@ -155,7 +159,12 @@ function FileEnvoi({ f }) {
         <h3 id="file-titre" className="text-xl">Envoi programmé</h3>
         <p className="text-sm"><strong>{f.envoyes_aujourdhui}</strong> envoyé{f.envoyes_aujourdhui > 1 ? 's' : ''} aujourd’hui, sur {f.par_jour} au plus</p>
       </div>
-      <p className="mt-1 mb-4 text-sm text-muted">Les e-mails sont étalés sur la journée (environ un toutes les {f.ecart_minutes}{NB}minutes), du lundi au vendredi de 9{NB}h à 18{NB}h. Le nombre par jour se règle dans les Paramètres.</p>
+      <p className="mt-1 mb-4 text-sm text-muted">
+        Un e-mail toutes les {f.ecart_minutes}{NB}minutes environ (l’écart varie un peu pour paraître naturel), {f.par_jour} par jour au plus,
+        du lundi au vendredi de 9{NB}h à 18{NB}h.
+        {f.ecart_minutes < f.n8n_minutes && ` Avec n8n, un e-mail toutes les ${f.n8n_minutes}${NB}minutes au plus vite.`}
+        {' '}Le rythme et le nombre par jour se règlent dans les <Link to={LIEN_REGLAGE} className="text-pen underline">Paramètres</Link>.
+      </p>
       {erreur && <Alert>{erreur}</Alert>}
 
       {f.pause && (
@@ -203,7 +212,10 @@ function FileEnvoi({ f }) {
               <button type="button" className={petit} disabled={!!envoi} onClick={() => setConfirmerTout(true)}>Tout annuler</button>
             ) : (
               <>
-                <span className="text-sm" role="status">Annuler les {n(attente.filter(a => a.statut === 'en_attente').length, 'e-mail', 'e-mails')} pas encore partis{NB}?</span>
+                <span className="text-sm" role="status">
+                  Annuler les {n(attente.filter(a => a.statut === 'en_attente').length, 'e-mail', 'e-mails')} pas encore partis{NNB}?
+                  {f.auto?.actif && ' L’envoi automatique ne les remettra pas en file.'}
+                </span>
                 <button type="button" className={btn.primary} disabled={!!envoi} onClick={() => agir('tout', '/envoi-file/annuler-tout')}>
                   {envoi === 'tout' ? 'Annulation…' : 'Oui, tout annuler'}
                 </button>
@@ -246,6 +258,68 @@ function FileEnvoi({ f }) {
   )
 }
 
+/** Envoi automatique : combien partiront tout seuls et quand, ceux qu'il écarte, et le bouton pour le couper vite. */
+function EnvoiAuto({ auto, pause }) {
+  const [envoi, setEnvoi] = useState(false)
+  const [erreur, setErreur] = useState('')
+  const [coupe, setCoupe] = useState(null)
+  if (!auto) return null
+  const reglage = <Link to={LIEN_REGLAGE} className="text-pen underline">Paramètres</Link>
+  if (!auto.actif) {
+    return (
+      <>
+        {coupe && (
+          <Alert tone="ok">
+            Envoi automatique coupé{NB}: plus aucun e-mail n’entre seul dans la file.
+            {coupe.annules > 0 && ` ${n(coupe.annules, 'e-mail qu’il avait mis en file a été retiré', 'e-mails qu’il avait mis en file ont été retirés')}${NNB}; ceux que vous avez cochés vous-même partent toujours.`}
+          </Alert>
+        )}
+        <p className="mb-4 text-sm text-muted">Envoi automatique{NB}: désactivé, chaque e-mail attend votre clic. Il se règle dans les {reglage}.</p>
+      </>
+    )
+  }
+  const couper = async () => {
+    setEnvoi(true); setErreur('')
+    try { setCoupe(await crm.post('/envoi-file/auto/couper', {})); signalerMaj() }
+    catch (e) { setErreur(e.message) }
+    finally { setEnvoi(false) }
+  }
+  const nb = auto.a_venir || 0
+  return (
+    <section aria-labelledby="auto-titre" className="mb-6 rounded-md border-2 border-pen bg-paper p-4 sm:p-5">
+      {erreur && <Alert>{erreur}</Alert>}
+      <h3 id="auto-titre" className="text-xl">Envoi automatique activé</h3>
+      <p className="mt-1 text-lg font-medium" role="status">
+        {nb ? `${n(nb, 'e-mail partira', 'e-mails partiront')} tout seul${nb > 1 ? 's' : ''}` : 'Aucun e-mail prêt pour le moment'}
+        {nb > 0 && !pause && auto.prochain_texte ? `, prochain ${auto.prochain_texte}` : ''}
+        {nb > 0 && pause ? ', dès que l’envoi aura repris' : ''}.
+      </p>
+      <p className="mt-2 max-w-[70ch] text-sm text-muted">
+        Chaque e-mail prêt (prospect à contacter, adresse publiée, e-mail rédigé, démo vérifiée) part tout seul, au rythme réglé, sans passer
+        par la relecture. Il entre dans la file au plus deux jours d’envoi à l’avance. Réglage dans les {reglage}.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" className={btn.primary} disabled={envoi} onClick={couper}>{envoi ? 'Coupure…' : 'Couper l’envoi automatique'}</button>
+        <span className="text-sm text-muted">Les e-mails qu’il a mis en file et qui ne sont pas partis sont retirés.</span>
+      </div>
+      {auto.nb_refuses > 0 && (
+        <details className="mt-4">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold">Écartés par l’envoi automatique ({auto.nb_refuses})</summary>
+          <p className="mb-2 text-sm text-muted">Ils ne partiront pas tout seuls. Corrigez la fiche{NB}: l’e-mail est réexaminé dès que son texte change. Vous pouvez aussi le relire et l’envoyer vous-même.</p>
+          <ul className="space-y-2">
+            {auto.refuses.map(x => (
+              <li key={x.id} className="rounded-md border border-rule bg-paper-2 px-3 py-2 text-sm">
+                <Link to={lienFiche(x.id)} className="font-semibold hover:text-pen hover:underline">{x.nom}</Link>
+                <span className="block break-words">{x.raison}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  )
+}
+
 /** Case à cocher d'une ligne : 44 px de cible, nom lu par les lecteurs d'écran. */
 function Case({ id, nom, coche, desactive, onChange }) {
   return (
@@ -273,22 +347,24 @@ export default function EmailsProspection() {
   const tous = possibles.length > 0 && choisis.length === possibles.length
   const nbAttente = file.donnees?.en_attente?.length || 0
   const enPause = !!file.donnees?.pause
+  const auto = !!file.donnees?.auto?.actif
 
   useEffect(() => { if (toutRef.current) toutRef.current.indeterminate = choisis.length > 0 && !tous })
 
-  // Secours : tant que l'onglet est ouvert et que des e-mails attendent, un passage par minute (ne fait rien si ce n'est pas l'heure)
+  // Secours : tant que l'onglet est ouvert et que des e-mails attendent (ou que l'envoi automatique est activé), un passage par minute
+  // (ne fait rien si ce n'est pas l'heure)
   useEffect(() => {
-    if (!nbAttente || enPause) return
+    if ((!nbAttente && !auto) || enPause) return
     let actif = true
     const minuteur = setInterval(async () => {
       try {
         const r = await crm.post('/envoi-file/passage', {})
         if (!actif) return
-        if (r.envoye || r.etat === 'erreur' || r.etat === 'pause') signalerMaj(); else rechargerFile()
+        if (r.envoye || r.etat === 'erreur' || r.etat === 'pause' || r.auto?.mis_en_file || r.auto?.annules) signalerMaj(); else rechargerFile()
       } catch { /* sans gravité : n8n ou le passage suivant prendra le relais */ }
     }, SECOURS_MS)
     return () => { actif = false; clearInterval(minuteur) }
-  }, [nbAttente, enPause, rechargerFile])
+  }, [nbAttente, auto, enPause, rechargerFile])
 
   const cocher = (id, oui) => setCoches(c => { const x = new Set(c); if (oui) x.add(id); else x.delete(id); return x })
   const toutCocher = oui => setCoches(oui ? new Set(possibles) : new Set())
@@ -299,7 +375,7 @@ export default function EmailsProspection() {
       <p className="mt-1 mb-6 max-w-[70ch] text-muted">
         Les e-mails préparés pour les prospects qui ont publié leur adresse. Relisez-en un et envoyez-le tout de suite, ou cochez-en plusieurs{NB}:
         ils partiront un par un, espacés de quelques minutes, depuis {donnees?.boite || 'votre boîte'}. Une relance est ajoutée à vos tâches
-        7 jours après chaque envoi. Rien ne part sans votre clic.
+        7 jours après chaque envoi. {auto ? `L’envoi automatique est activé${NB}: les e-mails prêts partent aussi sans votre clic.` : 'Rien ne part sans votre clic.'}
       </p>
 
       <EtatChargement chargement={chargement && !donnees} erreur={erreur} recharger={recharger} />
@@ -307,6 +383,7 @@ export default function EmailsProspection() {
       {programme && <Alert tone="ok">C’est programmé{NB}: {programme.resume}</Alert>}
       {donnees && !donnees.pret && <Branchement boite={donnees.boite} message={donnees.message} />}
       {file.erreur && <Alert>La file d’envoi n’a pas pu être chargée{NB}: {file.erreur}</Alert>}
+      {file.donnees && <EnvoiAuto auto={file.donnees.auto} pause={enPause} />}
       {file.donnees && <FileEnvoi f={file.donnees} />}
 
       {donnees && liste.length === 0 && <Vide titre="Aucun e-mail à envoyer">Les prochains arriveront avec la prochaine tournée de prospection.</Vide>}

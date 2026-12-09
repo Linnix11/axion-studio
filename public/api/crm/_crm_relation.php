@@ -607,17 +607,31 @@ function crm_rel_textes_par_siren($d, string $champ): array {
   return $out;
 }
 
-/** Ajoute ou met à jour la note (Analyse, Script d'appel) d'une entreprise. Renvoie true si quelque chose a changé. */
-function crm_rel_note(int $entrepriseId, ?string $contenu, string $titre): bool {
+/**
+ * Ajoute ou met à jour la note (Analyse, Script d'appel) d'une entreprise. Renvoie true si quelque chose a changé.
+ * $remplacer = false : une note déjà présente n'est pas réécrite (elle est seulement créée si elle manque).
+ */
+function crm_rel_note(int $entrepriseId, ?string $contenu, string $titre, bool $remplacer = true): bool {
   if ($contenu === null) return false;
   $n = crm_rel_un("SELECT id, resultat FROM crm_activites WHERE entreprise_id = ? AND type = 'note' AND resume = ? ORDER BY id LIMIT 1", [$entrepriseId, $titre]);
   if (!$n) {
     crm_rel_exec("INSERT INTO crm_activites (entreprise_id, type, resume, resultat) VALUES (?, 'note', ?, ?)", [$entrepriseId, $titre, $contenu]);
     return true;
   }
-  if ($n['resultat'] === $contenu) return false;
+  if ($n['resultat'] === $contenu || !$remplacer) return false;
   crm_rel_exec("UPDATE crm_activites SET resultat = ?, date = datetime('now','localtime') WHERE id = ?", [$contenu, $n['id']]);
   return true;
+}
+
+/**
+ * Le texte de l'e-mail de prospection (note « Script d'appel ») peut-il encore être remplacé par un import ? Oui tant qu'aucun
+ * e-mail de prospection n'est parti (historique « E-mail de prospection envoyé » ou file d'envoi « envoi » / « envoyé ») et que le
+ * statut est encore « à analyser » ou « à contacter ». Ensuite le texte reste celui qui a servi : le CRM fait foi.
+ */
+function crm_rel_script_modifiable(int $entrepriseId, string $statut): bool {
+  if (!in_array($statut, ['à analyser', 'à contacter'], true)) return false;
+  return !crm_rel_un("SELECT 1 FROM crm_activites WHERE entreprise_id = ? AND type = 'email' AND resume = 'E-mail de prospection envoyé'
+    UNION ALL SELECT 1 FROM crm_envois_file WHERE entreprise_id = ? AND statut IN ('envoi', 'envoyé') LIMIT 1", [$entrepriseId, $entrepriseId]);
 }
 
 /** Import de la prospection : utilisé par l'administration (bouton) et par n8n.php (action « prospects », envoi automatique depuis le Mac). */
@@ -661,6 +675,7 @@ function crm_rel_importer_prospects(array $corps): array {
       ];
       $e = crm_rel_un('SELECT * FROM crm_entreprises WHERE siren = ?', [$siren]);
       $change = false;
+      $maj = [];
       if (!$e) {
         $id = crm_rel_inserer_entreprise($v);
         crm_journaliser($id, 'Ajoutée par l’import de la prospection');
@@ -669,7 +684,6 @@ function crm_rel_importer_prospects(array $corps): array {
         $id = (int) $e['id'];
         // Une entreprise désinscrite ne bouge plus jamais.
         if ($e['statut_prospection'] === 'désinscrit') { $bilan['inchanges']++; continue; }
-        $maj = [];
         foreach (['metier', 'adresse', 'code_postal', 'commune', 'telephone', 'email', 'notes'] as $c) if ($e[$c] === '' && $v[$c] !== '') $maj[$c] = $v[$c];
         if ($score !== null && $score !== ($e['score'] === null ? null : (int) $e['score'])) $maj['score'] = $score;
         // Le CSV ne change que les statuts d'avant le premier appel : ensuite le CRM fait foi (sauf « désinscrit », toujours appliqué).
@@ -685,7 +699,8 @@ function crm_rel_importer_prospects(array $corps): array {
         }
       }
       if (crm_rel_note($id, $fiches[$siren] ?? null, 'Analyse')) $change = true;
-      if (crm_rel_note($id, $scripts[$siren] ?? null, "Script d'appel")) $change = true;
+      $statut = $e ? ($maj['statut_prospection'] ?? $e['statut_prospection']) : $v['statut_prospection'];
+      if (crm_rel_note($id, $scripts[$siren] ?? null, "Script d'appel", crm_rel_script_modifiable($id, $statut))) $change = true;
       if ($e) $bilan[$change ? 'mis_a_jour' : 'inchanges']++;
     }
     crm_journaliser(null, 'Import de la prospection' . CRM_REL_DP . " {$bilan['ajoutes']} ajoutée(s), {$bilan['mis_a_jour']} mise(s) à jour, {$bilan['inchanges']} inchangée(s)"

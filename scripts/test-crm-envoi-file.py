@@ -2,9 +2,10 @@
 
 Lancement (depuis la racine du dépôt) :  python3 scripts/test-crm-envoi-file.py
 Démarre `php -S` sur une base neuve, une fausse API Mail de Hostinger (aucun e-mail réel n'est envoyé) et une horloge simulée
-(fichier lu par le site, variable CRM_HORLOGE_FICHIER), puis vérifie : mise en file, un seul envoi par passage, écart de 3 à 5 minutes,
-plafond du jour, heures et jours d'envoi, annulation, contrôles refaits juste avant l'envoi, objets refusés, adresse en double,
-pause après plusieurs refus de Hostinger.
+(fichier lu par le site, variable CRM_HORLOGE_FICHIER), puis vérifie : mise en file, un seul envoi par passage, écart réglable
+(8 minutes par défaut, de 70 % à 130 %, jamais moins de 3 minutes), plafond du jour, heures et jours d'envoi, annulation, contrôles
+refaits juste avant l'envoi, objets refusés, lien de démo inconnu, adresse en double, pause après plusieurs refus de Hostinger,
+et l'envoi automatique (non par défaut, mise en file des e-mails prêts, refus gardés, 2 jours de plafond au plus, coupure).
 """
 import datetime, http.cookiejar, http.server, json, os, re, socket, sqlite3, subprocess, sys, tempfile, threading, time
 import urllib.parse, urllib.request, urllib.error
@@ -119,7 +120,7 @@ def passage():
 SCRIPT = "## 4. E-mail\n\nÀ : {a}\n\nObjet : {objet}\n\nBonjour,\n{corps}\nSi vous ne souhaitez plus recevoir de message, répondez STOP.\n\nArthur"
 ENTETE = 'siren;nom;metier;commune;email_public;score;statut'
 FICHES = [  # siren, nom, adresse, score, objet, corps
-    ('100000001', 'Alpha', 'alpha@exemple.fr', 9, 'Un exemple de site', 'Un exemple : https://axionstudio.fr/demos/a/'),
+    ('100000001', 'Alpha', 'alpha@exemple.fr', 9, 'Un exemple de site', 'Un exemple : https://axionstudio.fr/demos/flux-plomberie/'),
     ('100000002', 'Bravo', 'bravo@exemple.fr', 8, 'Un exemple de site', 'Un exemple pour vous.'),
     ('100000003', 'Charlie', 'charlie@exemple.fr', 7, 'Un exemple de site', 'Un exemple pour vous.'),
     ('100000004', 'Delta', 'delta@exemple.fr', 6, 'Un exemple de site', 'Un exemple pour vous.'),
@@ -137,6 +138,7 @@ FICHES = [  # siren, nom, adresse, score, objet, corps
     ('100000016', 'Hotel', 'hotel@exemple.fr', 2, 'Un exemple de site', 'Un exemple pour vous.'),
     ('100000017', 'India', 'india@exemple.fr', 2, 'Un exemple de site', 'Un exemple pour vous.'),
     ('100000018', 'Juliet', 'juliet@exemple.fr', 2, 'Un exemple de site', 'Un exemple pour vous.'),
+    ('100000019', 'Kilo', 'kilo@exemple.fr', 4, 'Un exemple de site', 'Votre démo : https://axionstudio.fr/demos/demo-disparue/'),
 ]
 
 try:
@@ -159,6 +161,19 @@ try:
     s, r = crm('PUT', '/parametres', {'emails_par_jour': '3'})
     check('plafond réglé à 3', s == 200 and r.get('emails_par_jour') == '3', (s, r))
 
+    # Écart réglable dans les Paramètres : 8 minutes par défaut, de 3 à 60
+    s, r = crm('GET', '/parametres')
+    check('écart par défaut : 8 minutes ; envoi automatique : non', r.get('ecart_minutes') == '8' and r.get('envoi_auto') == 'non', r)
+    for mauvais in ['2', '61', 'huit', '']:
+        s, r = crm('PUT', '/parametres', {'ecart_minutes': mauvais})
+        check(f'écart « {mauvais} » refusé', s == 422 and 'ecart_minutes' in r.get('fields', {}), (s, r))
+    s, r = crm('PUT', '/parametres', {'envoi_auto': 'peut-être'})
+    check('envoi automatique : seulement oui ou non', s == 422 and 'envoi_auto' in r.get('fields', {}), (s, r))
+    s, r = crm('PUT', '/parametres', {'ecart_minutes': '60'})
+    s, r2 = crm('PUT', '/parametres', {'ecart_minutes': '3'})
+    s3, r3 = crm('PUT', '/parametres', {'ecart_minutes': '8'})
+    check('écart de 60 puis 3 minutes accepté, remis à 8', r.get('ecart_minutes') == '60' and r2.get('ecart_minutes') == '3' and r3.get('ecart_minutes') == '8', (r, r2, r3))
+
     # Simulation (fenêtre de confirmation) : rien n'est enregistré
     tous = [ID[f[1]] for f in FICHES]
     s, r = crm('POST', '/envoi-file', {'ids': tous, 'simuler': True})
@@ -168,8 +183,11 @@ try:
     check('« gratuit », « € », « urgent », « !!! »/« promo » refusés', all(n in refus for n in ['Gratuit', 'Euros', 'Urgent', 'Promo']), refus)
     check('plus de 2 liens refusé', '3 liens' in refus.get('Liens', ''), refus)
     check('même adresse sur deux fiches : la seconde refusée', 'Même adresse' in refus.get('Partage Deux', '') and 'Partage Un' not in refus, refus)
+    check('lien de démo inconnu : refusé à la main aussi', refus.get('Kilo', '').startswith('Lien de démo inconnu'), refus)
+    check('lien vers une démo qui existe : accepté', 'Alpha' not in refus, refus)
     check('résumé : nombre, rythme, plafond, jour des derniers',
-          r.get('resume', '').startswith('11 e-mails, étalés sur la journée (environ un toutes les 180 minutes), 3 par jour au plus') and 'les derniers jeudi' in r.get('resume', ''), r.get('resume'))
+          r.get('resume', '').startswith('11 e-mails, un toutes les 8 minutes environ, 3 par jour au plus') and 'les derniers jeudi' in r.get('resume', '')
+          and 'Avec n8n' not in r.get('resume', ''), r.get('resume'))
     check('simulation : rien en file', sql('SELECT COUNT(*) FROM crm_envois_file')[0][0] == 0)
 
     # Mise en file
@@ -204,26 +222,26 @@ try:
     e, n, r = passage()
     check('18 h : rien envoyé', e == 'hors_horaires' and n == 0, r)
 
-    # Un seul envoi par passage, puis l'écart. Plafond 40 : écart moyen 9 h / 40 = 13 min 30, tiré entre 9 min 27 et 17 min 33.
+    # Un seul envoi par passage, puis l'écart réglé : 8 minutes, tiré entre 5 min 36 et 10 min 24.
     crm('PUT', '/parametres', {'emails_par_jour': '40'})
     regler(2026, 12, 14, 10, 0)
     e, n, r = passage()
     check('lundi 10 h : un seul e-mail envoyé', e == 'envoye' and n == 1 and r.get('envoye') is True, r)
     env1 = API['envois'][-1]
     check('le premier est le mieux noté (Alpha), à son adresse', env1.get('to') == ['alpha@exemple.fr'], env1.get('to'))
-    check('texte figé à la mise en file', 'axionstudio.fr/demos/a/' in env1.get('text', '') and 'TEXTE MODIFIÉ' not in env1.get('text', ''), env1.get('text', '')[:200])
+    check('texte figé à la mise en file', 'axionstudio.fr/demos/flux-plomberie/' in env1.get('text', '') and 'TEXTE MODIFIÉ' not in env1.get('text', ''), env1.get('text', '')[:200])
     check('nom d\'expéditeur, version texte et HTML', env1.get('displayName', '').startswith('Arthur Champagne-Forterre') and env1.get('html') and env1.get('text'), env1.get('displayName'))
     check('une seule adresse par message, sans copie', env1.get('to') == ['alpha@exemple.fr'] and not env1.get('cc') and not env1.get('bcc'), env1.keys())
     check('noté sur la fiche + relance à J+7', sql("SELECT COUNT(*) FROM crm_activites WHERE entreprise_id = ? AND resume = 'E-mail de prospection envoyé'", (ID['Alpha'],))[0][0] == 1
           and sql("SELECT COUNT(*) FROM crm_taches WHERE entreprise_id = ? AND titre LIKE 'Relancer%'", (ID['Alpha'],))[0][0] == 1)
     e, n, r = passage()
     check('passage suivant aussitôt : rien (écart)', e == 'attente' and n == 0, r)
-    avancer(566)
+    avancer(335)
     e, n, r = passage()
-    check('9 min 26 plus tard : toujours rien', e == 'attente' and n == 0, r)
-    avancer(488)   # 17 min 34 après le premier
+    check('5 min 35 plus tard : toujours rien', e == 'attente' and n == 0, r)
+    avancer(290)   # 10 min 25 après le premier
     e, n, r = passage()
-    check('17 min 34 plus tard : un deuxième, un seul', e == 'envoye' and n == 1 and API['envois'][-1]['to'] == ['bravo@exemple.fr'], r)
+    check('10 min 25 plus tard : un deuxième, un seul', e == 'envoye' and n == 1 and API['envois'][-1]['to'] == ['bravo@exemple.fr'], r)
 
     # Contrôles refaits juste avant l'envoi : Charlie se désinscrit entre-temps
     sql("UPDATE crm_entreprises SET statut_prospection = 'désinscrit' WHERE id = ?", (ID['Charlie'],))
@@ -273,7 +291,7 @@ try:
 
     # Pause après des refus répétés de Hostinger (429)
     crm('PUT', '/parametres', {'emails_par_jour': '40'})
-    avancer(14100)   # l'écart tiré à 9 h avec le plafond 3 (jusqu'à 3 h 54) est passé
+    avancer(14100)
     API['refus'] = 429
     for i in range(3):
         avancer(1054)
@@ -336,6 +354,126 @@ try:
     s, r = req(f'{B}/n8n.php', {'action': 'envoi-file'}, headers={'X-Axion-Token': 'mauvais-jeton-0123456789abcdef0123456789'})
     check('n8n sans le bon jeton : 401', s == 401, (s, r))
     check('la clé n\'apparaît jamais dans les réponses', CLE not in json.dumps(crm('GET', '/envoi-file')[1]))
+
+    # ───────────── Envoi automatique ─────────────
+    regler(2026, 12, 29, 10, 0)   # mardi 29 décembre 2026, 10 h
+    crm('POST', '/envoi-file/annuler-tout'); crm('POST', '/envoi-file/reprendre')
+    DEMO = 'Votre démo : https://axionstudio.fr/demos/seuil/'
+    AUTO = [(f'2000000{i:02d}', f'Auto {i:02d}', f'auto{i:02d}@exemple.fr', 4, 'Un exemple de site', DEMO) for i in range(1, 13)]
+    AUTO += [
+        ('200000101', 'Auto Démo inconnue', 'inconnue@exemple.fr', 5, 'Un exemple de site', 'Votre démo : https://axionstudio.fr/demos/nexiste-pas/'),
+        ('200000102', 'Auto Sans démo', 'sansdemo@exemple.fr', 5, 'Un exemple de site', 'Un exemple pour vous.'),
+        ('200000103', 'Auto Majuscules', 'automaj@exemple.fr', 5, 'VOTRE SITE', DEMO),
+        ('200000104', 'Auto Adresse', 'alpha@exemple.fr', 5, 'Un exemple de site', DEMO),
+        ('200000105', 'Auto Désinscrit', 'desinscrit@exemple.fr', 5, 'Un exemple de site', DEMO),
+        ('200000106', 'Auto Pas intéressé', 'pasinteresse@exemple.fr', 5, 'Un exemple de site', DEMO),
+        ('200000107', 'Auto Sans STOP', 'sansstop@exemple.fr', 5, 'Un exemple de site', DEMO),
+    ]
+    scripts = {s_: SCRIPT.format(a=a, objet=o, corps=c_) for s_, nom, a, sc, o, c_ in AUTO}
+    scripts['200000107'] = scripts['200000107'].replace('Si vous ne souhaitez plus recevoir de message, répondez STOP.', '')
+    csv = '\n'.join([ENTETE] + [f'{s_};{nom};plomberie;Ermont;{a};{sc};à contacter' for s_, nom, a, sc, *_ in AUTO])
+    s, r = req(f'{B}/n8n.php', {'action': 'prospects', 'csv': csv, 'fiches': {}, 'scripts': scripts}, headers={'X-Axion-Token': TOK})
+    check('import des prospects de l\'envoi automatique', r.get('ajoutes') == len(AUTO), r)
+    ID = {nom: i for nom, i in sql('SELECT nom, id FROM crm_entreprises')}
+    sql("UPDATE crm_entreprises SET statut_prospection = 'désinscrit' WHERE id = ?", (ID['Auto Désinscrit'],))
+    sql("UPDATE crm_entreprises SET statut_prospection = 'pas intéressé' WHERE id = ?", (ID['Auto Pas intéressé'],))
+    REFUSES = [ID[x] for x in ['Auto Démo inconnue', 'Auto Sans démo', 'Auto Majuscules', 'Auto Adresse']]
+    nb_auto = lambda: sql("SELECT COUNT(*) FROM crm_envois_file WHERE origine = 'auto'")[0][0]
+
+    e, n, r = passage()
+    check('réglage sur non : rien n\'entre en file tout seul', e == 'vide' and n == 0 and r.get('auto', {}).get('mis_en_file') == 0 and nb_auto() == 0, r)
+    s, v = crm('GET', '/envoi-file')
+    check('vue : envoi automatique désactivé', v.get('auto') == {'actif': False}, v.get('auto'))
+
+    crm('PUT', '/parametres', {'envoi_auto': 'oui', 'emails_par_jour': '5', 'ecart_minutes': '8'})
+    s, v = crm('GET', '/envoi-file')
+    a = v.get('auto', {}); refus = {x['nom']: x['raison'] for x in a.get('refuses', [])}
+    check('vue : activé, 12 e-mails partiront tout seuls, prochain dans quelques minutes',
+          a.get('actif') is True and a.get('a_venir') == 12 and a.get('prochain_texte') == 'dans quelques minutes', a)
+    check('vue : lien de démo inconnu refusé', refus.get('Auto Démo inconnue', '').startswith('Lien de démo inconnu'), refus)
+    check('vue : sans lien de démo, pas d\'envoi automatique', 'Aucun lien de démo' in refus.get('Auto Sans démo', ''), refus)
+    check('vue : objet en majuscules et adresse déjà contactée refusés', 'majuscules' in refus.get('Auto Majuscules', '') and 'déjà reçu' in refus.get('Auto Adresse', ''), refus)
+    check('désinscrit, pas intéressé, sans « STOP » : jamais proposés', not any(x in refus for x in ['Auto Désinscrit', 'Auto Pas intéressé', 'Auto Sans STOP']), refus)
+    check('la vue n\'enregistre rien', nb_auto() == 0 and sql('SELECT COUNT(*) FROM crm_envois_auto_refus')[0][0] == 0)
+
+    e, n, r = passage()
+    lignes = sql("SELECT e.nom, f.statut, f.prevu_le FROM crm_envois_file f JOIN crm_entreprises e ON e.id = f.entreprise_id WHERE f.origine = 'auto' ORDER BY f.id")
+    check('activé : 10 mis en file (2 jours ouvrés à 5 par jour), les mieux notés d\'abord',
+          r.get('auto', {}).get('mis_en_file') == 10 and [x[0] for x in lignes] == [f'Auto {i:02d}' for i in range(1, 11)], (r.get('auto'), lignes))
+    check('puis un seul envoyé, le mieux noté', e == 'envoye' and n == 1 and API['envois'][-1]['to'] == ['auto01@exemple.fr'], r)
+    jeudi = int(datetime.datetime(2026, 12, 31, 0, 0, tzinfo=PARIS).timestamp())
+    check('rien de prévu au-delà de mercredi (2 jours ouvrés)', max(x[2] for x in lignes if x[1] == 'en_attente') < jeudi, lignes)
+    check('historique de la fiche : mise en file automatique notée',
+          sql("SELECT COUNT(*) FROM crm_activites WHERE entreprise_id = ? AND resume = 'E-mail de prospection mis en file automatiquement'", (ID['Auto 02'],))[0][0] == 1)
+    check('refus gardés (4)', sql(f"SELECT COUNT(*) FROM crm_envois_auto_refus WHERE entreprise_id IN ({','.join('?' * len(REFUSES))})", REFUSES)[0][0] == 4)
+    check('e-mail resté en erreur au même texte (Hotel) : pas remis en file', sql("SELECT COUNT(*) FROM crm_envois_file WHERE entreprise_id = ? AND origine = 'auto'", (ID['Hotel'],))[0][0] == 0)
+    e, n, r = passage()
+    check('passage suivant : file déjà pleine pour 2 jours, rien de plus', r.get('auto', {}).get('mis_en_file') == 0 and nb_auto() == 10, r)
+
+    refus_avant = dict(sql('SELECT entreprise_id, le FROM crm_envois_auto_refus'))
+    crm('PUT', '/parametres', {'emails_par_jour': '40'})
+    avancer(700)
+    e, n, r = passage()
+    check('plafond monté à 40 : les 2 derniers prêts entrent en file', r.get('auto', {}).get('mis_en_file') == 2 and nb_auto() == 12, r)
+    refus_apres = dict(sql('SELECT entreprise_id, le FROM crm_envois_auto_refus'))
+    check('un refusé n\'est pas réexaminé à chaque passage', all(refus_apres[i] == refus_avant[i] for i in REFUSES)
+          and sql(f"SELECT COUNT(*) FROM crm_envois_file WHERE entreprise_id IN ({','.join('?' * len(REFUSES))})", REFUSES)[0][0] == 0, (refus_avant, refus_apres))
+
+    sql("UPDATE crm_activites SET resultat = replace(resultat, 'nexiste-pas', 'flux-plomberie') WHERE entreprise_id = ? AND type = 'note'", (ID['Auto Démo inconnue'],))
+    avancer(700)
+    s, r = crm('POST', '/envoi-file/passage')
+    check('texte de la fiche corrigé : réexaminé et mis en file (passage de l\'onglet)', s == 200 and r.get('auto', {}).get('mis_en_file') == 1
+          and sql("SELECT COUNT(*) FROM crm_envois_file WHERE entreprise_id = ? AND origine = 'auto'", (ID['Auto Démo inconnue'],))[0][0] == 1, r)
+
+    s, v = crm('GET', '/envoi-file')
+    cible = next(x for x in v['en_attente'] if x['statut'] == 'en_attente')
+    crm('POST', f"/envoi-file/{cible['id']}/annuler")
+    avancer(700)
+    e, n, r = passage()
+    nb_cible = lambda: sql("SELECT COUNT(*) FROM crm_envois_file WHERE entreprise_id = ? AND statut = 'en_attente'", (cible['entreprise_id'],))[0][0]
+    check('e-mail annulé par vous : pas remis en file tout seul', r.get('auto', {}).get('mis_en_file') == 0 and nb_cible() == 0, r)
+
+    # Écart court : jamais moins de 3 minutes, et l'onglet dit que n8n ne va pas plus vite que 5 minutes
+    crm('PUT', '/parametres', {'ecart_minutes': '3'})
+    avancer(700)
+    e, n, r = passage()
+    check('écart 3 minutes : un envoi', e == 'envoye' and n == 1, r)
+    avancer(179)
+    e, n, r = passage()
+    check('2 min 59 plus tard : rien (3 minutes au moins)', e == 'attente' and n == 0, r)
+    avancer(56)
+    e, n, r = passage()
+    check('3 min 55 plus tard : le suivant part', e == 'envoye' and n == 1, r)
+    s, v = crm('GET', '/envoi-file')
+    prevus = [x['prevu_le'] for x in v['en_attente'] if x['statut'] == 'en_attente']
+    check('vue : écart 3, heures prévues espacées de 5 minutes (passage de n8n)', v.get('ecart_minutes') == 3 and v.get('n8n_minutes') == 5
+          and all(b - a >= 300 for a, b in zip(prevus, prevus[1:])), (v.get('ecart_minutes'), prevus[:4]))
+
+    # Coupure dans les Paramètres : plus aucune nouvelle mise en file ; ceux qu'il avait mis et pas partis sont retirés
+    crm('PUT', '/parametres', {'envoi_auto': 'non', 'ecart_minutes': '8'})
+    s, r = req(f'{B}/n8n.php', {'action': 'prospects', 'csv': ENTETE + '\n200000201;Auto Nouveau;plomberie;Ermont;nouveau@exemple.fr;5;à contacter',
+               'fiches': {}, 'scripts': {'200000201': SCRIPT.format(a='nouveau@exemple.fr', objet='Un exemple de site', corps=DEMO)}}, headers={'X-Axion-Token': TOK})
+    ID = {nom: i for nom, i in sql('SELECT nom, id FROM crm_entreprises')}
+    avancer(700)
+    e, n, r = passage()
+    check('réglage coupé : aucune nouvelle mise en file', r.get('auto', {}).get('mis_en_file') == 0
+          and sql("SELECT COUNT(*) FROM crm_envois_file WHERE entreprise_id = ?", (ID['Auto Nouveau'],))[0][0] == 0, r)
+    check('réglage coupé : les e-mails mis en file tout seuls et pas partis sont retirés', r.get('auto', {}).get('annules', 0) > 0
+          and sql("SELECT COUNT(*) FROM crm_envois_file WHERE origine = 'auto' AND statut = 'en_attente'")[0][0] == 0 and n == 0, r)
+    crm('PUT', '/parametres', {'envoi_auto': 'oui'})
+    avancer(700)
+    e, n, r = passage()
+    check('rallumé : ils reviennent, avec le nouveau', r.get('auto', {}).get('mis_en_file', 0) >= 2
+          and sql("SELECT COUNT(*) FROM crm_envois_file WHERE entreprise_id = ? AND origine = 'auto'", (ID['Auto Nouveau'],))[0][0] == 1, r)
+    check('rallumé : l\'e-mail annulé par vous ne revient pas', nb_cible() == 0)
+    s, r = crm('POST', '/envoi-file/auto/couper')
+    check('bouton « Couper » : réglage sur non et file automatique vidée', s == 200 and r.get('annules', 0) > 0
+          and crm('GET', '/parametres')[1].get('envoi_auto') == 'non' and sql("SELECT COUNT(*) FROM crm_envois_file WHERE origine = 'auto' AND statut = 'en_attente'")[0][0] == 0, (s, r))
+    s, r = req(f"{B}/crm.php?p=/envoi-file/auto/couper", {}, headers={'X-Requested-With': ''})
+    check('« Couper » sans l\'en-tête de l\'administration : 403', s == 403, (s, r))
+    crm('PUT', '/parametres', {'ecart_minutes': '4'})
+    s, r = crm('POST', '/envoi-file', {'ids': [ID['Auto 11'], ID['Auto 12']], 'simuler': True})
+    check('écart sous 5 minutes : le résumé le dit', r.get('resume', '').endswith('Avec n8n, un e-mail toutes les 5 minutes au plus vite.') and 'un toutes les 4 minutes' in r.get('resume', ''), r.get('resume'))
     check('aucune erreur PHP', 'Fatal' not in open(os.path.join(T, 'php.log')).read() and 'Warning' not in open(os.path.join(T, 'php.log')).read(),
           open(os.path.join(T, 'php.log')).read()[-500:])
 finally:

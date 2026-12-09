@@ -30,8 +30,9 @@
 //
 // POST {"action":"envoi-file"}
 //   → un passage de la file d'envoi espacé des e-mails de prospection (_crm_envoi_file.php ; workflow n8n 4, toutes les 5 minutes) :
-//     au plus UN e-mail, seulement un jour ouvré entre 9 h et 18 h (Paris), 3 à 5 minutes après le précédent, sous le plafond du jour.
-//     Réponse : { etat, message, envoye } ; etat : pause | vide | hors_horaires | plafond | attente | envoye | erreur | hostinger.
+//     si l'envoi automatique est activé (Paramètres), met d'abord en file les e-mails prêts ; puis au plus UN e-mail, seulement un jour
+//     ouvré entre 9 h et 18 h (Paris), à l'écart réglé (8 minutes par défaut, de 70 % à 130 %), sous le plafond du jour.
+//     Réponse : { etat, message, envoye, auto: { mis_en_file, annules } } ; etat : pause | vide | hors_horaires | plafond | attente | envoye | erreur | hostinger.
 
 require __DIR__ . '/_crm.php';
 

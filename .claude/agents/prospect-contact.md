@@ -36,7 +36,7 @@ Pour chaque ligne `à contacter` de `~/Documents/Axion-prospection/prospects.csv
    <Paragraphe 2, 2 phrases : ce qu'un site simple changerait pour CE métier dans CETTE commune, concrètement (demandes avec photos,
    urgences séparées des projets, horaires, zone desservie…). Rien d'inventé sur l'entreprise, aucun chiffre.>
 
-   <Paragraphe 3, 1 phrase : l'exemple, présenté comme fictif, avec le lien de la démo du métier.>
+   <Paragraphe 3, 1 phrase : l'exemple, présenté comme fictif, avec le lien de la démo choisie dans la fiche.>
 
    <Paragraphe 4, 1 ou 2 phrases : une seule demande simple (« Est-ce que je peux vous appeler dix minutes cette semaine pour en parler ? »
    ou répondre à cet e-mail). Prix seulement s'il aide, exactement celui de src/data.js (« à partir de 150 € au forfait »).>
@@ -47,6 +47,16 @@ Pour chaque ligne `à contacter` de `~/Documents/Axion-prospection/prospects.csv
    artisan qui écrit à un voisin : pas de « je me permets », pas de « n'hésitez pas », pas de jargon (SEO, digital, visibilité en ligne,
    solution), pas de tiret cadratin, pas d'emoji. Espace insécable avant « : ; ? ! ».
    Sinon, écris « Pas d'e-mail : aucune adresse publiée par l'entreprise. »
+
+**Démo** : celle de la ligne « Démo à montrer » de la fiche, choisie avec la table « Métier → démo » de
+`.claude/agents/prospect-analyse.md` (rappel : électricité et photovoltaïque → Calibre ; plomberie, chauffage, climatisation,
+pompes à chaleur → Flux ; maçonnerie, construction, rénovation générale, isolation par l'extérieur → Socle Bâtiment ; peinture,
+plâtrerie, isolation intérieure, sols → Nuance ; couverture, étanchéité → Toits Martel ; meubles, agencement, escaliers bois →
+Atelier Veine ; fenêtres, portes, volets, portails, vitrerie, serrurerie-vitrerie, menuiserie alu → Verrance ; jardins → Verdure ;
+restauration → Ardoise & Sel ; immobilier → Seuil). Le même lien partout (en-tête, appel, répondeur, courrier, e-mail). Si la démo
+n'est pas du même métier, la phrase le dit et fait le lien : « Voici un exemple fait pour un vitrier fictif, Verrance, à adapter à
+des fenêtres et des volets : <lien> ». Jamais « le principe est le même », jamais une démo présentée comme du métier du prospect.
+Si la fiche note une confiance faible sur l'activité, n'écris pas d'e-mail : la ligne doit rester `à analyser`.
 
 Puis écris `~/Documents/Axion-prospection/a-appeler.md` : la liste des lignes `à contacter`, triées par score, avec nom,
 métier, commune, téléphone, lien vers la fiche et le fichier de contact, et une case à cocher.

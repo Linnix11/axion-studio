@@ -11,7 +11,9 @@ Lis d'abord `docs/prospection-sans-site.md` (dépôt /Users/arthur./Desktop/axio
    si tu ne peux pas en lancer, fais leurs étapes toi-même en suivant leurs fichiers dans `.claude/agents/`).
 3. Vérifie le résultat avant de rendre la main : aucune entreprise avec opposition à la prospection ou déjà `désinscrit`
    n'est dans `a-appeler.md` ; aucune donnée de prospect dans le dépôt (`git status` ne montre rien sous Documents) ;
-   chaque e-mail préparé correspond à une adresse publiée par l'entreprise elle-même.
+   chaque e-mail préparé correspond à une adresse publiée par l'entreprise elle-même ; chaque démo d'e-mail suit la table
+   « Métier → démo » de `prospect-analyse.md` et la phrase qui la présente ne fait pas passer la démo pour le métier du prospect
+   (les e-mails partent sans relecture) ; une activité de confiance faible reste `à analyser`.
 4. Envoie la tournée dans le CRM en ligne (administration d'axionstudio.fr) : depuis le dépôt,
    `node scripts/envoyer-prospects.mjs`. Il ajoute les nouveaux prospects avec leur fiche et leur script, sans doublon et sans
    écraser ce qu'Arthur a noté dans le CRM. S'il répond « Jeton absent », dis à Arthur de suivre « Envoi automatique dans le CRM »

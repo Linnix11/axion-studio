@@ -2,19 +2,28 @@
 // File d'envoi espacé des e-mails de prospection (onglet « E-mails » : « Envoyer les e-mails sélectionnés »).
 // Jamais de rafale : chaque passage envoie UN e-mail au plus, et seulement si
 //   - on est un jour ouvré (lundi à vendredi, hors jours fériés français) entre 9 h et 18 h, heure de Paris ;
-//   - l'écart tiré au hasard depuis le dernier envoi est écoulé (plage 9 h-18 h divisée par le plafond, ±30 %, 3 minutes au moins) ;
+//   - l'écart tiré au hasard depuis le dernier envoi est écoulé (Paramètres, « ecart_minutes », 8 par défaut, de 70 % à 130 %,
+//     3 minutes au moins ; n8n passant toutes les 5 minutes, l'écart réel n'est jamais plus court que 5 minutes onglet fermé) ;
 //   - le plafond du jour (Paramètres du CRM, « emails_par_jour », 15 par défaut, 40 au plus) n'est pas atteint ;
 //   - l'heure prévue de l'élément est passée.
 // Juste avant l'envoi, crm_br_envoyer() refait tous ses contrôles (désinscrit, pas intéressé, déjà contacté, « STOP » présent,
 // adresse déjà contactée) : un refus met l'élément en erreur, avec la raison, et le suivant part au passage d'après.
 // Hostinger refuse 3 fois de suite (clé refusée, accès refusé, trop d'envois, panne) : la file se met en pause.
 // Passages : n8n.php, action « envoi-file » (workflow n8n 4, toutes les 5 minutes), et l'onglet E-mails tant qu'il est ouvert (secours).
+// Envoi automatique (Paramètres, « envoi_auto », non par défaut) : chaque passage met d'abord en file les e-mails prêts, avec les mêmes
+// contrôles que la mise en file à la main, sans dépasser ce que le plafond permet d'envoyer dans les 2 jours ouvrés à venir (crm_ef_auto).
 // Contrat : docs/crm-admin.md. Tests : scripts/test-crm-envoi-file.py.
 require_once __DIR__ . '/_crm_brouillons.php';
 
 const CRM_EF_PAR_JOUR = 15;            // plafond par défaut (montée progressive : 15 par jour les deux premières semaines)
 const CRM_EF_PAR_JOUR_MAX = 40;
 const CRM_EF_ECART_MIN = 180;          // secondes entre deux envois : jamais moins de 3 minutes (voir crm_ef_ecart_moyen)
+const CRM_EF_ECART_DEFAUT = 8;         // écart moyen réglé par défaut, en minutes (Paramètres, « ecart_minutes », 3 à 60)
+const CRM_EF_ECART_MAX = 60;
+const CRM_EF_N8N_MINUTES = 5;          // n8n passe toutes les 5 minutes : onglet fermé, jamais plus d'un e-mail toutes les 5 minutes
+const CRM_EF_AUTO_JOURS = 2;           // envoi automatique : pas plus en file que ce que le plafond permet d'envoyer en 2 jours ouvrés
+const CRM_EF_AUTO_MAX = 2000;          // prospects examinés au plus par passage de l'envoi automatique
+const CRM_EF_AUTO_COUPE = 'Envoi automatique coupé : pas parti.';
 const CRM_EF_HEURE_DEBUT = 9;
 const CRM_EF_HEURE_FIN = 18;
 const CRM_EF_ECHECS_PAUSE = 3;         // refus de Hostinger d'affilée avant la pause
@@ -114,12 +123,15 @@ function crm_ef_par_jour(): int {
   return ctype_digit($v) && (int) $v > 0 ? min(CRM_EF_PAR_JOUR_MAX, (int) $v) : CRM_EF_PAR_JOUR;
 }
 
-/**
- * Écart moyen entre deux envois : la plage de 9 h à 18 h divisée par le plafond du jour, pour étaler les e-mails sur toute la
- * journée (15 par jour : environ toutes les 36 minutes) plutôt que de tous les envoyer en une heure. Jamais moins de 3 minutes.
- */
+/** Écart moyen réglé dans les Paramètres, en minutes (3 à 60, 8 par défaut). */
+function crm_ef_ecart_minutes(): int {
+  $v = crm_ef_etat('ecart_minutes');
+  return ctype_digit($v) ? max(intdiv(CRM_EF_ECART_MIN, 60), min(CRM_EF_ECART_MAX, (int) $v)) : CRM_EF_ECART_DEFAUT;
+}
+
+/** Écart moyen entre deux envois, en secondes : le réglage des Paramètres, jamais moins de 3 minutes. */
 function crm_ef_ecart_moyen(): int {
-  return max(CRM_EF_ECART_MIN, intdiv((CRM_EF_HEURE_FIN - CRM_EF_HEURE_DEBUT) * 3600, crm_ef_par_jour()));
+  return max(CRM_EF_ECART_MIN, crm_ef_ecart_minutes() * 60);
 }
 
 /** Écart tiré au hasard autour de l'écart moyen (de 70 % à 130 %), pour un rythme qui ne paraît pas automatique. */
@@ -168,6 +180,51 @@ function crm_ef_controle_contenu(string $objet, string $message): string {
   return '';
 }
 
+/** Démos publiées sur le site : dossiers de public/demos (hors _lib) qui ont une page index.html. */
+function crm_ef_demos(): array {
+  static $demos = null;
+  if ($demos !== null) return $demos;
+  $demos = [];
+  foreach (glob(dirname(__DIR__, 2) . '/demos/*', GLOB_ONLYDIR) ?: [] as $dossier) {
+    $nom = basename($dossier);
+    if ($nom[0] !== '_' && $nom[0] !== '.' && is_file("$dossier/index.html")) $demos[$nom] = true;
+  }
+  return $demos;
+}
+
+/**
+ * Liens de démo (https://axionstudio.fr/demos/<dossier>/) : chacun doit viser une démo qui existe sur le site.
+ * $exiger (envoi automatique) : sans aucun lien de démo, l'e-mail ne part pas tout seul. '' si tout va bien, sinon la raison.
+ */
+function crm_ef_controle_demo(string $objet, string $message, bool $exiger): string {
+  preg_match_all('~(?:https?://)?(?:www\.)?axionstudio\.fr/demos(?:/([^\s/?#<>"\'»),;]*)|(?![\w-]))~iu', $objet . "\n" . $message, $m);
+  if (!$m[0]) return $exiger ? 'Aucun lien de démo dans le message : l’envoi automatique ne part qu’avec une démo vérifiée. Relisez-le et envoyez-le vous-même.' : '';
+  foreach ($m[1] as $i => $dossier) {
+    $dossier = rtrim($dossier, '.');
+    if ($dossier === '' || !isset(crm_ef_demos()[$dossier]))
+      return "Lien de démo inconnu ({$m[0][$i]}) : cette démo n’existe pas sur le site. Corrigez le lien sur la fiche.";
+  }
+  return '';
+}
+
+/**
+ * Contrôles d'un e-mail prêt (crm_br_a_faire) avant sa mise en file, à la main comme en automatique : '' s'il peut entrer, sinon la raison.
+ * $adresses : adresses déjà retenues dans ce lot (adresse => nom), jamais deux e-mails à la même adresse.
+ */
+function crm_ef_refus(array $p, array $enFile, array $adresses, bool $auto): string {
+  $email = strtolower(trim($p['email']));
+  if (isset($enFile[$p['id']])) return 'Déjà dans la file d’envoi.';
+  if (($raison = crm_ef_controle_contenu($p['objet'], $p['message'])) !== '') return $raison;
+  if (($raison = crm_ef_controle_demo($p['objet'], $p['message'], $auto)) !== '') return $raison;
+  $st = crm_db()->prepare("SELECT COALESCE(e.nom, '?') FROM crm_envois_file f LEFT JOIN crm_entreprises e ON e.id = f.entreprise_id
+    WHERE f.email = ? AND f.statut IN ('en_attente', 'envoi') LIMIT 1");
+  $st->execute([$email]);
+  if (($autre = $st->fetchColumn()) !== false) return "Même adresse qu’un e-mail déjà dans la file ($autre) : un seul e-mail par adresse.";
+  if (isset($adresses[$email])) return "Même adresse que {$adresses[$email]} : un seul e-mail par adresse.";
+  if (crm_ef_adresse_deja_contactee($email, $p['id'])) return 'Cette adresse a déjà reçu un e-mail (elle figure aussi sur une autre fiche).';
+  return '';
+}
+
 /**
  * Cette adresse a-t-elle déjà reçu (ou est-elle en train de recevoir) un e-mail de prospection, depuis une autre fiche ou un autre
  * élément de la file ? Les adresses se comparent sans tenir compte des majuscules.
@@ -197,7 +254,7 @@ function crm_ef_noter_envoi(int $entreprise_id, string $email, string $objet, st
 
 /**
  * Heures prévues des e-mails en attente (dans l'ordre de mise en file), puis de $en_plus e-mails ajoutés à la suite :
- * [id ou null => horodatage]. Premier envoi au plus tôt maintenant (ou à l'écart permis), puis à l'écart moyen (étalé sur la journée),
+ * [id ou null => horodatage]. Premier envoi au plus tôt maintenant (ou à l'écart permis), puis à l'écart moyen (5 minutes au moins),
  * dans les heures d'envoi, sans dépasser le plafond de chaque jour.
  */
 function crm_ef_plan(int $en_plus = 0): array {
@@ -206,7 +263,7 @@ function crm_ef_plan(int $en_plus = 0): array {
   $ids = crm_db()->query("SELECT id FROM crm_envois_file WHERE statut = 'en_attente' ORDER BY id")->fetchAll(PDO::FETCH_COLUMN);
   $ids = array_merge(array_map('intval', $ids), array_fill(0, max(0, $en_plus), null));
   $t = max($maintenant, crm_ef_prochain_permis());
-  $parJour = []; $plan = []; $ecart = crm_ef_ecart_moyen();
+  $parJour = []; $plan = []; $ecart = max(crm_ef_ecart_moyen(), CRM_EF_N8N_MINUTES * 60);   // onglet fermé, n8n passe toutes les 5 minutes
   foreach ($ids as $id) {
     for ($n = 0; $n < 400; $n++) {
       $t = crm_ef_creneau($t);
@@ -244,8 +301,6 @@ function crm_ef_mettre_en_file(array $corps): array {
   foreach (crm_br_a_faire(0, $ids)['prospects'] as $p) $prets[$p['id']] = $p;
   $noms = $pdo->prepare('SELECT nom FROM crm_entreprises WHERE id = ?');
   $enFile = crm_ef_entreprises_en_file();
-  $memeFile = $pdo->prepare("SELECT COALESCE(e.nom, '?') FROM crm_envois_file f LEFT JOIN crm_entreprises e ON e.id = f.entreprise_id
-    WHERE f.email = ? AND f.statut IN ('en_attente', 'envoi') LIMIT 1");
   $acceptes = []; $refuses = []; $adresses = [];
   foreach ($ids as $id) {
     $p = $prets[$id] ?? null;
@@ -256,13 +311,7 @@ function crm_ef_mettre_en_file(array $corps): array {
       continue;
     }
     $email = strtolower(trim($p['email']));
-    $memeFile->execute([$email]);
-    $autre = $memeFile->fetchColumn();
-    if (isset($enFile[$id])) $raison = 'Déjà dans la file d’envoi.';
-    elseif (($raison = crm_ef_controle_contenu($p['objet'], $p['message'])) !== '') {}
-    elseif ($autre !== false) $raison = "Même adresse qu’un e-mail déjà dans la file ($autre) : un seul e-mail par adresse.";
-    elseif (isset($adresses[$email])) $raison = "Même adresse que {$adresses[$email]} : un seul e-mail par adresse.";
-    elseif (crm_ef_adresse_deja_contactee($email, $id)) $raison = 'Cette adresse a déjà reçu un e-mail (elle figure aussi sur une autre fiche).';
+    $raison = crm_ef_refus($p, $enFile, $adresses, false);
     if ($raison !== '') { $refuses[] = ['id' => $id, 'nom' => $p['nom'], 'raison' => $raison]; continue; }
     $adresses[$email] = $p['nom'];
     $acceptes[] = $p + ['email_min' => $email];
@@ -285,9 +334,10 @@ function crm_ef_mettre_en_file(array $corps): array {
   $n = count($acceptes);
   $resume = $n === 0 ? 'Aucun e-mail ne peut être mis en file.'
     : ($n === 1 ? '1 e-mail, qui partira ' . crm_ef_quand($debut, $maintenant) . '.'
-    : "$n e-mails, étalés sur la journée (environ un toutes les " . (int) round(crm_ef_ecart_moyen() / 60) . " minutes), $parJour par jour au plus, du lundi au vendredi de 9 h à 18 h : "
+    : "$n e-mails, un toutes les " . crm_ef_ecart_minutes() . " minutes environ, $parJour par jour au plus, du lundi au vendredi de 9 h à 18 h : "
       . 'le premier partira ' . crm_ef_quand($debut, $maintenant) . ', les derniers '
-      . (crm_ef_jour($fin)[0] === crm_ef_jour($maintenant)[0] ? crm_ef_quand($fin, $maintenant) : crm_ef_jour_texte($fin, $maintenant)) . '.');
+      . (crm_ef_jour($fin)[0] === crm_ef_jour($maintenant)[0] ? crm_ef_quand($fin, $maintenant) : crm_ef_jour_texte($fin, $maintenant)) . '.'
+      . crm_ef_note_n8n());
   return ['simulation' => $simuler, 'acceptes' => array_map(fn($p) => ['id' => $p['id'], 'nom' => $p['nom'], 'email' => $p['email']], $acceptes),
           'refuses' => $refuses, 'debut_prevu' => $debut, 'fin_prevue' => $fin, 'par_jour' => $parJour, 'resume' => $resume];
 }
@@ -315,6 +365,118 @@ function crm_ef_reprendre(): array {
   return ['ok' => true];
 }
 
+/** Phrase ajoutée quand l'écart réglé est plus court que le passage de n8n (5 minutes). */
+function crm_ef_note_n8n(): string {
+  return crm_ef_ecart_minutes() < CRM_EF_N8N_MINUTES ? ' Avec n8n, un e-mail toutes les ' . CRM_EF_N8N_MINUTES . ' minutes au plus vite.' : '';
+}
+
+// ───────────── Envoi automatique (Paramètres, « envoi_auto ») ─────────────
+
+function crm_ef_auto_actif(): bool { return crm_ef_etat('envoi_auto') === 'oui'; }
+
+/** Empreinte d'un e-mail (adresse, objet, message) : un refus n'est réexaminé que si le texte de la fiche change. */
+function crm_ef_empreinte(string $email, string $objet, string $message): string {
+  return sha1(strtolower(trim($email)) . "\n" . $objet . "\n" . $message);
+}
+
+/**
+ * E-mails prêts qui entreraient en file automatiquement, les mieux notés d'abord (crm_br_a_faire), avec les contrôles de la mise
+ * en file à la main, plus l'exigence d'une démo vérifiée. Jamais repris : ceux déjà en file, ceux déjà passés par la file sans partir
+ * au même texte (annulés par Arthur, en erreur), ceux refusés au même texte (crm_envois_auto_refus).
+ * $enregistrer : note les nouveaux refus. $places : s'arrête une fois ce nombre d'e-mails retenus.
+ * Renvoie ['acceptes' => [prospect + email_min], 'refuses' => [{ id, nom, raison }]].
+ */
+function crm_ef_auto_candidats(bool $enregistrer, int $places = PHP_INT_MAX): array {
+  $pdo = crm_db();
+  $prets = crm_br_a_faire(CRM_EF_AUTO_MAX, [], CRM_EF_AUTO_MAX)['prospects'];
+  $enFile = crm_ef_entreprises_en_file();
+  $memo = [];
+  foreach ($pdo->query('SELECT entreprise_id, empreinte, raison FROM crm_envois_auto_refus')->fetchAll() as $r) $memo[(int) $r['entreprise_id']] = $r;
+  $vus = [];
+  $st = $pdo->prepare("SELECT entreprise_id, email, objet, message FROM crm_envois_file WHERE statut = 'erreur' OR (statut = 'annulé' AND erreur <> ?)");
+  $st->execute([CRM_EF_AUTO_COUPE]);
+  foreach ($st->fetchAll() as $r) $vus[$r['entreprise_id'] . ':' . crm_ef_empreinte($r['email'], $r['objet'], $r['message'])] = true;
+  $noter = $pdo->prepare('INSERT INTO crm_envois_auto_refus (entreprise_id, empreinte, raison, le) VALUES (?, ?, ?, ?)
+    ON CONFLICT(entreprise_id) DO UPDATE SET empreinte = excluded.empreinte, raison = excluded.raison, le = excluded.le');
+  $acceptes = []; $refuses = []; $adresses = []; $maintenant = crm_ef_maintenant();
+  foreach ($prets as $p) {
+    if (isset($enFile[$p['id']])) continue;
+    $empreinte = crm_ef_empreinte($p['email'], $p['objet'], $p['message']);
+    if (isset($vus[$p['id'] . ':' . $empreinte])) continue;
+    $m = $memo[$p['id']] ?? null;
+    if ($m && $m['empreinte'] === $empreinte) { $refuses[] = ['id' => $p['id'], 'nom' => $p['nom'], 'raison' => $m['raison']]; continue; }
+    if (count($acceptes) >= $places) { if ($enregistrer) break; continue; }
+    $raison = crm_ef_refus($p, $enFile, $adresses, true);
+    if ($raison !== '') {
+      $refuses[] = ['id' => $p['id'], 'nom' => $p['nom'], 'raison' => $raison];
+      if ($enregistrer) $noter->execute([$p['id'], $empreinte, $raison, $maintenant]);
+      continue;
+    }
+    $email = strtolower(trim($p['email']));
+    $adresses[$email] = $p['nom'];
+    $acceptes[] = $p + ['email_min' => $email];
+  }
+  return ['acceptes' => $acceptes, 'refuses' => $refuses];
+}
+
+/** Places pour l'envoi automatique : e-mails qui partiraient encore dans les 2 jours ouvrés à venir, la file actuelle comprise. */
+function crm_ef_auto_places(): int {
+  $jour1 = crm_ef_creneau(crm_ef_maintenant());
+  $fin = $jour1;
+  for ($j = 0; $j < CRM_EF_AUTO_JOURS; $j++) $fin = crm_ef_jour(crm_ef_creneau($fin))[1];
+  $n = 0;
+  foreach (crm_ef_plan(CRM_EF_AUTO_JOURS * crm_ef_par_jour()) as [$id, $t]) if ($id === null && $t < $fin) $n++;
+  return $n;
+}
+
+/** Envoi automatique coupé : les e-mails qu'il avait mis en file et qui ne sont pas partis sont annulés (repris s'il est rallumé). */
+function crm_ef_auto_vider(): int {
+  $st = crm_db()->prepare("UPDATE crm_envois_file SET statut = 'annulé', erreur = ?, maj_le = ? WHERE statut = 'en_attente' AND origine = 'auto'");
+  $st->execute([CRM_EF_AUTO_COUPE, crm_ef_maintenant()]);
+  return $st->rowCount();
+}
+
+/** Début de chaque passage : met en file les e-mails prêts si l'envoi automatique est activé (sinon retire ceux qu'il avait mis). */
+function crm_ef_auto(): array {
+  $bilan = ['mis_en_file' => 0, 'annules' => 0];
+  if (!crm_ef_auto_actif()) { $bilan['annules'] = crm_ef_auto_vider(); return $bilan; }
+  if (crm_ef_pause()) return $bilan;
+  $pdo = crm_db();
+  $maintenant = crm_ef_maintenant();
+  // À l'abri d'un passage simultané (n8n et l'onglet) : jamais deux fois la même fiche en file
+  $pdo->exec('BEGIN IMMEDIATE');
+  try {
+    $places = crm_ef_auto_places();
+    $acceptes = $places > 0 ? crm_ef_auto_candidats(true, $places)['acceptes'] : [];
+    $ins = $pdo->prepare("INSERT INTO crm_envois_file (entreprise_id, email, objet, message, origine, cree_le, maj_le) VALUES (?, ?, ?, ?, 'auto', ?, ?)");
+    foreach ($acceptes as $p) $ins->execute([$p['id'], $p['email_min'], $p['objet'], $p['message'], $maintenant, $maintenant]);
+    $pdo->exec('COMMIT');
+  } catch (Throwable $e) { $pdo->exec('ROLLBACK'); throw $e; }
+  foreach ($acceptes as $p) crm_journaliser($p['id'], 'E-mail de prospection mis en file automatiquement', 'systeme', null, "Objet\u{a0}: {$p['objet']}");
+  if ($acceptes) crm_ef_planifier();
+  $bilan['mis_en_file'] = count($acceptes);
+  return $bilan;
+}
+
+/** Bouton « Couper l'envoi automatique » de l'onglet E-mails. */
+function crm_ef_auto_couper(): array {
+  crm_ef_etat_ecrire('envoi_auto', 'non');
+  $n = crm_ef_auto_vider();
+  crm_ef_planifier();
+  return ['annules' => $n];
+}
+
+/** État de l'envoi automatique pour l'onglet : combien partiront tout seuls, le prochain, les refus. */
+function crm_ef_auto_vue(array $attente, int $maintenant): array {
+  if (!crm_ef_auto_actif()) return ['actif' => false];
+  $c = crm_ef_auto_candidats(false);
+  $prochains = array_values(array_filter($attente, fn($a) => $a['statut'] === 'en_attente'));
+  $prochain = $prochains ? (int) $prochains[0]['prevu_le'] : ($c['acceptes'] ? crm_ef_plan(1)[0][1] : null);
+  return ['actif' => true, 'a_venir' => count($prochains) + count($c['acceptes']), 'a_mettre' => count($c['acceptes']),
+          'prochain_texte' => $prochain === null ? null : ($prochain <= $maintenant ? 'dans quelques minutes' : crm_ef_quand($prochain, $maintenant)),
+          'refuses' => array_slice($c['refuses'], 0, 50), 'nb_refuses' => count($c['refuses'])];
+}
+
 /** Les envois restés « en cours » plus de 10 minutes (requête coupée) : en erreur, jamais renvoyés d'office (ils sont peut-être partis). */
 function crm_ef_interrompus(int $maintenant): void {
   crm_db()->prepare("UPDATE crm_envois_file SET statut = 'erreur', maj_le = ?, erreur = ? WHERE statut = 'envoi' AND maj_le < ?")
@@ -326,6 +488,7 @@ function crm_ef_vue(): array {
   $pdo = crm_db();
   $maintenant = crm_ef_maintenant();
   crm_ef_interrompus($maintenant);
+  if (!crm_ef_auto_actif()) crm_ef_auto_vider();
   crm_ef_planifier();
   $attente = $pdo->query("SELECT f.id, f.entreprise_id, e.nom, f.email, f.objet, f.prevu_le, f.statut FROM crm_envois_file f
       LEFT JOIN crm_entreprises e ON e.id = f.entreprise_id WHERE f.statut IN ('envoi', 'en_attente') ORDER BY f.statut = 'en_attente', f.prevu_le, f.id")->fetchAll();
@@ -347,7 +510,8 @@ function crm_ef_vue(): array {
   $n8n = (int) crm_ef_etat('_envoi_n8n_le');
   $horaires = crm_ef_dans_horaires($maintenant);
   return [
-    'maintenant' => $maintenant, 'par_jour' => crm_ef_par_jour(), 'ecart_minutes' => (int) round(crm_ef_ecart_moyen() / 60), 'envoyes_aujourdhui' => crm_ef_envoyes_jour($maintenant),
+    'maintenant' => $maintenant, 'par_jour' => crm_ef_par_jour(), 'ecart_minutes' => crm_ef_ecart_minutes(), 'n8n_minutes' => CRM_EF_N8N_MINUTES,
+    'envoyes_aujourdhui' => crm_ef_envoyes_jour($maintenant), 'auto' => crm_ef_auto_vue($attente, $maintenant),
     'en_attente' => $attente, 'envoyes' => $envoyes, 'erreurs' => $erreurs, 'pause' => crm_ef_pause(),
     'horaires' => $horaires, 'reprise' => $horaires ? null : crm_ef_quand(crm_ef_creneau($maintenant), $maintenant),
     'n8n_dernier' => $n8n ?: null, 'n8n_en_retard' => !$n8n || $maintenant - $n8n > CRM_EF_N8N_RETARD,
@@ -360,14 +524,16 @@ const CRM_EF_CODES = [0 => 'Hostinger injoignable', 401 => 'clé d’API refusé
 
 /**
  * Un passage de la file (n8n toutes les 5 minutes, ou l'onglet E-mails ouvert). N'envoie rien si ce n'est pas l'heure.
- * Renvoie { etat, message, envoye, … } ; etat : pause | vide | hors_horaires | plafond | attente | envoye | erreur | hostinger.
+ * Commence par l'envoi automatique (crm_ef_auto). Renvoie { etat, message, envoye, auto: { mis_en_file, annules }, … } ;
+ * etat : pause | vide | hors_horaires | plafond | attente | envoye | erreur | hostinger.
  */
 function crm_ef_passage(string $source = 'onglet'): array {
   $pdo = crm_db();
   $maintenant = crm_ef_maintenant();
   if ($source === 'n8n') crm_ef_etat_ecrire('_envoi_n8n_le', (string) $maintenant);
   crm_ef_interrompus($maintenant);
-  $r = fn(string $etat, string $message, array $plus = []) => ['etat' => $etat, 'message' => $message, 'envoye' => false] + $plus;
+  $auto = crm_ef_auto();
+  $r = fn(string $etat, string $message, array $plus = []) => ['etat' => $etat, 'message' => $message, 'envoye' => false, 'auto' => $auto] + $plus;
   if ($p = crm_ef_pause()) return $r('pause', 'Envoi en pause : ' . $p['raison']);
   if (!(int) $pdo->query("SELECT COUNT(*) FROM crm_envois_file WHERE statut = 'en_attente'")->fetchColumn()) return $r('vide', 'Aucun e-mail en attente.');
   crm_ef_planifier();
@@ -394,7 +560,7 @@ function crm_ef_passage(string $source = 'onglet'): array {
 
   $resultat = crm_ef_envoyer($el, $maintenant);
   crm_ef_planifier();
-  return $resultat;
+  return $resultat + ['auto' => $auto];
 }
 
 /** Envoie l'élément réservé par crm_br_envoyer(), qui refait tous ses contrôles juste avant. */
@@ -445,5 +611,6 @@ if (function_exists('crm_route')) {
   crm_route('POST', '/envoi-file/annuler-tout', fn($p, $q, $corps) => crm_ef_annuler_tout());
   crm_route('POST', '/envoi-file/reprendre', fn($p, $q, $corps) => crm_ef_reprendre());
   crm_route('POST', '/envoi-file/passage', fn($p, $q, $corps) => crm_ef_passage('onglet'));
+  crm_route('POST', '/envoi-file/auto/couper', fn($p, $q, $corps) => crm_ef_auto_couper());
   crm_route('POST', '/envoi-file/:id/annuler', fn($p, $q, $corps) => crm_ef_annuler((int) $p['id']));
 }

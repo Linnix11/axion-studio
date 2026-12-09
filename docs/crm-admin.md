@@ -54,7 +54,8 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 ### Ventes (`_crm_ventes.php`)
 - `GET /parametres` ; `PUT /parametres` : nom_entreprise, dirigeant, forme_juridique (EI), adresse, siret, email, telephone, iban,
   mention_tva, delai_paiement_jours, penalites_retard, indemnite_recouvrement, escompte, webhook_n8n, email_alertes, resume_quotidien (oui/non),
-  emails_par_jour (plafond de la file d'envoi des e-mails de prospection, 1 à 40, 15 par défaut)
+  emails_par_jour (plafond de la file d'envoi des e-mails de prospection, 1 à 40, 15 par défaut), ecart_minutes (écart moyen entre deux
+  e-mails de la file, 3 à 60, 8 par défaut), envoi_auto (oui/non, non par défaut : envoi automatique des e-mails prêts, sans relecture)
 - Devis : `GET /devis?statut=` ; `POST /devis` ; `GET /devis/:id` ; `PUT /devis/:id` (brouillon) ; `DELETE` (brouillon) ;
   `POST /devis/:id/envoyer` (DE-AAAA-NNNN) ; `POST /devis/:id/accepter` (affaire gagnée, entreprise client, facture d'acompte en brouillon) ;
   `POST /devis/:id/refuser` `{ raison }`
@@ -98,25 +99,42 @@ Utilisateur : Arthur, micro-entrepreneur, pas développeur. Français simple, ra
 - Table `crm_envois_file` (`_crm_schema.php`) : entreprise, adresse (minuscules), objet et message **figés à la mise en file**, statut
   `en_attente` | `envoi` (en cours) | `envoyé` | `annulé` | `erreur`, origine `file` | `manuel`, `prevu_le`, `envoye_le` (horodatages Unix), erreur.
   État interne dans `crm_parametres` (clés « _ », jamais renvoyées) : `_envoi_prochain`, `_envoi_echecs`, `_envoi_pause`, `_envoi_n8n_le`.
-- Mise en file refusée (par e-mail, les autres passent) : plus prêt (déjà contacté, désinscrit, sans texte), déjà en file, objet en majuscules
-  ou contenant « gratuit », « urgent », « !!! », « € », « promo », message de plus de 2 liens, adresse déjà en file / déjà contactée /
-  présente deux fois dans la sélection (jamais deux e-mails à la même adresse, même si deux fiches la partagent).
+- Mise en file refusée (par e-mail, les autres passent ; `crm_ef_refus()`, commun à la main et à l'envoi automatique) : plus prêt (déjà contacté,
+  désinscrit, sans texte), déjà en file, objet en majuscules ou contenant « gratuit », « urgent », « !!! », « € », « promo », message de plus
+  de 2 liens, **lien de démo inconnu** (`https://axionstudio.fr/demos/<dossier>/` dont le dossier n'existe pas dans `public/demos/`, hors `_lib`,
+  avec un `index.html`), adresse déjà en file / déjà contactée / présente deux fois dans la sélection (jamais deux e-mails à la même adresse,
+  même si deux fiches la partagent).
 - **Passage** (`crm_ef_passage()`) : au plus UN e-mail, et seulement si : pas en pause ; jour ouvré (lundi à vendredi, hors jours fériés
-  français, Pâques compris) entre 9 h et 18 h, heure de Paris ; écart depuis le dernier envoi écoulé (plage 9 h-18 h divisée par le plafond,
-  ±30 % au hasard, 3 minutes au moins : 15 par jour donnent un e-mail toutes les 36 minutes environ) ; plafond du jour (`emails_par_jour`, envois à la main compris) pas atteint ; heure prévue passée. L'élément est réservé
+  français, Pâques compris) entre 9 h et 18 h, heure de Paris ; écart depuis le dernier envoi écoulé (`ecart_minutes`, 8 par défaut, tiré
+  au hasard entre 70 % et 130 %, jamais moins de 3 minutes ; n8n passant toutes les 5 minutes, onglet fermé l'écart réel n'est jamais plus court
+  que 5 minutes, ce que l'onglet et le résumé disent quand l'écart réglé est plus court) ; plafond du jour (`emails_par_jour`, envois à la main
+  compris) pas atteint ; heure prévue passée. L'élément est réservé
   dans une transaction `BEGIN IMMEDIATE` (deux passages simultanés n'envoient jamais deux e-mails). Juste avant l'envoi, `crm_br_envoyer()`
   est rappelée telle quelle (refus rattrapés par `crm_br_essayer()` : `crm_erreur()` lève `CrmRefus` au lieu de répondre) : désinscrit,
   pas intéressé, déjà contacté, « STOP » absent, adresse déjà contactée → élément en `erreur` avec la raison, le suivant part au passage d'après.
   Hostinger : données refusées (4xx sauf 401/403/429) → élément en erreur ; clé refusée, accès refusé, 429, 5xx ou injoignable → l'e-mail reste
   en attente, et au 3e refus d'affilée la file se met en **pause** (tout de suite si la clé manque ou ne donne pas accès à la boîte).
   Un envoi resté « en cours » plus de 10 minutes passe en erreur, jamais renvoyé d'office.
-- Heures prévues recalculées à chaque passage, mise en file et annulation : à l'écart moyen dans les heures d'envoi, plafond respecté.
-- Routes : `GET /envoi-file` → `{ maintenant, par_jour, envoyes_aujourdhui, en_attente: [{ id, entreprise_id, nom, email, objet, prevu_le,
+- Heures prévues recalculées à chaque passage, mise en file et annulation : à l'écart réglé (5 minutes au moins) dans les heures d'envoi, plafond respecté.
+- **Envoi automatique** (`envoi_auto` = oui ; `crm_ef_auto()`, au début de chaque passage, n8n ou onglet) : met d'abord en file (origine `auto`),
+  dans l'ordre de `crm_br_a_faire` (les mieux notés d'abord), les e-mails prêts ni envoyés ni en file, avec les contrôles de la mise en file à la
+  main, plus une exigence : au moins un lien de démo, et une démo qui existe (sans lien : « Aucun lien de démo »). Jamais plus que ce que le
+  plafond permet d'envoyer dans les 2 jours ouvrés à venir (file comprise, `crm_ef_auto_places()`). Rien en pause. Transaction `BEGIN IMMEDIATE`.
+  Activité « E-mail de prospection mis en file automatiquement » sur la fiche. Un refus est gardé dans `crm_envois_auto_refus` (empreinte = adresse,
+  objet, message) : réexaminé seulement si le texte de la fiche change. Jamais repris non plus, au même texte : un e-mail annulé par Arthur ou
+  resté en erreur. Réglage sur non (Paramètres ou bouton « Couper l'envoi automatique ») : plus aucune mise en file automatique, et les e-mails
+  `auto` pas encore partis sont annulés (« Envoi automatique coupé ») ; ils reviennent si le réglage est remis sur oui. Les e-mails cochés à la
+  main ne sont pas touchés.
+- Routes : `GET /envoi-file` → `{ maintenant, par_jour, ecart_minutes, n8n_minutes, envoyes_aujourdhui, auto: { actif, a_venir, a_mettre,
+  prochain_texte, refuses: [{ id, nom, raison }], nb_refuses } | { actif: false }, en_attente: [{ id, entreprise_id, nom, email, objet, prevu_le,
   prevu_texte, statut }], envoyes, erreurs (14 derniers jours), pause: { raison, depuis } | null, horaires, reprise, n8n_dernier, n8n_en_retard }` ;
   `POST /envoi-file { ids, simuler? }` → `{ acceptes, refuses: [{ id, nom, raison }], debut_prevu, fin_prevue, par_jour, resume }` ;
   `POST /envoi-file/:id/annuler` (409 si plus en attente) ; `POST /envoi-file/annuler-tout` ; `POST /envoi-file/reprendre` (lève la pause) ;
-  `POST /envoi-file/passage` (secours : l'onglet E-mails l'appelle chaque minute tant que des e-mails attendent ; ne fait rien si ce n'est pas l'heure).
-- n8n : `n8n.php`, action `envoi-file` (jeton `X-Axion-Token`) → `{ etat, message, envoye }` (etat : pause, vide, hors_horaires, plafond, attente,
+  `POST /envoi-file/passage` (secours : l'onglet E-mails l'appelle chaque minute tant que des e-mails attendent ou que l'envoi automatique est
+  activé ; ne fait rien si ce n'est pas l'heure) ; `POST /envoi-file/auto/couper` → `{ annules }` (réglage sur non, file automatique vidée).
+- Onglet : bandeau « Envoi automatique activé : 23 e-mails partiront tout seuls, prochain aujourd'hui vers 10 h 08 », lien vers le réglage
+  (`?vue=parametres#param-envoi_auto`, le champ reçoit le focus), bouton « Couper l'envoi automatique », liste « Écartés par l'envoi automatique ».
+- n8n : `n8n.php`, action `envoi-file` (jeton `X-Axion-Token`) → `{ etat, message, envoye, auto: { mis_en_file, annules } }` (etat : pause, vide, hors_horaires, plafond, attente,
   envoye, erreur, hostinger). Workflow « Axion 4 · E-mails (envoi espacé et réponses) », toutes les 5 minutes (relève des réponses toutes les
   15 minutes), créé inactif. L'onglet signale quand n8n n'est pas passé depuis 30 minutes.
 - Pas d'en-tête `List-Unsubscribe` (l'API Mail n'accepte pas d'en-têtes personnalisés) : la désinscription reste la réponse « STOP ».

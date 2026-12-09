@@ -286,7 +286,32 @@ try:
     check('réimport : statut posé dans le CRM gardé', st['444444444'][0] == 'intéressé', st['444444444'])
     s, f1 = admin.crm('GET', f"/entreprises/{ids['111111111']}")
     scripts = [a['resultat'] for a in f1['activites'] if a['resume'] == "Script d'appel"]
-    check('réimport : script mis à jour sans doublon', scripts == ['Script modifié'], scripts)
+    check('réimport : script d’une fiche passée « désinscrit » non réécrit', scripts == ['Bonjour, je suis Arthur…'], scripts)
+
+    # 10 bis. Texte de l'e-mail (note « Script d'appel ») : remplacé par l'import seulement tant qu'aucun e-mail de prospection
+    # n'est parti et que le statut est « à analyser » ou « à contacter »
+    def script_de(siren):
+        return [a_['resultat'] for a_ in admin.crm('GET', f"/entreprises/{ids_s[siren]}")[1]['activites'] if a_['resume'] == "Script d'appel"]
+    def importer(statuts, texte):
+        return admin.crm('POST', '/import/prospects', {'csv': '\n'.join([ENTETE] + [ligne(s_, f'Script {s_}', st_) for s_, st_ in statuts.items()]),
+                                                       'scripts': {s_: f'{texte} {s_}' for s_ in statuts}})[1]
+    S = {'666666666': 'à contacter', '677777777': 'à contacter', '688888888': 'à contacter', '699999999': 'à contacter', '611111111': 'à contacter'}
+    r = importer(S, 'Texte 1'); check('script : 5 prospects ajoutés avec leur texte', r.get('ajoutes') == 5, r)
+    ids_s = {x['siren']: x['id'] for x in admin.crm('GET', '/entreprises')[1] if x['siren'] in S}
+    admin.crm('PUT', f"/entreprises/{ids_s['677777777']}", {'statut_prospection': 'appelé'})
+    sql("INSERT INTO crm_activites (entreprise_id, type, resume, resultat) VALUES (?, 'email', 'E-mail de prospection envoyé', 'À : x')", (ids_s['688888888'],))
+    sql("INSERT INTO crm_envois_file (entreprise_id, email, objet, message, statut, cree_le, maj_le) VALUES (?, 'a@b.fr', 'o', 'm', 'envoyé', 1, 1)", (ids_s['699999999'],))
+    sql("INSERT INTO crm_envois_file (entreprise_id, email, objet, message, statut, cree_le, maj_le) VALUES (?, 'c@d.fr', 'o', 'm', 'en_attente', 1, 1)", (ids_s['611111111'],))
+    r = importer(S, 'Texte 2')
+    check('script : bilan (2 mis à jour, 3 inchangés)', r == {'ajoutes': 0, 'mis_a_jour': 2, 'inchanges': 3, 'ignores': 0}, r)
+    check('script : « à contacter » sans e-mail parti, texte remplacé', script_de('666666666') == ['Texte 2 666666666'], script_de('666666666'))
+    check('script : en file mais pas encore parti, texte remplacé', script_de('611111111') == ['Texte 2 611111111'], script_de('611111111'))
+    check('script : statut « appelé » posé dans le CRM, texte gardé', script_de('677777777') == ['Texte 1 677777777'], script_de('677777777'))
+    check('script : e-mail de prospection envoyé, texte gardé', script_de('688888888') == ['Texte 1 688888888'], script_de('688888888'))
+    check('script : envoyé par la file, texte gardé', script_de('699999999') == ['Texte 1 699999999'], script_de('699999999'))
+    r = importer({'666666666': 'à analyser'}, 'Texte 3')
+    check('script : repassé « à analyser » par le CSV, texte remplacé', script_de('666666666') == ['Texte 3 666666666'] and r.get('mis_a_jour') == 1, (r, script_de('666666666')))
+    sql("DELETE FROM crm_envois_file")
     s, r = admin.crm('GET', '/entreprises', statut='désinscrit'); check('filtre statut désinscrit', len(r) == 3, r)
 
     # 11. Import réel de ~/Documents/Axion-prospection (lecture seule)
@@ -297,7 +322,7 @@ try:
         fiches, scripts = lire('fiches'), lire('contacts')
         lignes = list(csv.DictReader(io.StringIO(texte.lstrip('﻿')), delimiter=';'))
         valides = {re.sub(r'\s', '', l['siren']) for l in lignes if re.fullmatch(r'\d{9}', re.sub(r'\s', '', l['siren'] or '')) and (l['nom'] or '').strip()}
-        nouveaux = valides - {'111111111', '222222222', '333333333', '444444444', '555555555'}
+        nouveaux = valides - {'111111111', '222222222', '333333333', '444444444', '555555555', '666666666', '677777777', '688888888', '699999999', '611111111'}
         avant = len(admin.crm('GET', '/entreprises')[1])
         s, r = admin.crm('POST', '/import/prospects', {'csv': texte, 'fiches': fiches, 'scripts': scripts})
         check(f'import réel : {len(nouveaux)} entreprises ajoutées', s == 200 and r.get('ajoutes') == len(nouveaux), (s, r))

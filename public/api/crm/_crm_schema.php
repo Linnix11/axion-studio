@@ -135,13 +135,19 @@ function crm_db(): PDO {
       email TEXT NOT NULL,                              -- adresse en minuscules, au moment de la mise en file
       objet TEXT NOT NULL, message TEXT NOT NULL,       -- figés au moment de la mise en file
       statut TEXT NOT NULL DEFAULT 'en_attente',        -- en_attente | envoi (en cours) | envoyé | annulé | erreur
-      origine TEXT NOT NULL DEFAULT 'file',             -- file | manuel
+      origine TEXT NOT NULL DEFAULT 'file',             -- file (cochés par Arthur) | auto (envoi automatique) | manuel
       prevu_le INTEGER, envoye_le INTEGER,              -- horodatages Unix (heure prévue, approximative ; heure d'envoi)
       erreur TEXT NOT NULL DEFAULT '',
       cree_le INTEGER NOT NULL, maj_le INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_crm_envois_file ON crm_envois_file(statut, prevu_le);
     CREATE INDEX IF NOT EXISTS idx_crm_envois_file_email ON crm_envois_file(email);
+    -- Envoi automatique : e-mails refusés par les contrôles, pour ne pas les réessayer à chaque passage.
+    -- empreinte = adresse, objet et message au moment du refus : un nouveau texte sur la fiche les fait réexaminer.
+    CREATE TABLE IF NOT EXISTS crm_envois_auto_refus (
+      entreprise_id INTEGER PRIMARY KEY REFERENCES crm_entreprises(id) ON DELETE CASCADE,
+      empreinte TEXT NOT NULL, raison TEXT NOT NULL DEFAULT '', le INTEGER NOT NULL
+    );
     CREATE INDEX IF NOT EXISTS idx_crm_affaires_etape ON crm_affaires(etape);
     CREATE INDEX IF NOT EXISTS idx_crm_activites ON crm_activites(entreprise_id, date);
     CREATE INDEX IF NOT EXISTS idx_crm_taches ON crm_taches(fait, echeance);

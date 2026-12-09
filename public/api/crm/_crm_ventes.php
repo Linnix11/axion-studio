@@ -25,6 +25,8 @@ const CRM_V_PARAMETRES_DEFAUT = [
   'email_alertes' => 'contact@axionstudio.fr',
   'resume_quotidien' => 'oui',
   'emails_par_jour' => '15',   // file d'envoi des e-mails de prospection (_crm_envoi_file.php) : plafond par jour, 40 au plus
+  'ecart_minutes' => '8',      // écart moyen entre deux e-mails de la file, 3 à 60 minutes (tiré entre 70 % et 130 %)
+  'envoi_auto' => 'non',       // oui : les e-mails prêts entrent seuls dans la file, sans relecture
 ];
 const CRM_V_OBLIGATOIRES = ['nom_entreprise' => 'Nom de l\'entreprise', 'dirigeant' => 'Nom du dirigeant', 'adresse' => 'Adresse', 'siret' => 'SIRET'];
 const CRM_V_NATURES = ['acompte', 'solde', 'simple'];
@@ -238,7 +240,10 @@ function crm_ventes_routes(): void {
       } elseif ($cle === 'emails_par_jour') {
         if (!preg_match('/^\d+$/', $valeur) || (int) $valeur < 1 || (int) $valeur > 40) { $champs[$cle] = 'Nombre entre 1 et 40'; continue; }
         $valeur = (string) (int) $valeur;
-      } elseif ($cle === 'resume_quotidien') {
+      } elseif ($cle === 'ecart_minutes') {
+        if (!preg_match('/^\d+$/', $valeur) || (int) $valeur < 3 || (int) $valeur > 60) { $champs[$cle] = 'Nombre de minutes entre 3 et 60'; continue; }
+        $valeur = (string) (int) $valeur;
+      } elseif ($cle === 'resume_quotidien' || $cle === 'envoi_auto') {
         if (!in_array($valeur, ['oui', 'non'], true)) { $champs[$cle] = 'oui ou non'; continue; }
       } elseif ($cle === 'webhook_n8n') {
         if ($valeur !== '' && !crm_v_url_valide($valeur)) { $champs[$cle] = 'Adresse http:// ou https:// attendue'; continue; }

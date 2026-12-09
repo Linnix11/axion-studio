@@ -37,7 +37,11 @@ export const CHAMPS_PARAMETRES = [
   { groupe: 'Alertes et n8n', cle: 'resume_quotidien', libelle: 'Résumé quotidien par e-mail', choix: ['oui', 'non'], defaut: 'oui',
     aide: '« oui » : chaque matin vers 8 h, un e-mail avec les tâches du jour, les retards et les devis en attente.' },
   { groupe: 'E-mails de prospection', cle: 'emails_par_jour', libelle: 'E-mails envoyés par jour, au plus', type: 'number', defaut: '15',
-    aide: 'Pour l’envoi des e-mails cochés dans l’onglet E-mails (un toutes les 3 à 5 minutes, en semaine de 9 h à 18 h). Montez progressivement pour ne pas être classé comme spam : 15 par jour les deux premières semaines, puis 25 à 30. Maximum 40.' },
+    aide: 'Pour l’envoi des e-mails de l’onglet E-mails, en semaine de 9\u00a0h à 18\u00a0h. Montez progressivement pour ne pas être classé comme spam\u00a0: 15 par jour les deux premières semaines, puis 25 à 30. Maximum 40.' },
+  { groupe: 'E-mails de prospection', cle: 'ecart_minutes', libelle: 'Minutes entre deux e-mails', type: 'number', defaut: '8',
+    aide: 'De 3 à 60 minutes\u202f; l’écart réel varie un peu (de 70\u00a0% à 130\u00a0%). Un écart trop court et un gros volume d’un coup font plus facilement classer en spam\u00a0: 8 à 10 minutes est un bon compromis. n8n passant toutes les 5 minutes, en dessous de 5 il part un e-mail toutes les 5 minutes au plus vite.' },
+  { groupe: 'E-mails de prospection', cle: 'envoi_auto', libelle: 'Envoi automatique des e-mails de prospection', choix: ['non', 'oui'], defaut: 'non', large: true,
+    aide: 'Chaque e-mail prêt (prospect à contacter, adresse publiée, e-mail rédigé, démo vérifiée) part tout seul, au rythme réglé, sans passer par la relecture. « non »\u00a0: chaque e-mail attend votre clic dans l’onglet E-mails.' },
   { groupe: 'Alertes et n8n', cle: 'webhook_n8n', libelle: 'Webhook n8n (facultatif)', type: 'url', large: true,
     aide: 'Adresse d’un webhook n8n (https://…) qui reçoit les événements des règles « webhook ». Laissez vide si vous ne vous en servez pas.' },
 ]
@@ -60,6 +64,14 @@ function Facturation() {
     }).catch(e => setErreurChargement(e.message))
   }
   useEffect(charger, [])
+
+  // Lien direct vers un réglage (?vue=parametres#param-envoi_auto, depuis l'onglet E-mails) : on l'amène à l'écran une fois chargé
+  const charge = !!form
+  useEffect(() => {
+    if (!charge) return
+    const cible = window.location.hash.startsWith('#param-') && document.getElementById(window.location.hash.slice(1))
+    if (cible) { cible.scrollIntoView({ block: 'center' }); cible.focus({ preventScroll: true }) }
+  }, [charge])
 
   const changer = (cle, v) => { setForm(f => ({ ...f, [cle]: v })); setModifie(true); setMessage(null) }
 

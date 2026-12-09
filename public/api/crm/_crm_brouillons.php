@@ -34,11 +34,11 @@ function crm_br_extraire(string $script): ?array {
 
 /**
  * Prospects « à contacter » avec une adresse e-mail et un e-mail rédigé, sans brouillon déjà créé. Les mieux notés d'abord.
- * $ids : seulement ces fiches (mise en file d'envoi, _crm_envoi_file.php).
+ * $ids : seulement ces fiches (mise en file d'envoi, _crm_envoi_file.php). $max : plafond de $limite (50 ; plus pour l'envoi automatique).
  */
-function crm_br_a_faire(int $limite, array $ids = []): array {
+function crm_br_a_faire(int $limite, array $ids = [], int $max = 50): array {
   $ids = array_values(array_unique(array_map('intval', $ids)));
-  $limite = $ids ? count($ids) : max(1, min(50, $limite));
+  $limite = $ids ? count($ids) : max(1, min($max, $limite));
   $filtre = $ids ? ' AND e.id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')' : '';
   $st = crm_db()->prepare("SELECT e.id, e.nom, e.email, e.metier, e.commune, e.score,
       (SELECT a.resultat FROM crm_activites a WHERE a.entreprise_id = e.id AND a.type = 'note' AND a.resume = ? ORDER BY a.id LIMIT 1) AS script
