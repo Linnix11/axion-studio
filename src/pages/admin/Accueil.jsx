@@ -11,6 +11,10 @@ import { NoterAppel } from './FicheEntreprise'
 import { N8N_URL, estProspection, petit } from './n8n'
 import { EtatChargement, LigneTache, lienFiche, nomEntreprise, useDonnees } from './Taches'
 
+// Prospects à appeler : les 5 premiers (rappels puis meilleur score), puis 10 de plus à chaque clic
+const PROSPECTS_DEBUT = 5
+const PROSPECTS_PAS = 10
+
 function Bloc({ titre, lien, children, id }) {
   return (
     <section aria-labelledby={id} className={`${card} p-4 sm:p-5`}>
@@ -41,6 +45,7 @@ function Montant({ titre, valeur, aide, ton = '' }) {
 export default function Accueil({ tableau, rechargerTableau, reponses = 0 }) {
   const { donnees: d, erreur, chargement, recharger } = useDonnees('/tableau-de-bord')
   const [appel, setAppel] = useState(null)
+  const [nbProspects, setNbProspects] = useState(PROSPECTS_DEBUT)
 
   const retard = d?.taches_en_retard || []
   const jour = (d?.taches_du_jour || []).filter(t => !retard.some(r => r.id === t.id))   // une tâche en retard n'apparaît qu'une fois
@@ -86,10 +91,11 @@ export default function Accueil({ tableau, rechargerTableau, reponses = 0 }) {
               )}
             </Bloc>
 
-            <Bloc id="jour-prospects" titre="Prospects à appeler" lien={['?vue=entreprises&type=prospect', 'Tous les prospects']}>
+            <Bloc id="jour-prospects" titre={prospects.length ? `Prospects à appeler (${prospects.length})` : 'Prospects à appeler'} lien={['?vue=entreprises&type=prospect', 'Tous les prospects']}>
               {prospects.length === 0 ? <p className="text-muted">Aucun prospect à appeler. Importez de nouveaux prospects depuis l’onglet Paramètres.</p> : (
+                <>
                 <ul className="divide-y divide-rule">
-                  {prospects.map(p => (
+                  {prospects.slice(0, nbProspects).map(p => (
                     <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                       <div className="min-w-0">
                         <Link to={lienFiche(p.id)} className="font-medium hover:text-pen hover:underline">{p.nom}</Link>
@@ -105,6 +111,20 @@ export default function Accueil({ tableau, rechargerTableau, reponses = 0 }) {
                     </li>
                   ))}
                 </ul>
+                {prospects.length > PROSPECTS_DEBUT && (
+                  <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-rule pt-3">
+                    {nbProspects < prospects.length && (
+                      <button type="button" className={petit} onClick={() => setNbProspects(v => v + PROSPECTS_PAS)}>
+                        Afficher plus ({Math.min(PROSPECTS_PAS, prospects.length - nbProspects)})
+                      </button>
+                    )}
+                    {nbProspects > PROSPECTS_DEBUT && (
+                      <button type="button" className={`${textLink} min-h-11 cursor-pointer text-sm`} onClick={() => setNbProspects(PROSPECTS_DEBUT)}>Réduire la liste</button>
+                    )}
+                    <span className="text-sm text-muted tabular-nums">{Math.min(nbProspects, prospects.length)} sur {prospects.length}</span>
+                  </div>
+                )}
+                </>
               )}
             </Bloc>
 

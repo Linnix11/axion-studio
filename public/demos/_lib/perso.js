@@ -18,6 +18,8 @@
 //   data-perso-options="prestations" <select> : ses choix deviennent les titres des prestations (garde value="" et [data-perso-garder])
 //   data-perso-masquer               masqué en mode maquette (par perso.css) ; les liens internes vers une partie masquée le sont aussi
 //   data-perso-seul                  affiché seulement en mode maquette (par perso.css)
+//   data-perso-si="motif"            masqué sauf si le métier ou un titre de prestation contient l'un des mots du motif
+//                                    (séparés par |, sans tenir compte des majuscules) ; ex. data-perso-si="plomb|sanitaire|fuite"
 // Les démos dont le script attend le contenu lisent window.axionPerso.pret (promesse toujours tenue, jamais rejetée).
 (function () {
   'use strict';
@@ -230,6 +232,15 @@
       var v = gabarit(c, el.getAttribute('data-perso-remplacer'));
       if (v) ecrire(el, v);
       else masquer(el);
+    });
+
+    // Blocs propres à un métier (ex. conseils en cas de fuite) : seulement si le prospect fait ce métier
+    var activite = [txt(e.metier)].concat((Array.isArray(c.prestations) ? c.prestations : []).map(function (p) {
+      return p && typeof p === 'object' ? txt(p.titre) : '';
+    })).join(' ').toLowerCase();
+    toutes('[data-perso-si]').forEach(function (el) {
+      var mots = el.getAttribute('data-perso-si').toLowerCase().split('|').filter(Boolean);
+      if (!mots.some(function (m) { return activite.indexOf(m) !== -1; })) masquer(el);
     });
 
     toutes('[data-perso-alt]').forEach(function (el) { el.setAttribute('alt', gabarit(c, el.getAttribute('data-perso-alt'))); });
